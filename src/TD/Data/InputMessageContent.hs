@@ -35,11 +35,11 @@ data InputMessageContent
   = InputMessageText -- ^ A text message
     { text                 :: Maybe FormattedText.FormattedText           -- ^ Formatted text to be sent; 0-getOption("message_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, BlockQuote, ExpandableBlockQuote, Code, Pre, PreCode, TextUrl, MentionName, and DateTime entities are allowed to be specified manually
     , link_preview_options :: Maybe LinkPreviewOptions.LinkPreviewOptions -- ^ Options to be used for generation of a link preview; may be null if none; pass null to use default link preview options
-    , clear_draft          :: Maybe Bool                                  -- ^ Pass true to delete message draft in the chat
+    , clear_draft          :: Maybe Bool                                  -- ^ Pass true to delete the message draft in the chat
     }
   | InputMessageRichMessage -- ^ A rich message
     { message     :: Maybe InputRichMessage.InputRichMessage -- ^ The rich message to send
-    , clear_draft :: Maybe Bool                              -- ^ Pass true to delete message draft in the chat
+    , clear_draft :: Maybe Bool                              -- ^ Pass true to delete the message draft in the chat
     }
   | InputMessageAnimation -- ^ An animation message (GIF-style).
     { animation                :: Maybe InputAnimation.InputAnimation -- ^ The animation to be sent
@@ -90,7 +90,7 @@ data InputMessageContent
     , self_destruct_type :: Maybe MessageSelfDestructType.MessageSelfDestructType -- ^ Voice note self-destruct type; may be null if none; pass null if none; private chats only
     }
   | InputMessageLiveLocation -- ^ A message with a live location
-    { location :: Maybe LiveLocation.LiveLocation -- ^ Initial state of the live location to be sent. Live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400
+    { location :: Maybe LiveLocation.LiveLocation -- ^ Initial state of the live location to be sent. The live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400
     }
   | InputMessageLocation -- ^ A message with a location
     { _location :: Maybe Location.Location -- ^ Location to be sent
@@ -103,7 +103,7 @@ data InputMessageContent
     }
   | InputMessageDice -- ^ A dice message
     { emoji       :: Maybe T.Text -- ^ Emoji on which the dice throw animation is based
-    , clear_draft :: Maybe Bool   -- ^ Pass true to delete message draft in the chat
+    , clear_draft :: Maybe Bool   -- ^ Pass true to delete the message draft in the chat
     }
   | InputMessageGame -- ^ A message with a game; not supported for channels or secret chats
     { bot_user_id     :: Maybe Int    -- ^ User identifier of the bot that owns the game
@@ -132,8 +132,8 @@ data InputMessageContent
     , is_anonymous              :: Maybe Bool                              -- ^ True, if the poll voters are anonymous. Non-anonymous polls can't be sent or forwarded to channels
     , allows_multiple_answers   :: Maybe Bool                              -- ^ True, if multiple answer options can be chosen simultaneously
     , allows_revoting           :: Maybe Bool                              -- ^ True, if the poll can be answered multiple times
-    , members_only              :: Maybe Bool                              -- ^ True, if only the users that are members of the chat for more than a day will be able to vote; for channel chats only
-    , country_codes             :: Maybe [T.Text]                          -- ^ The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote; for channel chats only. If empty, then all users can participate in the poll. There can be up to getOption("poll_country_count_max") chosen countries
+    , members_only              :: Maybe Bool                              -- ^ True, if only the users who have been members of the chat for more than a day will be able to vote; for channel chats only
+    , country_codes             :: Maybe [T.Text]                          -- ^ The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote; for channel chats only. If empty, then all users can participate in the poll. There can be up to getOption("poll_country_count_max") chosen countries
     , shuffle_options           :: Maybe Bool                              -- ^ True, if poll options must be shown in a fixed random order
     , hide_results_until_closes :: Maybe Bool                              -- ^ True, if the poll results will appear only after the poll closes
     , _type                     :: Maybe InputPollType.InputPollType       -- ^ Type of the poll
@@ -143,8 +143,8 @@ data InputMessageContent
     }
   | InputMessageStakeDice -- ^ A stake dice message
     { state_hash        :: Maybe T.Text -- ^ Hash of the stake dice state. The state hash can be used only if it was received recently enough. Otherwise, a new state must be requested using getStakeDiceState
-    , stake_gram_amount :: Maybe Int    -- ^ The TON Gram amount that will be staked; in the smallest units of the currency. Must be in the range getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
-    , clear_draft       :: Maybe Bool   -- ^ Pass true to delete message draft in the chat
+    , stake_gram_amount :: Maybe Int    -- ^ The TON Gram amount that will be staked, in the smallest units of the currency. Must be in the range getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
+    , clear_draft       :: Maybe Bool   -- ^ Pass true to delete the message draft in the chat
     }
   | InputMessageStory -- ^ A message with a forwarded story. Stories can't be forwarded to secret chats. A story can be forwarded only if story.can_be_forwarded
     { story_poster_chat_id :: Maybe Int -- ^ Identifier of the chat that posted the story
@@ -158,7 +158,7 @@ data InputMessageContent
     , height                   :: Maybe Int                         -- ^ Height of the widget; 0 if the height of the widget isn't fixed
     , html                     :: Maybe T.Text                      -- ^ HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes when compressed by zlib with the maximal compression level
     , public_data              :: Maybe T.Text                      -- ^ Public data of the widget, which will be available in copies and forwards of the message
-    , chat_data                :: Maybe T.Text                      -- ^ Data of the widget, which is specific to the chat
+    , chat_data                :: Maybe T.Text                      -- ^ Data of the widget that is specific to the chat
     , caption                  :: Maybe FormattedText.FormattedText -- ^ Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
     , show_caption_above_media :: Maybe Bool                        -- ^ True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
     , allow_queries            :: Maybe Bool                        -- ^ Pass true to allow the widget to send queries to the bot
@@ -166,7 +166,7 @@ data InputMessageContent
     }
   | InputMessageSharedWidget -- ^ A message with an existing shared widget; for bots only
     { widget_id                :: Maybe Int                         -- ^ Identifier of the shared widget
-    , chat_data                :: Maybe T.Text                      -- ^ Data of the widget, which is specific to the chat
+    , chat_data                :: Maybe T.Text                      -- ^ Data of the widget that is specific to the chat
     , caption                  :: Maybe FormattedText.FormattedText -- ^ Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
     , show_caption_above_media :: Maybe Bool                        -- ^ True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
     }
@@ -174,9 +174,9 @@ data InputMessageContent
     { from_chat_id                  :: Maybe Int                                   -- ^ Identifier for the chat this forwarded message came from
     , message_id                    :: Maybe Int                                   -- ^ Identifier of the message to forward. A message can be forwarded only if messageProperties.can_be_forwarded
     , in_game_share                 :: Maybe Bool                                  -- ^ Pass true if a game message is being shared from a launched game; applies only to game messages
-    , replace_video_start_timestamp :: Maybe Bool                                  -- ^ Pass true to replace video start timestamp in the forwarded message
+    , replace_video_start_timestamp :: Maybe Bool                                  -- ^ Pass true to replace the video start timestamp in the forwarded message
     , new_video_start_timestamp     :: Maybe Int                                   -- ^ The new video start timestamp; ignored if replace_video_start_timestamp == false
-    , copy_options                  :: Maybe MessageCopyOptions.MessageCopyOptions -- ^ Options to be used to copy content of the message without reference to the original sender; pass null to forward the message as usual
+    , copy_options                  :: Maybe MessageCopyOptions.MessageCopyOptions -- ^ Options to be used to copy the content of the message without reference to the original sender; pass null to forward the message as usual
     }
   deriving (Eq, Show)
 

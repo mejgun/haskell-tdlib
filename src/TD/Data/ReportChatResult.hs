@@ -11,7 +11,7 @@ import qualified Data.ByteString as BS
 -- | Describes result of chat report
 data ReportChatResult
   = ReportChatResultOk -- ^ The chat was reported successfully
-  | ReportChatResultOptionRequired -- ^ The user must choose an option to report the chat and repeat request with the chosen option
+  | ReportChatResultOptionRequired -- ^ The user must choose an option to report the chat and repeat the request with the chosen option
     { title   :: Maybe T.Text                      -- ^ Title for the option choice
     , options :: Maybe [ReportOption.ReportOption] -- ^ List of available options
     }

@@ -13,7 +13,7 @@ import qualified TD.Data.ChatMemberStatus as ChatMemberStatus
 data SetChatMemberStatus
   = SetChatMemberStatus
     { chat_id   :: Maybe Int                               -- ^ Chat identifier
-    , member_id :: Maybe MessageSender.MessageSender       -- ^ Member identifier. Chats can be only banned and unbanned in supergroups and channels
+    , member_id :: Maybe MessageSender.MessageSender       -- ^ Member identifier. Chats can only be banned and unbanned in supergroups and channels
     , status    :: Maybe ChatMemberStatus.ChatMemberStatus -- ^ The new status of the member in the chat
     }
   deriving (Eq, Show)

@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Searches for emojis by keywords. Supported only if the file database is enabled. Order of results is unspecified. Returns 'TD.Data.EmojiKeywords.EmojiKeywords'
+-- | Searches for emojis by keywords. Supported only if the file database is enabled. The order of results is unspecified. Returns 'TD.Data.EmojiKeywords.EmojiKeywords'
 data SearchEmojis
   = SearchEmojis
     { text                 :: Maybe T.Text   -- ^ Text to search for

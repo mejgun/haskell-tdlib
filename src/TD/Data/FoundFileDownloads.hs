@@ -9,7 +9,7 @@ import qualified TD.Data.FileDownload as FileDownload
 import qualified Data.Text as T
 
 data FoundFileDownloads
-  = FoundFileDownloads -- ^ Contains a list of downloaded files, found by a search
+  = FoundFileDownloads -- ^ Contains a list of downloaded files found by a search
     { total_counts :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ Total number of suitable files, ignoring offset
     , files        :: Maybe [FileDownload.FileDownload]               -- ^ The list of files
     , next_offset  :: Maybe T.Text                                    -- ^ The offset for the next request. If empty, then there are no more results

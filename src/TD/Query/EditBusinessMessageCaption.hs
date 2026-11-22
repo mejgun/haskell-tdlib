@@ -13,11 +13,11 @@ import qualified TD.Data.FormattedText as FormattedText
 -- | Edits the caption of a message sent on behalf of a business account; for bots only. Returns 'TD.Data.BusinessMessage.BusinessMessage'
 data EditBusinessMessageCaption
   = EditBusinessMessageCaption
-    { business_connection_id   :: Maybe T.Text                      -- ^ Unique identifier of business connection on behalf of which the message was sent
+    { business_connection_id   :: Maybe T.Text                      -- ^ Unique identifier of the business connection on behalf of which the message was sent
     , chat_id                  :: Maybe Int                         -- ^ The chat the message belongs to
     , message_id               :: Maybe Int                         -- ^ Identifier of the message
     , reply_markup             :: Maybe ReplyMarkup.ReplyMarkup     -- ^ The new message reply markup; pass null if none
-    , caption                  :: Maybe FormattedText.FormattedText -- ^ New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters
+    , caption                  :: Maybe FormattedText.FormattedText -- ^ New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters
     , show_caption_above_media :: Maybe Bool                        -- ^ Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
     }
   deriving (Eq, Show)

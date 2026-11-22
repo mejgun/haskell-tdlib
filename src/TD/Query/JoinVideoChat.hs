@@ -10,11 +10,11 @@ import qualified TD.Data.MessageSender as MessageSender
 import qualified TD.Data.GroupCallJoinParameters as GroupCallJoinParameters
 import qualified Data.Text as T
 
--- | Joins an active video chat. Returns join response payload for tgcalls. Returns 'TD.Data.Text.Text'
+-- | Joins an active video chat. Returns the join response payload for tgcalls. Returns 'TD.Data.Text.Text'
 data JoinVideoChat
   = JoinVideoChat
     { group_call_id   :: Maybe Int                                             -- ^ Group call identifier
-    , participant_id  :: Maybe MessageSender.MessageSender                     -- ^ Identifier of a group call participant, which will be used to join the call; pass null to join as self
+    , participant_id  :: Maybe MessageSender.MessageSender                     -- ^ Identifier of a group call participant that will be used to join the call; pass null to join as self
     , join_parameters :: Maybe GroupCallJoinParameters.GroupCallJoinParameters -- ^ Parameters to join the call
     , invite_hash     :: Maybe T.Text                                          -- ^ Invite hash as received from internalLinkTypeVideoChat
     }

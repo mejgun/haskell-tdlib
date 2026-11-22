@@ -8,11 +8,11 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns an HTTP URL which can be used to automatically authorize the current user on a website after clicking an HTTP link. Use the method getExternalLinkInfo to find whether a prior user confirmation is needed. May return an empty link if just a toast about successful login has to be shown. Returns 'TD.Data.HttpUrl.HttpUrl'
+-- | Returns an HTTP URL that can be used to automatically authorize the current user on a website after clicking an HTTP link. Use the method getExternalLinkInfo to find whether a prior user confirmation is needed. May return an empty link if just a toast about successful login has to be shown. Returns 'TD.Data.HttpUrl.HttpUrl'
 data GetExternalLink
   = GetExternalLink
     { link               :: Maybe T.Text -- ^ The HTTP link
-    , allow_write_access :: Maybe Bool   -- ^ Pass true if the current user allowed the bot that was returned in getExternalLinkInfo, to send them messages
+    , allow_write_access :: Maybe Bool   -- ^ Pass true if the current user allowed the bot that was returned in getExternalLinkInfo to send them messages
     }
   deriving (Eq, Show)
 

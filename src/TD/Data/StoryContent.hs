@@ -20,7 +20,7 @@ data StoryContent
     { group_call_id  :: Maybe Int  -- ^ Identifier of the corresponding group call. The group call can be received through the method getGroupCall
     , is_rtmp_stream :: Maybe Bool -- ^ True, if the call is an RTMP stream instead of an ordinary group call
     }
-  | StoryContentUnsupported -- ^ A story content that is not supported in the current TDLib version
+  | StoryContentUnsupported -- ^ Story content that is not supported in the current TDLib version
   deriving (Eq, Show)
 
 instance I.ShortShow StoryContent where

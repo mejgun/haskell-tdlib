@@ -10,7 +10,7 @@ import qualified TD.Data.Venue as Venue
 import qualified TD.Data.ReactionType as ReactionType
 import qualified Data.Text as T
 
--- | Describes type of clickable area on a story media
+-- | Describes type of clickable area on story media
 data StoryAreaType
   = StoryAreaTypeLocation -- ^ An area pointing to a location
     { location :: Maybe Location.Location               -- ^ The location
@@ -19,11 +19,11 @@ data StoryAreaType
   | StoryAreaTypeVenue -- ^ An area pointing to a venue
     { venue :: Maybe Venue.Venue -- ^ Information about the venue
     }
-  | StoryAreaTypeSuggestedReaction -- ^ An area pointing to a suggested reaction. App needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked
+  | StoryAreaTypeSuggestedReaction -- ^ An area pointing to a suggested reaction. The app needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked
     { reaction_type :: Maybe ReactionType.ReactionType -- ^ Type of the reaction
     , total_count   :: Maybe Int                       -- ^ Number of times the reaction was added
-    , is_dark       :: Maybe Bool                      -- ^ True, if reaction has a dark background
-    , is_flipped    :: Maybe Bool                      -- ^ True, if reaction corner is flipped
+    , is_dark       :: Maybe Bool                      -- ^ True, if the reaction has a dark background
+    , is_flipped    :: Maybe Bool                      -- ^ True, if the reaction corner is flipped
     }
   | StoryAreaTypeMessage -- ^ An area pointing to a message
     { chat_id    :: Maybe Int -- ^ Identifier of the chat with the message
@@ -33,7 +33,7 @@ data StoryAreaType
     { url :: Maybe T.Text -- ^ HTTP or tg:// URL to be opened when the area is clicked
     }
   | StoryAreaTypeWeather -- ^ An area with information about weather
-    { temperature      :: Maybe Double -- ^ Temperature, in degree Celsius
+    { temperature      :: Maybe Double -- ^ Temperature, in degrees Celsius
     , emoji            :: Maybe T.Text -- ^ Emoji representing the weather
     , background_color :: Maybe Int    -- ^ A color of the area background in the ARGB format
     }

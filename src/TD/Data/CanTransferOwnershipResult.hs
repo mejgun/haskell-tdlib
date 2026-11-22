@@ -5,14 +5,14 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Represents result of checking whether the current session can be used to transfer a chat ownership to another user
+-- | Represents result of checking whether the current session can be used to transfer chat ownership to another user
 data CanTransferOwnershipResult
   = CanTransferOwnershipResultOk -- ^ The session can be used
   | CanTransferOwnershipResultPasswordNeeded -- ^ The 2-step verification needs to be enabled first
-  | CanTransferOwnershipResultPasswordTooFresh -- ^ The 2-step verification was enabled recently, user needs to wait
+  | CanTransferOwnershipResultPasswordTooFresh -- ^ The 2-step verification was enabled recently; the user needs to wait
     { retry_after :: Maybe Int -- ^ Time left before the session can be used to transfer ownership of a chat, in seconds
     }
-  | CanTransferOwnershipResultSessionTooFresh -- ^ The session was created recently, user needs to wait
+  | CanTransferOwnershipResultSessionTooFresh -- ^ The session was created recently; the user needs to wait
     { retry_after :: Maybe Int -- ^ Time left before the session can be used to transfer ownership of a chat, in seconds
     }
   deriving (Eq, Show)

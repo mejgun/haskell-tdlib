@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.BusinessFeature as BusinessFeature
 
--- | Returns information about features, available to Business users. Returns 'TD.Data.BusinessFeatures.BusinessFeatures'
+-- | Returns information about features available to Business users. Returns 'TD.Data.BusinessFeatures.BusinessFeatures'
 data GetBusinessFeatures
   = GetBusinessFeatures
     { source :: Maybe BusinessFeature.BusinessFeature -- ^ Source of the request; pass null if the method is called from settings or some non-standard source

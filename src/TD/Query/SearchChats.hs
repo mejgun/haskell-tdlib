@@ -13,7 +13,7 @@ import qualified TD.Data.SearchChatTypeFilter as SearchChatTypeFilter
 data SearchChats
   = SearchChats
     { query       :: Maybe T.Text                                    -- ^ Query to search for. If the query is empty, returns up to 50 recently found chats
-    , type_filter :: Maybe SearchChatTypeFilter.SearchChatTypeFilter -- ^ Additional filter for type of the chats to be returned; pass null to search for chats of all types
+    , type_filter :: Maybe SearchChatTypeFilter.SearchChatTypeFilter -- ^ Additional filter for the type of the chats to be returned; pass null to search for chats of all types
     , limit       :: Maybe Int                                       -- ^ The maximum number of chats to be returned
     }
   deriving (Eq, Show)

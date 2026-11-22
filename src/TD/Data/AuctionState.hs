@@ -13,27 +13,27 @@ import qualified Data.Text as T
 data AuctionState
   = AuctionStateActive -- ^ Contains information about an ongoing or scheduled auction
     { start_date             :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the auction started or will start
-    , end_date               :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the auction will be ended
+    , end_date               :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the auction will end
     , min_bid                :: Maybe Int                           -- ^ The minimum possible bid in the auction in Telegram Stars
     , bid_levels             :: Maybe [AuctionBid.AuctionBid]       -- ^ A sparse list of bids that were made in the auction
-    , top_bidder_user_ids    :: Maybe [Int]                         -- ^ User identifiers of at most 3 users with the biggest bids
+    , top_bidder_user_ids    :: Maybe [Int]                         -- ^ User identifiers of at most 3 users with the largest bids
     , rounds                 :: Maybe [AuctionRound.AuctionRound]   -- ^ Rounds of the auction in which their duration or extension rules are changed
     , current_round_end_date :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the current round will end
     , current_round_number   :: Maybe Int                           -- ^ 1-based number of the current round
     , total_round_count      :: Maybe Int                           -- ^ The total number of rounds
-    , distributed_item_count :: Maybe Int                           -- ^ The number of items that were purchased on the auction by all users
-    , left_item_count        :: Maybe Int                           -- ^ The number of items that have to be distributed on the auction
-    , acquired_item_count    :: Maybe Int                           -- ^ The number of items that were purchased by the current user on the auction
+    , distributed_item_count :: Maybe Int                           -- ^ The number of items that were purchased at the auction by all users
+    , left_item_count        :: Maybe Int                           -- ^ The number of items that have to be distributed at the auction
+    , acquired_item_count    :: Maybe Int                           -- ^ The number of items that were purchased by the current user at the auction
     , user_bid               :: Maybe UserAuctionBid.UserAuctionBid -- ^ Bid of the current user in the auction; may be null if none
     }
   | AuctionStateFinished -- ^ Contains information about a finished auction
     { start_date                 :: Maybe Int    -- ^ Point in time (Unix timestamp) when the auction started
-    , end_date                   :: Maybe Int    -- ^ Point in time (Unix timestamp) when the auction will be ended
+    , end_date                   :: Maybe Int    -- ^ Point in time (Unix timestamp) when the auction will end
     , average_price              :: Maybe Int    -- ^ Average price of bought items in Telegram Stars
-    , acquired_item_count        :: Maybe Int    -- ^ The number of items that were purchased by the current user on the auction
+    , acquired_item_count        :: Maybe Int    -- ^ The number of items that were purchased by the current user at the auction
     , telegram_listed_item_count :: Maybe Int    -- ^ Number of items from the auction being resold on Telegram
     , fragment_listed_item_count :: Maybe Int    -- ^ Number of items from the auction being resold on Fragment
-    , fragment_url               :: Maybe T.Text -- ^ The HTTPS link to the Fragment for the resold items; may be empty if there are no such items being sold on Fragment
+    , fragment_url               :: Maybe T.Text -- ^ The HTTPS link to Fragment for the resold items; may be empty if there are no such items being sold on Fragment
     }
   deriving (Eq, Show)
 

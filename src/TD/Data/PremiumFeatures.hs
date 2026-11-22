@@ -9,9 +9,9 @@ import qualified TD.Data.PremiumLimit as PremiumLimit
 import qualified TD.Data.InternalLinkType as InternalLinkType
 
 data PremiumFeatures
-  = PremiumFeatures -- ^ Contains information about features, available to Premium users
+  = PremiumFeatures -- ^ Contains information about features available to Premium users
     { features     :: Maybe [PremiumFeature.PremiumFeature]   -- ^ The list of available features
-    , limits       :: Maybe [PremiumLimit.PremiumLimit]       -- ^ The list of limits, increased for Premium users
+    , limits       :: Maybe [PremiumLimit.PremiumLimit]       -- ^ The list of limits increased for Premium users
     , payment_link :: Maybe InternalLinkType.InternalLinkType -- ^ An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available
     }
   deriving (Eq, Show)

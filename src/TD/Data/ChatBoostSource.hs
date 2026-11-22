@@ -9,7 +9,7 @@ import qualified Data.Text as T
 -- | Describes source of a chat boost
 data ChatBoostSource
   = ChatBoostSourceGiftCode -- ^ The chat created a Telegram Premium gift code for a user
-    { user_id   :: Maybe Int    -- ^ Identifier of a user, for which the gift code was created
+    { user_id   :: Maybe Int    -- ^ Identifier of a user for whom the gift code was created
     , gift_code :: Maybe T.Text -- ^ The created Telegram Premium gift code, which is known only if this is a gift code for the current user, or it has already been claimed
     }
   | ChatBoostSourceGiveaway -- ^ The chat created a giveaway
@@ -17,9 +17,9 @@ data ChatBoostSource
     , gift_code           :: Maybe T.Text -- ^ The created Telegram Premium gift code if it was used by the user or can be claimed by the current user; an empty string otherwise; for Telegram Premium giveaways only
     , star_count          :: Maybe Int    -- ^ Number of Telegram Stars distributed among winners of the giveaway
     , giveaway_message_id :: Maybe Int    -- ^ Identifier of the corresponding giveaway message; can be an identifier of a deleted message
-    , is_unclaimed        :: Maybe Bool   -- ^ True, if the winner for the corresponding giveaway prize wasn't chosen, because there were not enough participants
+    , is_unclaimed        :: Maybe Bool   -- ^ True, if the winner for the corresponding giveaway prize wasn't chosen because there were not enough participants
     }
-  | ChatBoostSourcePremium -- ^ A user with Telegram Premium subscription or gifted Telegram Premium boosted the chat
+  | ChatBoostSourcePremium -- ^ A user with a Telegram Premium subscription or gifted Telegram Premium boosted the chat
     { user_id :: Maybe Int -- ^ Identifier of the user
     }
   deriving (Eq, Show)

@@ -30,7 +30,7 @@ data LinkPreviewType
   | LinkPreviewTypeAnimation -- ^ The link is a link to an animation
     { animation :: Maybe Animation.Animation -- ^ The animation
     }
-  | LinkPreviewTypeApp -- ^ The link is a link to an app at App Store or Google Play
+  | LinkPreviewTypeApp -- ^ The link is a link to an app in the App Store or on Google Play
     { photo :: Maybe Photo.Photo -- ^ Photo for the app
     }
   | LinkPreviewTypeArticle -- ^ The link is a link to a website
@@ -43,13 +43,14 @@ data LinkPreviewType
     { document        :: Maybe Document.Document             -- ^ Document with the background; may be null for filled backgrounds
     , background_type :: Maybe BackgroundType.BackgroundType -- ^ Type of the background; may be null if unknown
     }
+  | LinkPreviewTypeBotInvite -- ^ The link is a link to invite users to private chats with a bot
   | LinkPreviewTypeChannelBoost -- ^ The link is a link to boost a channel chat
     { _photo :: Maybe ChatPhoto.ChatPhoto -- ^ Photo of the chat; may be null
     }
   | LinkPreviewTypeChat -- ^ The link is a link to a chat
     { _type                :: Maybe InviteLinkChatType.InviteLinkChatType -- ^ Type of the chat
     , _photo               :: Maybe ChatPhoto.ChatPhoto                   -- ^ Photo of the chat; may be null
-    , creates_join_request :: Maybe Bool                                  -- ^ True, if the link only creates join request
+    , creates_join_request :: Maybe Bool                                  -- ^ True, if the link only creates a join request
     }
   | LinkPreviewTypeDirectMessagesChat -- ^ The link is a link to a direct messages chat of a channel
     { _photo :: Maybe ChatPhoto.ChatPhoto -- ^ Photo of the channel chat; may be null
@@ -95,7 +96,7 @@ data LinkPreviewType
     }
   | LinkPreviewTypeGiftAuction -- ^ The link is a link to a gift auction
     { gift             :: Maybe Gift.Gift -- ^ The gift
-    , auction_end_date :: Maybe Int       -- ^ Point in time (Unix timestamp) when the auction will be ended
+    , auction_end_date :: Maybe Int       -- ^ Point in time (Unix timestamp) when the auction will end
     }
   | LinkPreviewTypeGiftCollection -- ^ The link is a link to a gift collection
     { icons :: Maybe [Sticker.Sticker] -- ^ Icons for some gifts from the collection; may be empty
@@ -111,15 +112,15 @@ data LinkPreviewType
     { photo :: Maybe Photo.Photo -- ^ The photo
     }
   | LinkPreviewTypePremiumGiftCode -- ^ The link is a link to a Telegram Premium gift code
-  | LinkPreviewTypeRequestManagedBot -- ^ The link is a link to a dialog for creating a managed bot
+  | LinkPreviewTypeRequestManagedBot -- ^ The link is a link to create a managed bot
   | LinkPreviewTypeShareableChatFolder -- ^ The link is a link to a shareable chat folder
   | LinkPreviewTypeSticker -- ^ The link is a link to a sticker
-    { sticker :: Maybe Sticker.Sticker -- ^ The sticker. It can be an arbitrary WEBP image and can have dimensions bigger than 512
+    { sticker :: Maybe Sticker.Sticker -- ^ The sticker. It can be an arbitrary WEBP image and can have dimensions larger than 512
     }
   | LinkPreviewTypeStickerSet -- ^ The link is a link to a sticker set
     { stickers :: Maybe [Sticker.Sticker] -- ^ Up to 4 stickers from the sticker set
     }
-  | LinkPreviewTypeStory -- ^ The link is a link to a story. Link preview description is unavailable
+  | LinkPreviewTypeStory -- ^ The link is a link to a story. The link preview description is unavailable
     { story_poster_chat_id :: Maybe Int -- ^ The identifier of the chat that posted the story
     , story_id             :: Maybe Int -- ^ Story identifier
     }
@@ -134,10 +135,10 @@ data LinkPreviewType
     { custom_emoji_id :: Maybe Int -- ^ Identifier of the custom emoji corresponding to the style; 0 if none
     }
   | LinkPreviewTypeTheme -- ^ The link is a link to a cloud theme. TDLib has no theme support yet
-    { documents :: Maybe [Document.Document]         -- ^ The list of files with theme description
+    { documents :: Maybe [Document.Document]         -- ^ The list of files with the theme description
     , settings  :: Maybe ThemeSettings.ThemeSettings -- ^ Settings for the cloud theme; may be null if unknown
     }
-  | LinkPreviewTypeUnsupported -- ^ The link preview type is unsupported yet
+  | LinkPreviewTypeUnsupported -- ^ The link preview type isn't supported yet
   | LinkPreviewTypeUpgradedGift -- ^ The link is a link to an upgraded gift
     { _gift :: Maybe UpgradedGift.UpgradedGift -- ^ The gift
     }
@@ -213,6 +214,8 @@ instance I.ShortShow LinkPreviewType where
         [ "document"        `I.p` document_
         , "background_type" `I.p` background_type_
         ]
+  shortShow LinkPreviewTypeBotInvite
+      = "LinkPreviewTypeBotInvite"
   shortShow LinkPreviewTypeChannelBoost
     { _photo = _photo_
     }
@@ -494,6 +497,7 @@ instance AT.FromJSON LinkPreviewType where
       "linkPreviewTypeArticle"                 -> parseLinkPreviewTypeArticle v
       "linkPreviewTypeAudio"                   -> parseLinkPreviewTypeAudio v
       "linkPreviewTypeBackground"              -> parseLinkPreviewTypeBackground v
+      "linkPreviewTypeBotInvite"               -> pure LinkPreviewTypeBotInvite
       "linkPreviewTypeChannelBoost"            -> parseLinkPreviewTypeChannelBoost v
       "linkPreviewTypeChat"                    -> parseLinkPreviewTypeChat v
       "linkPreviewTypeDirectMessagesChat"      -> parseLinkPreviewTypeDirectMessagesChat v

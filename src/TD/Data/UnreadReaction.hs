@@ -10,7 +10,7 @@ import qualified TD.Data.MessageSender as MessageSender
 data UnreadReaction
   = UnreadReaction -- ^ Contains information about an unread reaction to a message
     { _type     :: Maybe ReactionType.ReactionType   -- ^ Type of the reaction
-    , sender_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender, added the reaction
+    , sender_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender who added the reaction
     , is_big    :: Maybe Bool                        -- ^ True, if the reaction was added with a big animation
     }
   deriving (Eq, Show)

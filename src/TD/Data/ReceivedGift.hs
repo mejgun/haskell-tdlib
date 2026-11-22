@@ -25,14 +25,14 @@ data ReceivedGift
     , date                             :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the gift was sent
     , gift                             :: Maybe SentGift.SentGift           -- ^ The gift
     , collection_ids                   :: Maybe [Int]                       -- ^ Identifiers of collections to which the gift is added; only for the receiver of the gift
-    , sell_star_count                  :: Maybe Int                         -- ^ Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the current user
+    , sell_star_count                  :: Maybe Int                         -- ^ Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption("gift_sell_period") seconds from its sending; 0 if the gift can't be sold by the receiver
     , prepaid_upgrade_star_count       :: Maybe Int                         -- ^ Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift
-    , is_upgrade_separate              :: Maybe Bool                        -- ^ True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost
+    , is_upgrade_separate              :: Maybe Bool                        -- ^ True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost
     , transfer_star_count              :: Maybe Int                         -- ^ Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift
-    , drop_original_details_star_count :: Maybe Int                         -- ^ Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift
+    , drop_original_details_star_count :: Maybe Int                         -- ^ Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available; only for the receiver of the gift
     , next_transfer_date               :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift
     , next_resale_date                 :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
-    , export_date                      :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the upgraded gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift
+    , mint_date                        :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the upgraded gift can be minted as an NFT; can be in the past; 0 if the gift can't be minted; only for the receiver of the gift
     , prepaid_upgrade_hash             :: Maybe T.Text                      -- ^ If non-empty, then the user can pay for an upgrade of the gift using buyGiftUpgrade
     , craft_date                       :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the gift can be used to craft another gift; can be in the past; only for the receiver of the gift
     }
@@ -61,7 +61,7 @@ instance I.ShortShow ReceivedGift where
     , drop_original_details_star_count = drop_original_details_star_count_
     , next_transfer_date               = next_transfer_date_
     , next_resale_date                 = next_resale_date_
-    , export_date                      = export_date_
+    , mint_date                        = mint_date_
     , prepaid_upgrade_hash             = prepaid_upgrade_hash_
     , craft_date                       = craft_date_
     }
@@ -88,7 +88,7 @@ instance I.ShortShow ReceivedGift where
         , "drop_original_details_star_count" `I.p` drop_original_details_star_count_
         , "next_transfer_date"               `I.p` next_transfer_date_
         , "next_resale_date"                 `I.p` next_resale_date_
-        , "export_date"                      `I.p` export_date_
+        , "mint_date"                        `I.p` mint_date_
         , "prepaid_upgrade_hash"             `I.p` prepaid_upgrade_hash_
         , "craft_date"                       `I.p` craft_date_
         ]
@@ -125,7 +125,7 @@ instance AT.FromJSON ReceivedGift where
         drop_original_details_star_count_ <- o A..:?  "drop_original_details_star_count"
         next_transfer_date_               <- o A..:?  "next_transfer_date"
         next_resale_date_                 <- o A..:?  "next_resale_date"
-        export_date_                      <- o A..:?  "export_date"
+        mint_date_                        <- o A..:?  "mint_date"
         prepaid_upgrade_hash_             <- o A..:?  "prepaid_upgrade_hash"
         craft_date_                       <- o A..:?  "craft_date"
         pure $ ReceivedGift
@@ -150,7 +150,7 @@ instance AT.FromJSON ReceivedGift where
           , drop_original_details_star_count = drop_original_details_star_count_
           , next_transfer_date               = next_transfer_date_
           , next_resale_date                 = next_resale_date_
-          , export_date                      = export_date_
+          , mint_date                        = mint_date_
           , prepaid_upgrade_hash             = prepaid_upgrade_hash_
           , craft_date                       = craft_date_
           }

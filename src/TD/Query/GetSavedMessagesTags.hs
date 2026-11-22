@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 -- | Returns tags used in Saved Messages or a Saved Messages topic. Returns 'TD.Data.SavedMessagesTags.SavedMessagesTags'
 data GetSavedMessagesTags
   = GetSavedMessagesTags
-    { saved_messages_topic_id :: Maybe Int -- ^ Identifier of Saved Messages topic which tags will be returned; pass 0 to get all Saved Messages tags
+    { saved_messages_topic_id :: Maybe Int -- ^ Identifier of the Saved Messages topic whose tags will be returned; pass 0 to get all Saved Messages tags
     }
   deriving (Eq, Show)
 

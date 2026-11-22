@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 
 data GiftPurchaseLimits
   = GiftPurchaseLimits -- ^ Describes the maximum number of times that a specific gift can be purchased
-    { total_count     :: Maybe Int -- ^ The maximum number of times the gifts can be purchased
+    { total_count     :: Maybe Int -- ^ The maximum number of times the gift can be purchased
     , remaining_count :: Maybe Int -- ^ Number of remaining times the gift can be purchased
     }
   deriving (Eq, Show)

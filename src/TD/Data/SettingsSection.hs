@@ -33,7 +33,7 @@ data SettingsSection
     { subsection :: Maybe T.Text -- ^ Subsection of the section; may be one of "", "enable-browser", "clear-cookies", "clear-cache", "history", "clear-history", "never-open", "clear-list", "search"
     }
   | SettingsSectionLanguage -- ^ The application language section
-    { subsection :: Maybe T.Text -- ^ Subsection of the section; may be one of "", "show-button" for Show Translate Button toggle, "translate-chats" for Translate Entire Chats toggle, "do-not-translate" - for Do Not Translate language list
+    { subsection :: Maybe T.Text -- ^ Subsection of the section; may be one of "", "show-button" for the Show Translate Button toggle, "translate-chats" for the Translate Entire Chats toggle, "do-not-translate" for the Do Not Translate language list
     }
   | SettingsSectionMyStars -- ^ The Telegram Star balance and transaction section
     { subsection :: Maybe T.Text -- ^ Subsection of the section; may be one of "", "top-up", "stats", "gift", "earn"

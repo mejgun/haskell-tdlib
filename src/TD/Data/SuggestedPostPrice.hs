@@ -11,7 +11,7 @@ data SuggestedPostPrice
     { star_count :: Maybe Int -- ^ The Telegram Star amount expected to be paid for the post; getOption("suggested_post_star_count_min")-getOption("suggested_post_star_count_max")
     }
   | SuggestedPostPriceGram -- ^ Describes price of a suggested post in TON Grams
-    { gram_cent_count :: Maybe Int -- ^ The amount of 1/100 of Gram expected to be paid for the post; getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max")
+    { gram_cent_count :: Maybe Int -- ^ The amount of 1/100 of a Gram expected to be paid for the post; getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max")
     }
   deriving (Eq, Show)
 

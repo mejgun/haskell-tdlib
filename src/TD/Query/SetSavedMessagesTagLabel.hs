@@ -9,10 +9,10 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ReactionType as ReactionType
 import qualified Data.Text as T
 
--- | Changes label of a Saved Messages tag; for Telegram Premium users only. Returns 'TD.Data.Ok.Ok'
+-- | Changes the label of a Saved Messages tag; for Telegram Premium users only. Returns 'TD.Data.Ok.Ok'
 data SetSavedMessagesTagLabel
   = SetSavedMessagesTagLabel
-    { tag   :: Maybe ReactionType.ReactionType -- ^ The tag which label will be changed
+    { tag   :: Maybe ReactionType.ReactionType -- ^ The tag whose label will be changed
     , label :: Maybe T.Text                    -- ^ New label for the tag; 0-12 characters
     }
   deriving (Eq, Show)

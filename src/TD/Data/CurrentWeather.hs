@@ -8,7 +8,7 @@ import qualified Data.Text as T
 
 data CurrentWeather
   = CurrentWeather -- ^ Describes the current weather
-    { temperature :: Maybe Double -- ^ Temperature, in degree Celsius
+    { temperature :: Maybe Double -- ^ Temperature, in degrees Celsius
     , emoji       :: Maybe T.Text -- ^ Emoji representing the weather
     }
   deriving (Eq, Show)

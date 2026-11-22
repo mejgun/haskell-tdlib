@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Removes a custom text composition style from the list of used by the user styles. If the style was created by the current user, then it can only be deleted. Returns 'TD.Data.Ok.Ok'
+-- | Removes a custom text composition style from the list of styles used by the user. If the style was created by the current user, then it can only be deleted. Returns 'TD.Data.Ok.Ok'
 data RemoveTextCompositionStyle
   = RemoveTextCompositionStyle
     { name :: Maybe T.Text -- ^ Name of the style

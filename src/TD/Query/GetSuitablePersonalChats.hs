@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns a list of channel chats, which can be used as a personal chat. Returns 'TD.Data.Chats.Chats'
+-- | Returns a list of channel chats that can be used as a personal chat. Returns 'TD.Data.Chats.Chats'
 data GetSuitablePersonalChats
   = GetSuitablePersonalChats
   deriving (Eq, Show)

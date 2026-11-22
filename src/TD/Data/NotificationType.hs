@@ -11,17 +11,17 @@ import qualified TD.Data.PushMessageContent as PushMessageContent
 
 -- | Contains detailed information about a notification
 data NotificationType
-  = NotificationTypeNewMessage -- ^ New message was received
+  = NotificationTypeNewMessage -- ^ A new message was received
     { message      :: Maybe Message.Message -- ^ The message
     , show_preview :: Maybe Bool            -- ^ True, if message content must be displayed in notifications
     }
-  | NotificationTypeNewSecretChat -- ^ New secret chat was created
-  | NotificationTypeNewCall -- ^ New call was received
+  | NotificationTypeNewSecretChat -- ^ A new secret chat was created
+  | NotificationTypeNewCall -- ^ A new call was received
     { call_id :: Maybe Int -- ^ Call identifier
     }
-  | NotificationTypeNewPushMessage -- ^ New message was received through a push notification
-    { message_id  :: Maybe Int                                   -- ^ The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied in the same chat
-    , sender_id   :: Maybe MessageSender.MessageSender           -- ^ Identifier of the sender of the message. Corresponding user or chat may be inaccessible
+  | NotificationTypeNewPushMessage -- ^ A new message was received through a push notification
+    { message_id  :: Maybe Int                                   -- ^ The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied to in the same chat
+    , sender_id   :: Maybe MessageSender.MessageSender           -- ^ Identifier of the sender of the message. The corresponding user or chat may be inaccessible
     , sender_name :: Maybe T.Text                                -- ^ Name of the sender
     , is_outgoing :: Maybe Bool                                  -- ^ True, if the message is outgoing
     , content     :: Maybe PushMessageContent.PushMessageContent -- ^ Push message content

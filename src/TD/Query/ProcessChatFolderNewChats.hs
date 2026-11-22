@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data ProcessChatFolderNewChats
   = ProcessChatFolderNewChats
     { chat_folder_id :: Maybe Int   -- ^ Chat folder identifier
-    , added_chat_ids :: Maybe [Int] -- ^ Identifiers of the new chats, which are added to the chat folder. The chats are automatically joined if they aren't joined yet
+    , added_chat_ids :: Maybe [Int] -- ^ Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet
     }
   deriving (Eq, Show)
 

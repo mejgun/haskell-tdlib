@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 
 data StarSubscriptionPricing
   = StarSubscriptionPricing -- ^ Describes subscription plan paid in Telegram Stars
-    { period     :: Maybe Int -- ^ The number of seconds between consecutive Telegram Star debiting
+    { period     :: Maybe Int -- ^ The number of seconds between consecutive Telegram Star debits
     , star_count :: Maybe Int -- ^ The Telegram Star amount that must be paid for each period
     }
   deriving (Eq, Show)

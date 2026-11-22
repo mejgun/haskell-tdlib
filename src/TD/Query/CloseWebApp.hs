@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 -- | Informs TDLib that a previously opened Web App was closed. Returns 'TD.Data.Ok.Ok'
 data CloseWebApp
   = CloseWebApp
-    { web_app_launch_id :: Maybe Int -- ^ Identifier of Web App launch, received from openWebApp
+    { web_app_launch_id :: Maybe Int -- ^ Identifier of the Web App launch, received from openWebApp
     }
   deriving (Eq, Show)
 

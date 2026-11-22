@@ -9,7 +9,7 @@ import qualified Data.Text as T
 
 data TonWalletTransactions
   = TonWalletTransactions -- ^ Represents a list of TON Gram transactions
-    { gram_amount  :: Maybe Int                                         -- ^ The total amount of owned TON Grams, in the smallest units of the cryptocurrency
+    { gram_amount  :: Maybe Int                                         -- ^ The total owned amount, in the smallest units of TON Grams
     , transactions :: Maybe [TonWalletTransaction.TonWalletTransaction] -- ^ List of transactions
     , next_offset  :: Maybe T.Text                                      -- ^ The offset for the next request. If empty, then there are no more results
     }

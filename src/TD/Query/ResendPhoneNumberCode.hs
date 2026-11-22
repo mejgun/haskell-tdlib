@@ -10,7 +10,7 @@ import qualified TD.Data.ResendCodeReason as ResendCodeReason
 -- | Resends the authentication code sent to a phone number. Works only if the previously received authenticationCodeInfo.next_type was not null and the server-specified timeout has passed. Returns 'TD.Data.AuthenticationCodeInfo.AuthenticationCodeInfo'
 data ResendPhoneNumberCode
   = ResendPhoneNumberCode
-    { reason :: Maybe ResendCodeReason.ResendCodeReason -- ^ Reason of code resending; pass null if unknown
+    { reason :: Maybe ResendCodeReason.ResendCodeReason -- ^ Reason for code resending; pass null if unknown
     }
   deriving (Eq, Show)
 

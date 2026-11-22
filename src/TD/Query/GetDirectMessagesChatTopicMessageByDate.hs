@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data GetDirectMessagesChatTopicMessageByDate
   = GetDirectMessagesChatTopicMessageByDate
     { chat_id  :: Maybe Int -- ^ Chat identifier of the channel direct messages chat
-    , topic_id :: Maybe Int -- ^ Identifier of the topic which messages will be fetched
+    , topic_id :: Maybe Int -- ^ Identifier of the topic whose messages will be fetched
     , date     :: Maybe Int -- ^ Point in time (Unix timestamp) relative to which to search for messages
     }
   deriving (Eq, Show)

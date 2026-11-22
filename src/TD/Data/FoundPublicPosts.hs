@@ -13,7 +13,7 @@ data FoundPublicPosts
     { messages            :: Maybe [Message.Message]                             -- ^ List of found public posts
     , next_offset         :: Maybe T.Text                                        -- ^ The offset for the next request. If empty, then there are no more results
     , search_limits       :: Maybe PublicPostSearchLimits.PublicPostSearchLimits -- ^ Updated public post search limits after the query; repeated requests with the same query will be free; may be null if they didn't change
-    , are_limits_exceeded :: Maybe Bool                                          -- ^ True, if the query has failed because search limits are exceeded. In this case search_limits.daily_free_query_count will be equal to 0
+    , are_limits_exceeded :: Maybe Bool                                          -- ^ True, if the query has failed because search limits are exceeded. In this case, search_limits.daily_free_query_count will be equal to 0
     }
   deriving (Eq, Show)
 

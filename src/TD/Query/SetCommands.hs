@@ -14,7 +14,7 @@ import qualified TD.Data.BotCommand as BotCommand
 data SetCommands
   = SetCommands
     { scope         :: Maybe BotCommandScope.BotCommandScope -- ^ The scope to which the commands are relevant; pass null to change commands in the default bot command scope
-    , language_code :: Maybe T.Text                          -- ^ A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope, for which language there are no dedicated commands
+    , language_code :: Maybe T.Text                          -- ^ A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope for whose language there are no dedicated commands
     , commands      :: Maybe [BotCommand.BotCommand]         -- ^ List of the bot's commands
     }
   deriving (Eq, Show)

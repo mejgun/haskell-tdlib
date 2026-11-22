@@ -5,13 +5,13 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Describes conditions for sending of away messages by a Telegram Business account
+-- | Describes conditions for sending away messages by a Telegram Business account
 data BusinessAwayMessageSchedule
   = BusinessAwayMessageScheduleAlways -- ^ Send away messages always
   | BusinessAwayMessageScheduleOutsideOfOpeningHours -- ^ Send away messages outside of the business opening hours
   | BusinessAwayMessageScheduleCustom -- ^ Send away messages only in the specified time span
     { start_date :: Maybe Int -- ^ Point in time (Unix timestamp) when the away messages will start to be sent
-    , end_date   :: Maybe Int -- ^ Point in time (Unix timestamp) when the away messages will stop to be sent
+    , end_date   :: Maybe Int -- ^ Point in time (Unix timestamp) when the away messages will stop being sent
     }
   deriving (Eq, Show)
 

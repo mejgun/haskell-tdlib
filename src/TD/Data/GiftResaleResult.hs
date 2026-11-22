@@ -9,10 +9,10 @@ import qualified TD.Data.GiftResalePrice as GiftResalePrice
 
 -- | Describes result of sending a resold gift
 data GiftResaleResult
-  = GiftResaleResultOk -- ^ Operation was successfully completed
+  = GiftResaleResultOk -- ^ The operation was successfully completed
     { received_gift_id :: Maybe T.Text -- ^ Unique identifier of the received gift; only for the gifts sent to the current user
     }
-  | GiftResaleResultPriceIncreased -- ^ Operation has failed, because price has increased. If the price has decreased, then the buying will succeed anyway
+  | GiftResaleResultPriceIncreased -- ^ The operation has failed because the price has increased. If the price has decreased, then the buying will succeed anyway
     { price :: Maybe GiftResalePrice.GiftResalePrice -- ^ New price for the gift
     }
   deriving (Eq, Show)

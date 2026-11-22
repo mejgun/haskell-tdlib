@@ -13,7 +13,7 @@ data Contact
     { phone_number :: Maybe T.Text -- ^ Phone number of the user
     , first_name   :: Maybe T.Text -- ^ First name of the user; 1-64 characters
     , last_name    :: Maybe T.Text -- ^ Last name of the user; 0-64 characters
-    , vcard        :: Maybe T.Text -- ^ Additional data about the user in a form of vCard; 0-2048 bytes in length
+    , vcard        :: Maybe T.Text -- ^ Additional data about the user in the form of a vCard; 0-2048 bytes in length
     , user_id      :: Maybe Int    -- ^ Identifier of the user, if known; 0 otherwise
     }
   deriving (Eq, Show)

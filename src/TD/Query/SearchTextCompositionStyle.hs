@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Searches a custom text composition style by its name. Returns 'TD.Data.TextCompositionStyle.TextCompositionStyle'
+-- | Searches for a custom text composition style by its name. Returns 'TD.Data.TextCompositionStyle.TextCompositionStyle'
 data SearchTextCompositionStyle
   = SearchTextCompositionStyle
     { name :: Maybe T.Text -- ^ Name of the style

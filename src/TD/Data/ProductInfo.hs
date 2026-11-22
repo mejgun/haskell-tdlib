@@ -9,7 +9,7 @@ import qualified TD.Data.FormattedText as FormattedText
 import qualified TD.Data.Photo as Photo
 
 data ProductInfo
-  = ProductInfo -- ^ Contains information about a product that can be paid with invoice
+  = ProductInfo -- ^ Contains information about a product that can be paid for with an invoice
     { title       :: Maybe T.Text                      -- ^ Product title
     , description :: Maybe FormattedText.FormattedText -- ^ Product description
     , photo       :: Maybe Photo.Photo                 -- ^ Product photo; may be null

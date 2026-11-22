@@ -71,6 +71,7 @@ import qualified TD.Data.ChatJoinResult as ChatJoinResult
 import qualified TD.Data.ChatLists as ChatLists
 import qualified TD.Data.ChatMember as ChatMember
 import qualified TD.Data.ChatMembers as ChatMembers
+import qualified TD.Data.ChatMessageCounts as ChatMessageCounts
 import qualified TD.Data.ChatMessageSenders as ChatMessageSenders
 import qualified TD.Data.ChatPhotos as ChatPhotos
 import qualified TD.Data.ChatRevenueStatistics as ChatRevenueStatistics
@@ -134,6 +135,8 @@ import qualified TD.Data.GiftAuctionState as GiftAuctionState
 import qualified TD.Data.GiftChatThemes as GiftChatThemes
 import qualified TD.Data.GiftCollection as GiftCollection
 import qualified TD.Data.GiftCollections as GiftCollections
+import qualified TD.Data.GiftOnChainPurchaseOfferTransaction as GiftOnChainPurchaseOfferTransaction
+import qualified TD.Data.GiftOnChainSaleTransaction as GiftOnChainSaleTransaction
 import qualified TD.Data.GiftResaleResult as GiftResaleResult
 import qualified TD.Data.GiftUpgradePreview as GiftUpgradePreview
 import qualified TD.Data.GiftUpgradeVariants as GiftUpgradeVariants
@@ -243,6 +246,7 @@ import qualified TD.Data.SecretChat as SecretChat
 import qualified TD.Data.Session as Session
 import qualified TD.Data.Sessions as Sessions
 import qualified TD.Data.SpeechRecognitionLanguages as SpeechRecognitionLanguages
+import qualified TD.Data.SpeechRecognitionModels as SpeechRecognitionModels
 import qualified TD.Data.SponsoredChats as SponsoredChats
 import qualified TD.Data.SponsoredMessages as SponsoredMessages
 import qualified TD.Data.StakeDiceState as StakeDiceState
@@ -325,325 +329,329 @@ import qualified TD.Data.WidgetPublicData as WidgetPublicData
 import qualified TD.Data.WidgetQueryAnswer as WidgetQueryAnswer
 
 data GeneralResult
-    = AccountTtl                         AccountTtl.AccountTtl
-    | AddedProxies                       AddedProxies.AddedProxies
-    | AddedProxy                         AddedProxy.AddedProxy
-    | AddedReactions                     AddedReactions.AddedReactions
-    | AnimatedEmoji                      AnimatedEmoji.AnimatedEmoji
-    | Animation                          Animation.Animation
-    | Animations                         Animations.Animations
-    | ArchiveChatListSettings            ArchiveChatListSettings.ArchiveChatListSettings
-    | AttachmentMenuBot                  AttachmentMenuBot.AttachmentMenuBot
-    | Audios                             Audios.Audios
-    | AuthenticationCodeInfo             AuthenticationCodeInfo.AuthenticationCodeInfo
-    | AuthorizationState                 AuthorizationState.AuthorizationState
-    | AutoDownloadSettingsPresets        AutoDownloadSettingsPresets.AutoDownloadSettingsPresets
-    | AutosaveSettings                   AutosaveSettings.AutosaveSettings
-    | AvailableGifts                     AvailableGifts.AvailableGifts
-    | AvailableReactions                 AvailableReactions.AvailableReactions
-    | Background                         Background.Background
-    | Backgrounds                        Backgrounds.Backgrounds
-    | BankCardInfo                       BankCardInfo.BankCardInfo
-    | BasicGroup                         BasicGroup.BasicGroup
-    | BasicGroupFullInfo                 BasicGroupFullInfo.BasicGroupFullInfo
-    | BotAccessSettings                  BotAccessSettings.BotAccessSettings
-    | BotCommands                        BotCommands.BotCommands
-    | BotMediaPreview                    BotMediaPreview.BotMediaPreview
-    | BotMediaPreviewInfo                BotMediaPreviewInfo.BotMediaPreviewInfo
-    | BotMediaPreviews                   BotMediaPreviews.BotMediaPreviews
-    | BotMenuButton                      BotMenuButton.BotMenuButton
-    | BusinessChatLink                   BusinessChatLink.BusinessChatLink
-    | BusinessChatLinkInfo               BusinessChatLinkInfo.BusinessChatLinkInfo
-    | BusinessChatLinks                  BusinessChatLinks.BusinessChatLinks
-    | BusinessConnectedBotInfo           BusinessConnectedBotInfo.BusinessConnectedBotInfo
-    | BusinessConnection                 BusinessConnection.BusinessConnection
-    | BusinessFeatures                   BusinessFeatures.BusinessFeatures
-    | BusinessMessage                    BusinessMessage.BusinessMessage
-    | BusinessMessages                   BusinessMessages.BusinessMessages
-    | CallId                             CallId.CallId
-    | CallbackQueryAnswer                CallbackQueryAnswer.CallbackQueryAnswer
-    | CanPostStoryResult                 CanPostStoryResult.CanPostStoryResult
-    | CanSendGiftResult                  CanSendGiftResult.CanSendGiftResult
-    | CanSendMessageToUserResult         CanSendMessageToUserResult.CanSendMessageToUserResult
-    | CanTransferOwnershipResult         CanTransferOwnershipResult.CanTransferOwnershipResult
-    | Chat                               Chat.Chat
-    | ChatActiveStories                  ChatActiveStories.ChatActiveStories
-    | ChatAdministrators                 ChatAdministrators.ChatAdministrators
-    | ChatBoostFeatures                  ChatBoostFeatures.ChatBoostFeatures
-    | ChatBoostLevelFeatures             ChatBoostLevelFeatures.ChatBoostLevelFeatures
-    | ChatBoostLink                      ChatBoostLink.ChatBoostLink
-    | ChatBoostLinkInfo                  ChatBoostLinkInfo.ChatBoostLinkInfo
-    | ChatBoostSlots                     ChatBoostSlots.ChatBoostSlots
-    | ChatBoostStatus                    ChatBoostStatus.ChatBoostStatus
-    | ChatEvents                         ChatEvents.ChatEvents
-    | ChatFolder                         ChatFolder.ChatFolder
-    | ChatFolderIcon                     ChatFolderIcon.ChatFolderIcon
-    | ChatFolderInfo                     ChatFolderInfo.ChatFolderInfo
-    | ChatFolderInviteLink               ChatFolderInviteLink.ChatFolderInviteLink
-    | ChatFolderInviteLinkInfo           ChatFolderInviteLinkInfo.ChatFolderInviteLinkInfo
-    | ChatFolderInviteLinks              ChatFolderInviteLinks.ChatFolderInviteLinks
-    | ChatInviteLink                     ChatInviteLink.ChatInviteLink
-    | ChatInviteLinkCounts               ChatInviteLinkCounts.ChatInviteLinkCounts
-    | ChatInviteLinkInfo                 ChatInviteLinkInfo.ChatInviteLinkInfo
-    | ChatInviteLinkMembers              ChatInviteLinkMembers.ChatInviteLinkMembers
-    | ChatInviteLinks                    ChatInviteLinks.ChatInviteLinks
-    | ChatJoinRequests                   ChatJoinRequests.ChatJoinRequests
-    | ChatJoinResult                     ChatJoinResult.ChatJoinResult
-    | ChatLists                          ChatLists.ChatLists
-    | ChatMember                         ChatMember.ChatMember
-    | ChatMembers                        ChatMembers.ChatMembers
-    | ChatMessageSenders                 ChatMessageSenders.ChatMessageSenders
-    | ChatPhotos                         ChatPhotos.ChatPhotos
-    | ChatRevenueStatistics              ChatRevenueStatistics.ChatRevenueStatistics
-    | ChatRevenueTransactions            ChatRevenueTransactions.ChatRevenueTransactions
-    | ChatStatistics                     ChatStatistics.ChatStatistics
-    | Chats                              Chats.Chats
-    | CheckChatUsernameResult            CheckChatUsernameResult.CheckChatUsernameResult
-    | CheckStickerSetNameResult          CheckStickerSetNameResult.CheckStickerSetNameResult
-    | CollectibleItemInfo                CollectibleItemInfo.CollectibleItemInfo
-    | Communities                        Communities.Communities
-    | CommunityAddChatRequests           CommunityAddChatRequests.CommunityAddChatRequests
-    | CommunityFullInfo                  CommunityFullInfo.CommunityFullInfo
-    | CommunityId                        CommunityId.CommunityId
-    | CommunityMemberChats               CommunityMemberChats.CommunityMemberChats
-    | ConnectedAffiliateProgram          ConnectedAffiliateProgram.ConnectedAffiliateProgram
-    | ConnectedAffiliatePrograms         ConnectedAffiliatePrograms.ConnectedAffiliatePrograms
-    | ConnectedWebsites                  ConnectedWebsites.ConnectedWebsites
-    | Count                              Count.Count
-    | Countries                          Countries.Countries
-    | CountryInfo                        CountryInfo.CountryInfo
-    | CraftGiftResult                    CraftGiftResult.CraftGiftResult
-    | CreatedBasicGroupChat              CreatedBasicGroupChat.CreatedBasicGroupChat
-    | Currencies                         Currencies.Currencies
-    | CurrencyExchangeRates              CurrencyExchangeRates.CurrencyExchangeRates
-    | CurrentWeather                     CurrentWeather.CurrentWeather
-    | CustomRequestResult                CustomRequestResult.CustomRequestResult
-    | Data                               Data.Data
-    | DatabaseStatistics                 DatabaseStatistics.DatabaseStatistics
-    | DeepLinkInfo                       DeepLinkInfo.DeepLinkInfo
-    | DirectMessagesChatTopic            DirectMessagesChatTopic.DirectMessagesChatTopic
-    | EmailAddressAuthenticationCodeInfo EmailAddressAuthenticationCodeInfo.EmailAddressAuthenticationCodeInfo
-    | EmojiCategories                    EmojiCategories.EmojiCategories
-    | EmojiKeywords                      EmojiKeywords.EmojiKeywords
-    | EmojiReaction                      EmojiReaction.EmojiReaction
-    | EmojiStatusCustomEmojis            EmojiStatusCustomEmojis.EmojiStatusCustomEmojis
-    | EmojiStatuses                      EmojiStatuses.EmojiStatuses
-    | Emojis                             Emojis.Emojis
-    | Error                              Error.Error
-    | FailedToAddMembers                 FailedToAddMembers.FailedToAddMembers
-    | File                               File.File
-    | FileDownloadedPrefixSize           FileDownloadedPrefixSize.FileDownloadedPrefixSize
-    | FixedText                          FixedText.FixedText
-    | FormattedText                      FormattedText.FormattedText
-    | ForumTopic                         ForumTopic.ForumTopic
-    | ForumTopicInfo                     ForumTopicInfo.ForumTopicInfo
-    | ForumTopics                        ForumTopics.ForumTopics
-    | FoundAffiliatePrograms             FoundAffiliatePrograms.FoundAffiliatePrograms
-    | FoundChatBoosts                    FoundChatBoosts.FoundChatBoosts
-    | FoundChatMessages                  FoundChatMessages.FoundChatMessages
-    | FoundFileDownloads                 FoundFileDownloads.FoundFileDownloads
-    | FoundMessages                      FoundMessages.FoundMessages
-    | FoundPosition                      FoundPosition.FoundPosition
-    | FoundPositions                     FoundPositions.FoundPositions
-    | FoundPublicPosts                   FoundPublicPosts.FoundPublicPosts
-    | FoundStories                       FoundStories.FoundStories
-    | FoundUsers                         FoundUsers.FoundUsers
-    | FoundWebApp                        FoundWebApp.FoundWebApp
-    | GameHighScores                     GameHighScores.GameHighScores
-    | GiftAuctionAcquiredGifts           GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts
-    | GiftAuctionState                   GiftAuctionState.GiftAuctionState
-    | GiftChatThemes                     GiftChatThemes.GiftChatThemes
-    | GiftCollection                     GiftCollection.GiftCollection
-    | GiftCollections                    GiftCollections.GiftCollections
-    | GiftResaleResult                   GiftResaleResult.GiftResaleResult
-    | GiftUpgradePreview                 GiftUpgradePreview.GiftUpgradePreview
-    | GiftUpgradeVariants                GiftUpgradeVariants.GiftUpgradeVariants
-    | GiftsForCrafting                   GiftsForCrafting.GiftsForCrafting
-    | GiftsForResale                     GiftsForResale.GiftsForResale
-    | GiveawayInfo                       GiveawayInfo.GiveawayInfo
-    | GramRevenueStatistics              GramRevenueStatistics.GramRevenueStatistics
-    | GroupCall                          GroupCall.GroupCall
-    | GroupCallId                        GroupCallId.GroupCallId
-    | GroupCallInfo                      GroupCallInfo.GroupCallInfo
-    | GroupCallParticipant               GroupCallParticipant.GroupCallParticipant
-    | GroupCallParticipants              GroupCallParticipants.GroupCallParticipants
-    | GroupCallStreams                   GroupCallStreams.GroupCallStreams
-    | Hashtags                           Hashtags.Hashtags
-    | HttpUrl                            HttpUrl.HttpUrl
-    | ImportedContacts                   ImportedContacts.ImportedContacts
-    | InlineMessageId                    InlineMessageId.InlineMessageId
-    | InlineQueryResults                 InlineQueryResults.InlineQueryResults
-    | InternalLinkType                   InternalLinkType.InternalLinkType
-    | InviteGroupCallParticipantResult   InviteGroupCallParticipantResult.InviteGroupCallParticipantResult
-    | JsonValue                          JsonValue.JsonValue
-    | KeyboardButton                     KeyboardButton.KeyboardButton
-    | LanguagePackInfo                   LanguagePackInfo.LanguagePackInfo
-    | LanguagePackStringValue            LanguagePackStringValue.LanguagePackStringValue
-    | LanguagePackStrings                LanguagePackStrings.LanguagePackStrings
-    | LinkPreview                        LinkPreview.LinkPreview
-    | LiveStoryDonors                    LiveStoryDonors.LiveStoryDonors
-    | LocalizationTargetInfo             LocalizationTargetInfo.LocalizationTargetInfo
-    | LogStream                          LogStream.LogStream
-    | LogTags                            LogTags.LogTags
-    | LogVerbosityLevel                  LogVerbosityLevel.LogVerbosityLevel
-    | LoginUrlInfo                       LoginUrlInfo.LoginUrlInfo
-    | MainWebApp                         MainWebApp.MainWebApp
-    | Message                            Message.Message
-    | MessageAutoDeleteTime              MessageAutoDeleteTime.MessageAutoDeleteTime
-    | MessageCalendar                    MessageCalendar.MessageCalendar
-    | MessageEffect                      MessageEffect.MessageEffect
-    | MessageFileType                    MessageFileType.MessageFileType
-    | MessageLink                        MessageLink.MessageLink
-    | MessageLinkInfo                    MessageLinkInfo.MessageLinkInfo
-    | MessagePositions                   MessagePositions.MessagePositions
-    | MessageProperties                  MessageProperties.MessageProperties
-    | MessageReadDate                    MessageReadDate.MessageReadDate
-    | MessageSender                      MessageSender.MessageSender
-    | MessageSenders                     MessageSenders.MessageSenders
-    | MessageStatistics                  MessageStatistics.MessageStatistics
-    | MessageThreadInfo                  MessageThreadInfo.MessageThreadInfo
-    | MessageViewers                     MessageViewers.MessageViewers
-    | Messages                           Messages.Messages
-    | NetworkStatistics                  NetworkStatistics.NetworkStatistics
-    | NewChatPrivacySettings             NewChatPrivacySettings.NewChatPrivacySettings
-    | NotificationSound                  NotificationSound.NotificationSound
-    | NotificationSounds                 NotificationSounds.NotificationSounds
-    | OauthLinkInfo                      OauthLinkInfo.OauthLinkInfo
-    | Ok                                 Ok.Ok
-    | OnRampPaymentAvailability          OnRampPaymentAvailability.OnRampPaymentAvailability
-    | OnRampPaymentLimits                OnRampPaymentLimits.OnRampPaymentLimits
-    | OnRampPaymentQuote                 OnRampPaymentQuote.OnRampPaymentQuote
-    | OnRampPaymentSession               OnRampPaymentSession.OnRampPaymentSession
-    | OnRampProviders                    OnRampProviders.OnRampProviders
-    | OptionValue                        OptionValue.OptionValue
-    | OrderInfo                          OrderInfo.OrderInfo
-    | Outline                            Outline.Outline
-    | Passkey                            Passkey.Passkey
-    | Passkeys                           Passkeys.Passkeys
-    | PassportAuthorizationForm          PassportAuthorizationForm.PassportAuthorizationForm
-    | PassportElement                    PassportElement.PassportElement
-    | PassportElements                   PassportElements.PassportElements
-    | PassportElementsWithErrors         PassportElementsWithErrors.PassportElementsWithErrors
-    | PasswordState                      PasswordState.PasswordState
-    | PaymentForm                        PaymentForm.PaymentForm
-    | PaymentReceipt                     PaymentReceipt.PaymentReceipt
-    | PaymentResult                      PaymentResult.PaymentResult
-    | PhoneNumberInfo                    PhoneNumberInfo.PhoneNumberInfo
-    | PollOptionProperties               PollOptionProperties.PollOptionProperties
-    | PollVoteStatistics                 PollVoteStatistics.PollVoteStatistics
-    | PollVoters                         PollVoters.PollVoters
-    | PremiumFeatures                    PremiumFeatures.PremiumFeatures
-    | PremiumGiftCodeInfo                PremiumGiftCodeInfo.PremiumGiftCodeInfo
-    | PremiumGiftPaymentOptions          PremiumGiftPaymentOptions.PremiumGiftPaymentOptions
-    | PremiumGiveawayPaymentOptions      PremiumGiveawayPaymentOptions.PremiumGiveawayPaymentOptions
-    | PremiumLimit                       PremiumLimit.PremiumLimit
-    | PremiumState                       PremiumState.PremiumState
-    | PreparedInlineMessage              PreparedInlineMessage.PreparedInlineMessage
-    | PreparedInlineMessageId            PreparedInlineMessageId.PreparedInlineMessageId
-    | ProfileShareThemeBackdrops         ProfileShareThemeBackdrops.ProfileShareThemeBackdrops
-    | PublicForwards                     PublicForwards.PublicForwards
-    | PublicPostSearchLimits             PublicPostSearchLimits.PublicPostSearchLimits
-    | PushReceiverId                     PushReceiverId.PushReceiverId
-    | QuickReplyMessage                  QuickReplyMessage.QuickReplyMessage
-    | QuickReplyMessages                 QuickReplyMessages.QuickReplyMessages
-    | ReadDatePrivacySettings            ReadDatePrivacySettings.ReadDatePrivacySettings
-    | ReceivedGift                       ReceivedGift.ReceivedGift
-    | ReceivedGifts                      ReceivedGifts.ReceivedGifts
-    | RecommendedChatFolders             RecommendedChatFolders.RecommendedChatFolders
-    | RecoveryEmailAddress               RecoveryEmailAddress.RecoveryEmailAddress
-    | ReportChatResult                   ReportChatResult.ReportChatResult
-    | ReportSponsoredResult              ReportSponsoredResult.ReportSponsoredResult
-    | ReportStoryResult                  ReportStoryResult.ReportStoryResult
-    | ResetPasswordResult                ResetPasswordResult.ResetPasswordResult
-    | RichMessage                        RichMessage.RichMessage
-    | RtmpUrl                            RtmpUrl.RtmpUrl
-    | SavedMessagesTags                  SavedMessagesTags.SavedMessagesTags
-    | ScopeNotificationSettings          ScopeNotificationSettings.ScopeNotificationSettings
-    | Seconds                            Seconds.Seconds
-    | SecretChat                         SecretChat.SecretChat
-    | Session                            Session.Session
-    | Sessions                           Sessions.Sessions
-    | SpeechRecognitionLanguages         SpeechRecognitionLanguages.SpeechRecognitionLanguages
-    | SponsoredChats                     SponsoredChats.SponsoredChats
-    | SponsoredMessages                  SponsoredMessages.SponsoredMessages
-    | StakeDiceState                     StakeDiceState.StakeDiceState
-    | StarAmount                         StarAmount.StarAmount
-    | StarCount                          StarCount.StarCount
-    | StarGiveawayPaymentOptions         StarGiveawayPaymentOptions.StarGiveawayPaymentOptions
-    | StarPaymentOptions                 StarPaymentOptions.StarPaymentOptions
-    | StarRevenueStatistics              StarRevenueStatistics.StarRevenueStatistics
-    | StarSubscriptions                  StarSubscriptions.StarSubscriptions
-    | StarTransactions                   StarTransactions.StarTransactions
-    | StartLiveStoryResult               StartLiveStoryResult.StartLiveStoryResult
-    | StatisticalGraph                   StatisticalGraph.StatisticalGraph
-    | Sticker                            Sticker.Sticker
-    | StickerSet                         StickerSet.StickerSet
-    | StickerSets                        StickerSets.StickerSets
-    | Stickers                           Stickers.Stickers
-    | StorageStatistics                  StorageStatistics.StorageStatistics
-    | StorageStatisticsFast              StorageStatisticsFast.StorageStatisticsFast
-    | Stories                            Stories.Stories
-    | Story                              Story.Story
-    | StoryAlbum                         StoryAlbum.StoryAlbum
-    | StoryAlbums                        StoryAlbums.StoryAlbums
-    | StoryInteractions                  StoryInteractions.StoryInteractions
-    | StoryStatistics                    StoryStatistics.StoryStatistics
-    | Supergroup                         Supergroup.Supergroup
-    | SupergroupFullInfo                 SupergroupFullInfo.SupergroupFullInfo
-    | TMeUrls                            TMeUrls.TMeUrls
-    | TemporaryPasswordState             TemporaryPasswordState.TemporaryPasswordState
-    | TestBytes                          TestBytes.TestBytes
-    | TestInt                            TestInt.TestInt
-    | TestString                         TestString.TestString
-    | TestVectorInt                      TestVectorInt.TestVectorInt
-    | TestVectorIntObject                TestVectorIntObject.TestVectorIntObject
-    | TestVectorString                   TestVectorString.TestVectorString
-    | TestVectorStringObject             TestVectorStringObject.TestVectorStringObject
-    | Text                               Text.Text
-    | TextCompositionStyle               TextCompositionStyle.TextCompositionStyle
-    | TextCompositionStyleExample        TextCompositionStyleExample.TextCompositionStyleExample
-    | TextEntities                       TextEntities.TextEntities
-    | TextRanges                         TextRanges.TextRanges
-    | TimeZones                          TimeZones.TimeZones
-    | TonCenterStreamingApiUrl           TonCenterStreamingApiUrl.TonCenterStreamingApiUrl
-    | TonConnectChallenge                TonConnectChallenge.TonConnectChallenge
-    | TonConnectRequests                 TonConnectRequests.TonConnectRequests
-    | TonConnectSession                  TonConnectSession.TonConnectSession
-    | TonConnectSessionEventId           TonConnectSessionEventId.TonConnectSessionEventId
-    | TonConnectSessions                 TonConnectSessions.TonConnectSessions
-    | TonNfts                            TonNfts.TonNfts
-    | TonTransactions                    TonTransactions.TonTransactions
-    | TonWalletCard                      TonWalletCard.TonWalletCard
-    | TonWalletOwnershipProofChallenge   TonWalletOwnershipProofChallenge.TonWalletOwnershipProofChallenge
-    | TonWalletSecretPhrase              TonWalletSecretPhrase.TonWalletSecretPhrase
-    | TonWalletTransaction               TonWalletTransaction.TonWalletTransaction
-    | TonWalletTransactions              TonWalletTransactions.TonWalletTransactions
-    | TonWalletTransferResult            TonWalletTransferResult.TonWalletTransferResult
-    | TrendingStickerSets                TrendingStickerSets.TrendingStickerSets
-    | Update                             Update.Update
-    | Updates                            Updates.Updates
-    | UpgradeGiftResult                  UpgradeGiftResult.UpgradeGiftResult
-    | UpgradedGift                       UpgradedGift.UpgradedGift
-    | UpgradedGiftCollectionNames        UpgradedGiftCollectionNames.UpgradedGiftCollectionNames
-    | UpgradedGiftDepositInfo            UpgradedGiftDepositInfo.UpgradedGiftDepositInfo
-    | UpgradedGiftValueInfo              UpgradedGiftValueInfo.UpgradedGiftValueInfo
-    | User                               User.User
-    | UserFullInfo                       UserFullInfo.UserFullInfo
-    | UserLink                           UserLink.UserLink
-    | UserPrivacySettingRules            UserPrivacySettingRules.UserPrivacySettingRules
-    | UserSupportInfo                    UserSupportInfo.UserSupportInfo
-    | UserTonWalletAddress               UserTonWalletAddress.UserTonWalletAddress
-    | UserTonWalletAddresses             UserTonWalletAddresses.UserTonWalletAddresses
-    | Users                              Users.Users
-    | ValidatedOrderInfo                 ValidatedOrderInfo.ValidatedOrderInfo
-    | VideoMessageAdvertisements         VideoMessageAdvertisements.VideoMessageAdvertisements
-    | WalletBotBalance                   WalletBotBalance.WalletBotBalance
-    | WebAppInfo                         WebAppInfo.WebAppInfo
-    | WebAppUrl                          WebAppUrl.WebAppUrl
-    | WebBrowserType                     WebBrowserType.WebBrowserType
-    | WebPageInstantView                 WebPageInstantView.WebPageInstantView
-    | WidgetPublicData                   WidgetPublicData.WidgetPublicData
-    | WidgetQueryAnswer                  WidgetQueryAnswer.WidgetQueryAnswer
+    = AccountTtl                          AccountTtl.AccountTtl
+    | AddedProxies                        AddedProxies.AddedProxies
+    | AddedProxy                          AddedProxy.AddedProxy
+    | AddedReactions                      AddedReactions.AddedReactions
+    | AnimatedEmoji                       AnimatedEmoji.AnimatedEmoji
+    | Animation                           Animation.Animation
+    | Animations                          Animations.Animations
+    | ArchiveChatListSettings             ArchiveChatListSettings.ArchiveChatListSettings
+    | AttachmentMenuBot                   AttachmentMenuBot.AttachmentMenuBot
+    | Audios                              Audios.Audios
+    | AuthenticationCodeInfo              AuthenticationCodeInfo.AuthenticationCodeInfo
+    | AuthorizationState                  AuthorizationState.AuthorizationState
+    | AutoDownloadSettingsPresets         AutoDownloadSettingsPresets.AutoDownloadSettingsPresets
+    | AutosaveSettings                    AutosaveSettings.AutosaveSettings
+    | AvailableGifts                      AvailableGifts.AvailableGifts
+    | AvailableReactions                  AvailableReactions.AvailableReactions
+    | Background                          Background.Background
+    | Backgrounds                         Backgrounds.Backgrounds
+    | BankCardInfo                        BankCardInfo.BankCardInfo
+    | BasicGroup                          BasicGroup.BasicGroup
+    | BasicGroupFullInfo                  BasicGroupFullInfo.BasicGroupFullInfo
+    | BotAccessSettings                   BotAccessSettings.BotAccessSettings
+    | BotCommands                         BotCommands.BotCommands
+    | BotMediaPreview                     BotMediaPreview.BotMediaPreview
+    | BotMediaPreviewInfo                 BotMediaPreviewInfo.BotMediaPreviewInfo
+    | BotMediaPreviews                    BotMediaPreviews.BotMediaPreviews
+    | BotMenuButton                       BotMenuButton.BotMenuButton
+    | BusinessChatLink                    BusinessChatLink.BusinessChatLink
+    | BusinessChatLinkInfo                BusinessChatLinkInfo.BusinessChatLinkInfo
+    | BusinessChatLinks                   BusinessChatLinks.BusinessChatLinks
+    | BusinessConnectedBotInfo            BusinessConnectedBotInfo.BusinessConnectedBotInfo
+    | BusinessConnection                  BusinessConnection.BusinessConnection
+    | BusinessFeatures                    BusinessFeatures.BusinessFeatures
+    | BusinessMessage                     BusinessMessage.BusinessMessage
+    | BusinessMessages                    BusinessMessages.BusinessMessages
+    | CallId                              CallId.CallId
+    | CallbackQueryAnswer                 CallbackQueryAnswer.CallbackQueryAnswer
+    | CanPostStoryResult                  CanPostStoryResult.CanPostStoryResult
+    | CanSendGiftResult                   CanSendGiftResult.CanSendGiftResult
+    | CanSendMessageToUserResult          CanSendMessageToUserResult.CanSendMessageToUserResult
+    | CanTransferOwnershipResult          CanTransferOwnershipResult.CanTransferOwnershipResult
+    | Chat                                Chat.Chat
+    | ChatActiveStories                   ChatActiveStories.ChatActiveStories
+    | ChatAdministrators                  ChatAdministrators.ChatAdministrators
+    | ChatBoostFeatures                   ChatBoostFeatures.ChatBoostFeatures
+    | ChatBoostLevelFeatures              ChatBoostLevelFeatures.ChatBoostLevelFeatures
+    | ChatBoostLink                       ChatBoostLink.ChatBoostLink
+    | ChatBoostLinkInfo                   ChatBoostLinkInfo.ChatBoostLinkInfo
+    | ChatBoostSlots                      ChatBoostSlots.ChatBoostSlots
+    | ChatBoostStatus                     ChatBoostStatus.ChatBoostStatus
+    | ChatEvents                          ChatEvents.ChatEvents
+    | ChatFolder                          ChatFolder.ChatFolder
+    | ChatFolderIcon                      ChatFolderIcon.ChatFolderIcon
+    | ChatFolderInfo                      ChatFolderInfo.ChatFolderInfo
+    | ChatFolderInviteLink                ChatFolderInviteLink.ChatFolderInviteLink
+    | ChatFolderInviteLinkInfo            ChatFolderInviteLinkInfo.ChatFolderInviteLinkInfo
+    | ChatFolderInviteLinks               ChatFolderInviteLinks.ChatFolderInviteLinks
+    | ChatInviteLink                      ChatInviteLink.ChatInviteLink
+    | ChatInviteLinkCounts                ChatInviteLinkCounts.ChatInviteLinkCounts
+    | ChatInviteLinkInfo                  ChatInviteLinkInfo.ChatInviteLinkInfo
+    | ChatInviteLinkMembers               ChatInviteLinkMembers.ChatInviteLinkMembers
+    | ChatInviteLinks                     ChatInviteLinks.ChatInviteLinks
+    | ChatJoinRequests                    ChatJoinRequests.ChatJoinRequests
+    | ChatJoinResult                      ChatJoinResult.ChatJoinResult
+    | ChatLists                           ChatLists.ChatLists
+    | ChatMember                          ChatMember.ChatMember
+    | ChatMembers                         ChatMembers.ChatMembers
+    | ChatMessageCounts                   ChatMessageCounts.ChatMessageCounts
+    | ChatMessageSenders                  ChatMessageSenders.ChatMessageSenders
+    | ChatPhotos                          ChatPhotos.ChatPhotos
+    | ChatRevenueStatistics               ChatRevenueStatistics.ChatRevenueStatistics
+    | ChatRevenueTransactions             ChatRevenueTransactions.ChatRevenueTransactions
+    | ChatStatistics                      ChatStatistics.ChatStatistics
+    | Chats                               Chats.Chats
+    | CheckChatUsernameResult             CheckChatUsernameResult.CheckChatUsernameResult
+    | CheckStickerSetNameResult           CheckStickerSetNameResult.CheckStickerSetNameResult
+    | CollectibleItemInfo                 CollectibleItemInfo.CollectibleItemInfo
+    | Communities                         Communities.Communities
+    | CommunityAddChatRequests            CommunityAddChatRequests.CommunityAddChatRequests
+    | CommunityFullInfo                   CommunityFullInfo.CommunityFullInfo
+    | CommunityId                         CommunityId.CommunityId
+    | CommunityMemberChats                CommunityMemberChats.CommunityMemberChats
+    | ConnectedAffiliateProgram           ConnectedAffiliateProgram.ConnectedAffiliateProgram
+    | ConnectedAffiliatePrograms          ConnectedAffiliatePrograms.ConnectedAffiliatePrograms
+    | ConnectedWebsites                   ConnectedWebsites.ConnectedWebsites
+    | Count                               Count.Count
+    | Countries                           Countries.Countries
+    | CountryInfo                         CountryInfo.CountryInfo
+    | CraftGiftResult                     CraftGiftResult.CraftGiftResult
+    | CreatedBasicGroupChat               CreatedBasicGroupChat.CreatedBasicGroupChat
+    | Currencies                          Currencies.Currencies
+    | CurrencyExchangeRates               CurrencyExchangeRates.CurrencyExchangeRates
+    | CurrentWeather                      CurrentWeather.CurrentWeather
+    | CustomRequestResult                 CustomRequestResult.CustomRequestResult
+    | Data                                Data.Data
+    | DatabaseStatistics                  DatabaseStatistics.DatabaseStatistics
+    | DeepLinkInfo                        DeepLinkInfo.DeepLinkInfo
+    | DirectMessagesChatTopic             DirectMessagesChatTopic.DirectMessagesChatTopic
+    | EmailAddressAuthenticationCodeInfo  EmailAddressAuthenticationCodeInfo.EmailAddressAuthenticationCodeInfo
+    | EmojiCategories                     EmojiCategories.EmojiCategories
+    | EmojiKeywords                       EmojiKeywords.EmojiKeywords
+    | EmojiReaction                       EmojiReaction.EmojiReaction
+    | EmojiStatusCustomEmojis             EmojiStatusCustomEmojis.EmojiStatusCustomEmojis
+    | EmojiStatuses                       EmojiStatuses.EmojiStatuses
+    | Emojis                              Emojis.Emojis
+    | Error                               Error.Error
+    | FailedToAddMembers                  FailedToAddMembers.FailedToAddMembers
+    | File                                File.File
+    | FileDownloadedPrefixSize            FileDownloadedPrefixSize.FileDownloadedPrefixSize
+    | FixedText                           FixedText.FixedText
+    | FormattedText                       FormattedText.FormattedText
+    | ForumTopic                          ForumTopic.ForumTopic
+    | ForumTopicInfo                      ForumTopicInfo.ForumTopicInfo
+    | ForumTopics                         ForumTopics.ForumTopics
+    | FoundAffiliatePrograms              FoundAffiliatePrograms.FoundAffiliatePrograms
+    | FoundChatBoosts                     FoundChatBoosts.FoundChatBoosts
+    | FoundChatMessages                   FoundChatMessages.FoundChatMessages
+    | FoundFileDownloads                  FoundFileDownloads.FoundFileDownloads
+    | FoundMessages                       FoundMessages.FoundMessages
+    | FoundPosition                       FoundPosition.FoundPosition
+    | FoundPositions                      FoundPositions.FoundPositions
+    | FoundPublicPosts                    FoundPublicPosts.FoundPublicPosts
+    | FoundStories                        FoundStories.FoundStories
+    | FoundUsers                          FoundUsers.FoundUsers
+    | FoundWebApp                         FoundWebApp.FoundWebApp
+    | GameHighScores                      GameHighScores.GameHighScores
+    | GiftAuctionAcquiredGifts            GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts
+    | GiftAuctionState                    GiftAuctionState.GiftAuctionState
+    | GiftChatThemes                      GiftChatThemes.GiftChatThemes
+    | GiftCollection                      GiftCollection.GiftCollection
+    | GiftCollections                     GiftCollections.GiftCollections
+    | GiftOnChainPurchaseOfferTransaction GiftOnChainPurchaseOfferTransaction.GiftOnChainPurchaseOfferTransaction
+    | GiftOnChainSaleTransaction          GiftOnChainSaleTransaction.GiftOnChainSaleTransaction
+    | GiftResaleResult                    GiftResaleResult.GiftResaleResult
+    | GiftUpgradePreview                  GiftUpgradePreview.GiftUpgradePreview
+    | GiftUpgradeVariants                 GiftUpgradeVariants.GiftUpgradeVariants
+    | GiftsForCrafting                    GiftsForCrafting.GiftsForCrafting
+    | GiftsForResale                      GiftsForResale.GiftsForResale
+    | GiveawayInfo                        GiveawayInfo.GiveawayInfo
+    | GramRevenueStatistics               GramRevenueStatistics.GramRevenueStatistics
+    | GroupCall                           GroupCall.GroupCall
+    | GroupCallId                         GroupCallId.GroupCallId
+    | GroupCallInfo                       GroupCallInfo.GroupCallInfo
+    | GroupCallParticipant                GroupCallParticipant.GroupCallParticipant
+    | GroupCallParticipants               GroupCallParticipants.GroupCallParticipants
+    | GroupCallStreams                    GroupCallStreams.GroupCallStreams
+    | Hashtags                            Hashtags.Hashtags
+    | HttpUrl                             HttpUrl.HttpUrl
+    | ImportedContacts                    ImportedContacts.ImportedContacts
+    | InlineMessageId                     InlineMessageId.InlineMessageId
+    | InlineQueryResults                  InlineQueryResults.InlineQueryResults
+    | InternalLinkType                    InternalLinkType.InternalLinkType
+    | InviteGroupCallParticipantResult    InviteGroupCallParticipantResult.InviteGroupCallParticipantResult
+    | JsonValue                           JsonValue.JsonValue
+    | KeyboardButton                      KeyboardButton.KeyboardButton
+    | LanguagePackInfo                    LanguagePackInfo.LanguagePackInfo
+    | LanguagePackStringValue             LanguagePackStringValue.LanguagePackStringValue
+    | LanguagePackStrings                 LanguagePackStrings.LanguagePackStrings
+    | LinkPreview                         LinkPreview.LinkPreview
+    | LiveStoryDonors                     LiveStoryDonors.LiveStoryDonors
+    | LocalizationTargetInfo              LocalizationTargetInfo.LocalizationTargetInfo
+    | LogStream                           LogStream.LogStream
+    | LogTags                             LogTags.LogTags
+    | LogVerbosityLevel                   LogVerbosityLevel.LogVerbosityLevel
+    | LoginUrlInfo                        LoginUrlInfo.LoginUrlInfo
+    | MainWebApp                          MainWebApp.MainWebApp
+    | Message                             Message.Message
+    | MessageAutoDeleteTime               MessageAutoDeleteTime.MessageAutoDeleteTime
+    | MessageCalendar                     MessageCalendar.MessageCalendar
+    | MessageEffect                       MessageEffect.MessageEffect
+    | MessageFileType                     MessageFileType.MessageFileType
+    | MessageLink                         MessageLink.MessageLink
+    | MessageLinkInfo                     MessageLinkInfo.MessageLinkInfo
+    | MessagePositions                    MessagePositions.MessagePositions
+    | MessageProperties                   MessageProperties.MessageProperties
+    | MessageReadDate                     MessageReadDate.MessageReadDate
+    | MessageSender                       MessageSender.MessageSender
+    | MessageSenders                      MessageSenders.MessageSenders
+    | MessageStatistics                   MessageStatistics.MessageStatistics
+    | MessageThreadInfo                   MessageThreadInfo.MessageThreadInfo
+    | MessageViewers                      MessageViewers.MessageViewers
+    | Messages                            Messages.Messages
+    | NetworkStatistics                   NetworkStatistics.NetworkStatistics
+    | NewChatPrivacySettings              NewChatPrivacySettings.NewChatPrivacySettings
+    | NotificationSound                   NotificationSound.NotificationSound
+    | NotificationSounds                  NotificationSounds.NotificationSounds
+    | OauthLinkInfo                       OauthLinkInfo.OauthLinkInfo
+    | Ok                                  Ok.Ok
+    | OnRampPaymentAvailability           OnRampPaymentAvailability.OnRampPaymentAvailability
+    | OnRampPaymentLimits                 OnRampPaymentLimits.OnRampPaymentLimits
+    | OnRampPaymentQuote                  OnRampPaymentQuote.OnRampPaymentQuote
+    | OnRampPaymentSession                OnRampPaymentSession.OnRampPaymentSession
+    | OnRampProviders                     OnRampProviders.OnRampProviders
+    | OptionValue                         OptionValue.OptionValue
+    | OrderInfo                           OrderInfo.OrderInfo
+    | Outline                             Outline.Outline
+    | Passkey                             Passkey.Passkey
+    | Passkeys                            Passkeys.Passkeys
+    | PassportAuthorizationForm           PassportAuthorizationForm.PassportAuthorizationForm
+    | PassportElement                     PassportElement.PassportElement
+    | PassportElements                    PassportElements.PassportElements
+    | PassportElementsWithErrors          PassportElementsWithErrors.PassportElementsWithErrors
+    | PasswordState                       PasswordState.PasswordState
+    | PaymentForm                         PaymentForm.PaymentForm
+    | PaymentReceipt                      PaymentReceipt.PaymentReceipt
+    | PaymentResult                       PaymentResult.PaymentResult
+    | PhoneNumberInfo                     PhoneNumberInfo.PhoneNumberInfo
+    | PollOptionProperties                PollOptionProperties.PollOptionProperties
+    | PollVoteStatistics                  PollVoteStatistics.PollVoteStatistics
+    | PollVoters                          PollVoters.PollVoters
+    | PremiumFeatures                     PremiumFeatures.PremiumFeatures
+    | PremiumGiftCodeInfo                 PremiumGiftCodeInfo.PremiumGiftCodeInfo
+    | PremiumGiftPaymentOptions           PremiumGiftPaymentOptions.PremiumGiftPaymentOptions
+    | PremiumGiveawayPaymentOptions       PremiumGiveawayPaymentOptions.PremiumGiveawayPaymentOptions
+    | PremiumLimit                        PremiumLimit.PremiumLimit
+    | PremiumState                        PremiumState.PremiumState
+    | PreparedInlineMessage               PreparedInlineMessage.PreparedInlineMessage
+    | PreparedInlineMessageId             PreparedInlineMessageId.PreparedInlineMessageId
+    | ProfileShareThemeBackdrops          ProfileShareThemeBackdrops.ProfileShareThemeBackdrops
+    | PublicForwards                      PublicForwards.PublicForwards
+    | PublicPostSearchLimits              PublicPostSearchLimits.PublicPostSearchLimits
+    | PushReceiverId                      PushReceiverId.PushReceiverId
+    | QuickReplyMessage                   QuickReplyMessage.QuickReplyMessage
+    | QuickReplyMessages                  QuickReplyMessages.QuickReplyMessages
+    | ReadDatePrivacySettings             ReadDatePrivacySettings.ReadDatePrivacySettings
+    | ReceivedGift                        ReceivedGift.ReceivedGift
+    | ReceivedGifts                       ReceivedGifts.ReceivedGifts
+    | RecommendedChatFolders              RecommendedChatFolders.RecommendedChatFolders
+    | RecoveryEmailAddress                RecoveryEmailAddress.RecoveryEmailAddress
+    | ReportChatResult                    ReportChatResult.ReportChatResult
+    | ReportSponsoredResult               ReportSponsoredResult.ReportSponsoredResult
+    | ReportStoryResult                   ReportStoryResult.ReportStoryResult
+    | ResetPasswordResult                 ResetPasswordResult.ResetPasswordResult
+    | RichMessage                         RichMessage.RichMessage
+    | RtmpUrl                             RtmpUrl.RtmpUrl
+    | SavedMessagesTags                   SavedMessagesTags.SavedMessagesTags
+    | ScopeNotificationSettings           ScopeNotificationSettings.ScopeNotificationSettings
+    | Seconds                             Seconds.Seconds
+    | SecretChat                          SecretChat.SecretChat
+    | Session                             Session.Session
+    | Sessions                            Sessions.Sessions
+    | SpeechRecognitionLanguages          SpeechRecognitionLanguages.SpeechRecognitionLanguages
+    | SpeechRecognitionModels             SpeechRecognitionModels.SpeechRecognitionModels
+    | SponsoredChats                      SponsoredChats.SponsoredChats
+    | SponsoredMessages                   SponsoredMessages.SponsoredMessages
+    | StakeDiceState                      StakeDiceState.StakeDiceState
+    | StarAmount                          StarAmount.StarAmount
+    | StarCount                           StarCount.StarCount
+    | StarGiveawayPaymentOptions          StarGiveawayPaymentOptions.StarGiveawayPaymentOptions
+    | StarPaymentOptions                  StarPaymentOptions.StarPaymentOptions
+    | StarRevenueStatistics               StarRevenueStatistics.StarRevenueStatistics
+    | StarSubscriptions                   StarSubscriptions.StarSubscriptions
+    | StarTransactions                    StarTransactions.StarTransactions
+    | StartLiveStoryResult                StartLiveStoryResult.StartLiveStoryResult
+    | StatisticalGraph                    StatisticalGraph.StatisticalGraph
+    | Sticker                             Sticker.Sticker
+    | StickerSet                          StickerSet.StickerSet
+    | StickerSets                         StickerSets.StickerSets
+    | Stickers                            Stickers.Stickers
+    | StorageStatistics                   StorageStatistics.StorageStatistics
+    | StorageStatisticsFast               StorageStatisticsFast.StorageStatisticsFast
+    | Stories                             Stories.Stories
+    | Story                               Story.Story
+    | StoryAlbum                          StoryAlbum.StoryAlbum
+    | StoryAlbums                         StoryAlbums.StoryAlbums
+    | StoryInteractions                   StoryInteractions.StoryInteractions
+    | StoryStatistics                     StoryStatistics.StoryStatistics
+    | Supergroup                          Supergroup.Supergroup
+    | SupergroupFullInfo                  SupergroupFullInfo.SupergroupFullInfo
+    | TMeUrls                             TMeUrls.TMeUrls
+    | TemporaryPasswordState              TemporaryPasswordState.TemporaryPasswordState
+    | TestBytes                           TestBytes.TestBytes
+    | TestInt                             TestInt.TestInt
+    | TestString                          TestString.TestString
+    | TestVectorInt                       TestVectorInt.TestVectorInt
+    | TestVectorIntObject                 TestVectorIntObject.TestVectorIntObject
+    | TestVectorString                    TestVectorString.TestVectorString
+    | TestVectorStringObject              TestVectorStringObject.TestVectorStringObject
+    | Text                                Text.Text
+    | TextCompositionStyle                TextCompositionStyle.TextCompositionStyle
+    | TextCompositionStyleExample         TextCompositionStyleExample.TextCompositionStyleExample
+    | TextEntities                        TextEntities.TextEntities
+    | TextRanges                          TextRanges.TextRanges
+    | TimeZones                           TimeZones.TimeZones
+    | TonCenterStreamingApiUrl            TonCenterStreamingApiUrl.TonCenterStreamingApiUrl
+    | TonConnectChallenge                 TonConnectChallenge.TonConnectChallenge
+    | TonConnectRequests                  TonConnectRequests.TonConnectRequests
+    | TonConnectSession                   TonConnectSession.TonConnectSession
+    | TonConnectSessionEventId            TonConnectSessionEventId.TonConnectSessionEventId
+    | TonConnectSessions                  TonConnectSessions.TonConnectSessions
+    | TonNfts                             TonNfts.TonNfts
+    | TonTransactions                     TonTransactions.TonTransactions
+    | TonWalletCard                       TonWalletCard.TonWalletCard
+    | TonWalletOwnershipProofChallenge    TonWalletOwnershipProofChallenge.TonWalletOwnershipProofChallenge
+    | TonWalletSecretPhrase               TonWalletSecretPhrase.TonWalletSecretPhrase
+    | TonWalletTransaction                TonWalletTransaction.TonWalletTransaction
+    | TonWalletTransactions               TonWalletTransactions.TonWalletTransactions
+    | TonWalletTransferResult             TonWalletTransferResult.TonWalletTransferResult
+    | TrendingStickerSets                 TrendingStickerSets.TrendingStickerSets
+    | Update                              Update.Update
+    | Updates                             Updates.Updates
+    | UpgradeGiftResult                   UpgradeGiftResult.UpgradeGiftResult
+    | UpgradedGift                        UpgradedGift.UpgradedGift
+    | UpgradedGiftCollectionNames         UpgradedGiftCollectionNames.UpgradedGiftCollectionNames
+    | UpgradedGiftDepositInfo             UpgradedGiftDepositInfo.UpgradedGiftDepositInfo
+    | UpgradedGiftValueInfo               UpgradedGiftValueInfo.UpgradedGiftValueInfo
+    | User                                User.User
+    | UserFullInfo                        UserFullInfo.UserFullInfo
+    | UserLink                            UserLink.UserLink
+    | UserPrivacySettingRules             UserPrivacySettingRules.UserPrivacySettingRules
+    | UserSupportInfo                     UserSupportInfo.UserSupportInfo
+    | UserTonWalletAddress                UserTonWalletAddress.UserTonWalletAddress
+    | UserTonWalletAddresses              UserTonWalletAddresses.UserTonWalletAddresses
+    | Users                               Users.Users
+    | ValidatedOrderInfo                  ValidatedOrderInfo.ValidatedOrderInfo
+    | VideoMessageAdvertisements          VideoMessageAdvertisements.VideoMessageAdvertisements
+    | WalletBotBalance                    WalletBotBalance.WalletBotBalance
+    | WebAppInfo                          WebAppInfo.WebAppInfo
+    | WebAppUrl                           WebAppUrl.WebAppUrl
+    | WebBrowserType                      WebBrowserType.WebBrowserType
+    | WebPageInstantView                  WebPageInstantView.WebPageInstantView
+    | WidgetPublicData                    WidgetPublicData.WidgetPublicData
+    | WidgetQueryAnswer                   WidgetQueryAnswer.WidgetQueryAnswer
  deriving (Eq, Show)
 
 instance I.ShortShow GeneralResult where
@@ -781,6 +789,8 @@ instance I.ShortShow GeneralResult where
     = "ChatMember" <> " (" <> I.shortShow v <> ")"
   shortShow (ChatMembers v)
     = "ChatMembers" <> " (" <> I.shortShow v <> ")"
+  shortShow (ChatMessageCounts v)
+    = "ChatMessageCounts" <> " (" <> I.shortShow v <> ")"
   shortShow (ChatMessageSenders v)
     = "ChatMessageSenders" <> " (" <> I.shortShow v <> ")"
   shortShow (ChatPhotos v)
@@ -907,6 +917,10 @@ instance I.ShortShow GeneralResult where
     = "GiftCollection" <> " (" <> I.shortShow v <> ")"
   shortShow (GiftCollections v)
     = "GiftCollections" <> " (" <> I.shortShow v <> ")"
+  shortShow (GiftOnChainPurchaseOfferTransaction v)
+    = "GiftOnChainPurchaseOfferTransaction" <> " (" <> I.shortShow v <> ")"
+  shortShow (GiftOnChainSaleTransaction v)
+    = "GiftOnChainSaleTransaction" <> " (" <> I.shortShow v <> ")"
   shortShow (GiftResaleResult v)
     = "GiftResaleResult" <> " (" <> I.shortShow v <> ")"
   shortShow (GiftUpgradePreview v)
@@ -1125,6 +1139,8 @@ instance I.ShortShow GeneralResult where
     = "Sessions" <> " (" <> I.shortShow v <> ")"
   shortShow (SpeechRecognitionLanguages v)
     = "SpeechRecognitionLanguages" <> " (" <> I.shortShow v <> ")"
+  shortShow (SpeechRecognitionModels v)
+    = "SpeechRecognitionModels" <> " (" <> I.shortShow v <> ")"
   shortShow (SponsoredChats v)
     = "SponsoredChats" <> " (" <> I.shortShow v <> ")"
   shortShow (SponsoredMessages v)
@@ -1288,322 +1304,326 @@ instance I.ShortShow GeneralResult where
 
 instance T.FromJSON GeneralResult where
  parseJSON v =
-        ( AccountTtl                          <$> parseJSON v )
-    <|> ( AddedProxies                        <$> parseJSON v )
-    <|> ( AddedProxy                          <$> parseJSON v )
-    <|> ( AddedReactions                      <$> parseJSON v )
-    <|> ( AnimatedEmoji                       <$> parseJSON v )
-    <|> ( Animation                           <$> parseJSON v )
-    <|> ( Animations                          <$> parseJSON v )
-    <|> ( ArchiveChatListSettings             <$> parseJSON v )
-    <|> ( AttachmentMenuBot                   <$> parseJSON v )
-    <|> ( Audios                              <$> parseJSON v )
-    <|> ( AuthenticationCodeInfo              <$> parseJSON v )
-    <|> ( AuthorizationState                  <$> parseJSON v )
-    <|> ( AutoDownloadSettingsPresets         <$> parseJSON v )
-    <|> ( AutosaveSettings                    <$> parseJSON v )
-    <|> ( AvailableGifts                      <$> parseJSON v )
-    <|> ( AvailableReactions                  <$> parseJSON v )
-    <|> ( Background                          <$> parseJSON v )
-    <|> ( Backgrounds                         <$> parseJSON v )
-    <|> ( BankCardInfo                        <$> parseJSON v )
-    <|> ( BasicGroup                          <$> parseJSON v )
-    <|> ( BasicGroupFullInfo                  <$> parseJSON v )
-    <|> ( BotAccessSettings                   <$> parseJSON v )
-    <|> ( BotCommands                         <$> parseJSON v )
-    <|> ( BotMediaPreview                     <$> parseJSON v )
-    <|> ( BotMediaPreviewInfo                 <$> parseJSON v )
-    <|> ( BotMediaPreviews                    <$> parseJSON v )
-    <|> ( BotMenuButton                       <$> parseJSON v )
-    <|> ( BusinessChatLink                    <$> parseJSON v )
-    <|> ( BusinessChatLinkInfo                <$> parseJSON v )
-    <|> ( BusinessChatLinks                   <$> parseJSON v )
-    <|> ( BusinessConnectedBotInfo            <$> parseJSON v )
-    <|> ( BusinessConnection                  <$> parseJSON v )
-    <|> ( BusinessFeatures                    <$> parseJSON v )
-    <|> ( BusinessMessage                     <$> parseJSON v )
-    <|> ( BusinessMessages                    <$> parseJSON v )
-    <|> ( CallId                              <$> parseJSON v )
-    <|> ( CallbackQueryAnswer                 <$> parseJSON v )
-    <|> ( CanPostStoryResult                  <$> parseJSON v )
-    <|> ( CanSendGiftResult                   <$> parseJSON v )
-    <|> ( CanSendMessageToUserResult          <$> parseJSON v )
-    <|> ( CanTransferOwnershipResult          <$> parseJSON v )
-    <|> ( Chat                                <$> parseJSON v )
-    <|> ( ChatActiveStories                   <$> parseJSON v )
-    <|> ( ChatAdministrators                  <$> parseJSON v )
-    <|> ( ChatBoostFeatures                   <$> parseJSON v )
-    <|> ( ChatBoostLevelFeatures              <$> parseJSON v )
-    <|> ( ChatBoostLink                       <$> parseJSON v )
-    <|> ( ChatBoostLinkInfo                   <$> parseJSON v )
-    <|> ( ChatBoostSlots                      <$> parseJSON v )
-    <|> ( ChatBoostStatus                     <$> parseJSON v )
-    <|> ( ChatEvents                          <$> parseJSON v )
-    <|> ( ChatFolder                          <$> parseJSON v )
-    <|> ( ChatFolderIcon                      <$> parseJSON v )
-    <|> ( ChatFolderInfo                      <$> parseJSON v )
-    <|> ( ChatFolderInviteLink                <$> parseJSON v )
-    <|> ( ChatFolderInviteLinkInfo            <$> parseJSON v )
-    <|> ( ChatFolderInviteLinks               <$> parseJSON v )
-    <|> ( ChatInviteLink                      <$> parseJSON v )
-    <|> ( ChatInviteLinkCounts                <$> parseJSON v )
-    <|> ( ChatInviteLinkInfo                  <$> parseJSON v )
-    <|> ( ChatInviteLinkMembers               <$> parseJSON v )
-    <|> ( ChatInviteLinks                     <$> parseJSON v )
-    <|> ( ChatJoinRequests                    <$> parseJSON v )
-    <|> ( ChatJoinResult                      <$> parseJSON v )
-    <|> ( ChatLists                           <$> parseJSON v )
-    <|> ( ChatMember                          <$> parseJSON v )
-    <|> ( ChatMembers                         <$> parseJSON v )
-    <|> ( ChatMessageSenders                  <$> parseJSON v )
-    <|> ( ChatPhotos                          <$> parseJSON v )
-    <|> ( ChatRevenueStatistics               <$> parseJSON v )
-    <|> ( ChatRevenueTransactions             <$> parseJSON v )
-    <|> ( ChatStatistics                      <$> parseJSON v )
-    <|> ( Chats                               <$> parseJSON v )
-    <|> ( CheckChatUsernameResult             <$> parseJSON v )
-    <|> ( CheckStickerSetNameResult           <$> parseJSON v )
-    <|> ( CollectibleItemInfo                 <$> parseJSON v )
-    <|> ( Communities                         <$> parseJSON v )
-    <|> ( CommunityAddChatRequests            <$> parseJSON v )
-    <|> ( CommunityFullInfo                   <$> parseJSON v )
-    <|> ( CommunityId                         <$> parseJSON v )
-    <|> ( CommunityMemberChats                <$> parseJSON v )
-    <|> ( ConnectedAffiliateProgram           <$> parseJSON v )
-    <|> ( ConnectedAffiliatePrograms          <$> parseJSON v )
-    <|> ( ConnectedWebsites                   <$> parseJSON v )
-    <|> ( Count                               <$> parseJSON v )
-    <|> ( Countries                           <$> parseJSON v )
-    <|> ( CountryInfo                         <$> parseJSON v )
-    <|> ( CraftGiftResult                     <$> parseJSON v )
-    <|> ( CreatedBasicGroupChat               <$> parseJSON v )
-    <|> ( Currencies                          <$> parseJSON v )
-    <|> ( CurrencyExchangeRates               <$> parseJSON v )
-    <|> ( CurrentWeather                      <$> parseJSON v )
-    <|> ( CustomRequestResult                 <$> parseJSON v )
-    <|> ( Data                                <$> parseJSON v )
-    <|> ( DatabaseStatistics                  <$> parseJSON v )
-    <|> ( DeepLinkInfo                        <$> parseJSON v )
-    <|> ( DirectMessagesChatTopic             <$> parseJSON v )
-    <|> ( EmailAddressAuthenticationCodeInfo  <$> parseJSON v )
-    <|> ( EmojiCategories                     <$> parseJSON v )
-    <|> ( EmojiKeywords                       <$> parseJSON v )
-    <|> ( EmojiReaction                       <$> parseJSON v )
-    <|> ( EmojiStatusCustomEmojis             <$> parseJSON v )
-    <|> ( EmojiStatuses                       <$> parseJSON v )
-    <|> ( Emojis                              <$> parseJSON v )
-    <|> ( Error                               <$> parseJSON v )
-    <|> ( FailedToAddMembers                  <$> parseJSON v )
-    <|> ( File                                <$> parseJSON v )
-    <|> ( FileDownloadedPrefixSize            <$> parseJSON v )
-    <|> ( FixedText                           <$> parseJSON v )
-    <|> ( FormattedText                       <$> parseJSON v )
-    <|> ( ForumTopic                          <$> parseJSON v )
-    <|> ( ForumTopicInfo                      <$> parseJSON v )
-    <|> ( ForumTopics                         <$> parseJSON v )
-    <|> ( FoundAffiliatePrograms              <$> parseJSON v )
-    <|> ( FoundChatBoosts                     <$> parseJSON v )
-    <|> ( FoundChatMessages                   <$> parseJSON v )
-    <|> ( FoundFileDownloads                  <$> parseJSON v )
-    <|> ( FoundMessages                       <$> parseJSON v )
-    <|> ( FoundPosition                       <$> parseJSON v )
-    <|> ( FoundPositions                      <$> parseJSON v )
-    <|> ( FoundPublicPosts                    <$> parseJSON v )
-    <|> ( FoundStories                        <$> parseJSON v )
-    <|> ( FoundUsers                          <$> parseJSON v )
-    <|> ( FoundWebApp                         <$> parseJSON v )
-    <|> ( GameHighScores                      <$> parseJSON v )
-    <|> ( GiftAuctionAcquiredGifts            <$> parseJSON v )
-    <|> ( GiftAuctionState                    <$> parseJSON v )
-    <|> ( GiftChatThemes                      <$> parseJSON v )
-    <|> ( GiftCollection                      <$> parseJSON v )
-    <|> ( GiftCollections                     <$> parseJSON v )
-    <|> ( GiftResaleResult                    <$> parseJSON v )
-    <|> ( GiftUpgradePreview                  <$> parseJSON v )
-    <|> ( GiftUpgradeVariants                 <$> parseJSON v )
-    <|> ( GiftsForCrafting                    <$> parseJSON v )
-    <|> ( GiftsForResale                      <$> parseJSON v )
-    <|> ( GiveawayInfo                        <$> parseJSON v )
-    <|> ( GramRevenueStatistics               <$> parseJSON v )
-    <|> ( GroupCall                           <$> parseJSON v )
-    <|> ( GroupCallId                         <$> parseJSON v )
-    <|> ( GroupCallInfo                       <$> parseJSON v )
-    <|> ( GroupCallParticipant                <$> parseJSON v )
-    <|> ( GroupCallParticipants               <$> parseJSON v )
-    <|> ( GroupCallStreams                    <$> parseJSON v )
-    <|> ( Hashtags                            <$> parseJSON v )
-    <|> ( HttpUrl                             <$> parseJSON v )
-    <|> ( ImportedContacts                    <$> parseJSON v )
-    <|> ( InlineMessageId                     <$> parseJSON v )
-    <|> ( InlineQueryResults                  <$> parseJSON v )
-    <|> ( InternalLinkType                    <$> parseJSON v )
-    <|> ( InviteGroupCallParticipantResult    <$> parseJSON v )
-    <|> ( JsonValue                           <$> parseJSON v )
-    <|> ( KeyboardButton                      <$> parseJSON v )
-    <|> ( LanguagePackInfo                    <$> parseJSON v )
-    <|> ( LanguagePackStringValue             <$> parseJSON v )
-    <|> ( LanguagePackStrings                 <$> parseJSON v )
-    <|> ( LinkPreview                         <$> parseJSON v )
-    <|> ( LiveStoryDonors                     <$> parseJSON v )
-    <|> ( LocalizationTargetInfo              <$> parseJSON v )
-    <|> ( LogStream                           <$> parseJSON v )
-    <|> ( LogTags                             <$> parseJSON v )
-    <|> ( LogVerbosityLevel                   <$> parseJSON v )
-    <|> ( LoginUrlInfo                        <$> parseJSON v )
-    <|> ( MainWebApp                          <$> parseJSON v )
-    <|> ( Message                             <$> parseJSON v )
-    <|> ( MessageAutoDeleteTime               <$> parseJSON v )
-    <|> ( MessageCalendar                     <$> parseJSON v )
-    <|> ( MessageEffect                       <$> parseJSON v )
-    <|> ( MessageFileType                     <$> parseJSON v )
-    <|> ( MessageLink                         <$> parseJSON v )
-    <|> ( MessageLinkInfo                     <$> parseJSON v )
-    <|> ( MessagePositions                    <$> parseJSON v )
-    <|> ( MessageProperties                   <$> parseJSON v )
-    <|> ( MessageReadDate                     <$> parseJSON v )
-    <|> ( MessageSender                       <$> parseJSON v )
-    <|> ( MessageSenders                      <$> parseJSON v )
-    <|> ( MessageStatistics                   <$> parseJSON v )
-    <|> ( MessageThreadInfo                   <$> parseJSON v )
-    <|> ( MessageViewers                      <$> parseJSON v )
-    <|> ( Messages                            <$> parseJSON v )
-    <|> ( NetworkStatistics                   <$> parseJSON v )
-    <|> ( NewChatPrivacySettings              <$> parseJSON v )
-    <|> ( NotificationSound                   <$> parseJSON v )
-    <|> ( NotificationSounds                  <$> parseJSON v )
-    <|> ( OauthLinkInfo                       <$> parseJSON v )
-    <|> ( Ok                                  <$> parseJSON v )
-    <|> ( OnRampPaymentAvailability           <$> parseJSON v )
-    <|> ( OnRampPaymentLimits                 <$> parseJSON v )
-    <|> ( OnRampPaymentQuote                  <$> parseJSON v )
-    <|> ( OnRampPaymentSession                <$> parseJSON v )
-    <|> ( OnRampProviders                     <$> parseJSON v )
-    <|> ( OptionValue                         <$> parseJSON v )
-    <|> ( OrderInfo                           <$> parseJSON v )
-    <|> ( Outline                             <$> parseJSON v )
-    <|> ( Passkey                             <$> parseJSON v )
-    <|> ( Passkeys                            <$> parseJSON v )
-    <|> ( PassportAuthorizationForm           <$> parseJSON v )
-    <|> ( PassportElement                     <$> parseJSON v )
-    <|> ( PassportElements                    <$> parseJSON v )
-    <|> ( PassportElementsWithErrors          <$> parseJSON v )
-    <|> ( PasswordState                       <$> parseJSON v )
-    <|> ( PaymentForm                         <$> parseJSON v )
-    <|> ( PaymentReceipt                      <$> parseJSON v )
-    <|> ( PaymentResult                       <$> parseJSON v )
-    <|> ( PhoneNumberInfo                     <$> parseJSON v )
-    <|> ( PollOptionProperties                <$> parseJSON v )
-    <|> ( PollVoteStatistics                  <$> parseJSON v )
-    <|> ( PollVoters                          <$> parseJSON v )
-    <|> ( PremiumFeatures                     <$> parseJSON v )
-    <|> ( PremiumGiftCodeInfo                 <$> parseJSON v )
-    <|> ( PremiumGiftPaymentOptions           <$> parseJSON v )
-    <|> ( PremiumGiveawayPaymentOptions       <$> parseJSON v )
-    <|> ( PremiumLimit                        <$> parseJSON v )
-    <|> ( PremiumState                        <$> parseJSON v )
-    <|> ( PreparedInlineMessage               <$> parseJSON v )
-    <|> ( PreparedInlineMessageId             <$> parseJSON v )
-    <|> ( ProfileShareThemeBackdrops          <$> parseJSON v )
-    <|> ( PublicForwards                      <$> parseJSON v )
-    <|> ( PublicPostSearchLimits              <$> parseJSON v )
-    <|> ( PushReceiverId                      <$> parseJSON v )
-    <|> ( QuickReplyMessage                   <$> parseJSON v )
-    <|> ( QuickReplyMessages                  <$> parseJSON v )
-    <|> ( ReadDatePrivacySettings             <$> parseJSON v )
-    <|> ( ReceivedGift                        <$> parseJSON v )
-    <|> ( ReceivedGifts                       <$> parseJSON v )
-    <|> ( RecommendedChatFolders              <$> parseJSON v )
-    <|> ( RecoveryEmailAddress                <$> parseJSON v )
-    <|> ( ReportChatResult                    <$> parseJSON v )
-    <|> ( ReportSponsoredResult               <$> parseJSON v )
-    <|> ( ReportStoryResult                   <$> parseJSON v )
-    <|> ( ResetPasswordResult                 <$> parseJSON v )
-    <|> ( RichMessage                         <$> parseJSON v )
-    <|> ( RtmpUrl                             <$> parseJSON v )
-    <|> ( SavedMessagesTags                   <$> parseJSON v )
-    <|> ( ScopeNotificationSettings           <$> parseJSON v )
-    <|> ( Seconds                             <$> parseJSON v )
-    <|> ( SecretChat                          <$> parseJSON v )
-    <|> ( Session                             <$> parseJSON v )
-    <|> ( Sessions                            <$> parseJSON v )
-    <|> ( SpeechRecognitionLanguages          <$> parseJSON v )
-    <|> ( SponsoredChats                      <$> parseJSON v )
-    <|> ( SponsoredMessages                   <$> parseJSON v )
-    <|> ( StakeDiceState                      <$> parseJSON v )
-    <|> ( StarAmount                          <$> parseJSON v )
-    <|> ( StarCount                           <$> parseJSON v )
-    <|> ( StarGiveawayPaymentOptions          <$> parseJSON v )
-    <|> ( StarPaymentOptions                  <$> parseJSON v )
-    <|> ( StarRevenueStatistics               <$> parseJSON v )
-    <|> ( StarSubscriptions                   <$> parseJSON v )
-    <|> ( StarTransactions                    <$> parseJSON v )
-    <|> ( StartLiveStoryResult                <$> parseJSON v )
-    <|> ( StatisticalGraph                    <$> parseJSON v )
-    <|> ( Sticker                             <$> parseJSON v )
-    <|> ( StickerSet                          <$> parseJSON v )
-    <|> ( StickerSets                         <$> parseJSON v )
-    <|> ( Stickers                            <$> parseJSON v )
-    <|> ( StorageStatistics                   <$> parseJSON v )
-    <|> ( StorageStatisticsFast               <$> parseJSON v )
-    <|> ( Stories                             <$> parseJSON v )
-    <|> ( Story                               <$> parseJSON v )
-    <|> ( StoryAlbum                          <$> parseJSON v )
-    <|> ( StoryAlbums                         <$> parseJSON v )
-    <|> ( StoryInteractions                   <$> parseJSON v )
-    <|> ( StoryStatistics                     <$> parseJSON v )
-    <|> ( Supergroup                          <$> parseJSON v )
-    <|> ( SupergroupFullInfo                  <$> parseJSON v )
-    <|> ( TMeUrls                             <$> parseJSON v )
-    <|> ( TemporaryPasswordState              <$> parseJSON v )
-    <|> ( TestBytes                           <$> parseJSON v )
-    <|> ( TestInt                             <$> parseJSON v )
-    <|> ( TestString                          <$> parseJSON v )
-    <|> ( TestVectorInt                       <$> parseJSON v )
-    <|> ( TestVectorIntObject                 <$> parseJSON v )
-    <|> ( TestVectorString                    <$> parseJSON v )
-    <|> ( TestVectorStringObject              <$> parseJSON v )
-    <|> ( Text                                <$> parseJSON v )
-    <|> ( TextCompositionStyle                <$> parseJSON v )
-    <|> ( TextCompositionStyleExample         <$> parseJSON v )
-    <|> ( TextEntities                        <$> parseJSON v )
-    <|> ( TextRanges                          <$> parseJSON v )
-    <|> ( TimeZones                           <$> parseJSON v )
-    <|> ( TonCenterStreamingApiUrl            <$> parseJSON v )
-    <|> ( TonConnectChallenge                 <$> parseJSON v )
-    <|> ( TonConnectRequests                  <$> parseJSON v )
-    <|> ( TonConnectSession                   <$> parseJSON v )
-    <|> ( TonConnectSessionEventId            <$> parseJSON v )
-    <|> ( TonConnectSessions                  <$> parseJSON v )
-    <|> ( TonNfts                             <$> parseJSON v )
-    <|> ( TonTransactions                     <$> parseJSON v )
-    <|> ( TonWalletCard                       <$> parseJSON v )
-    <|> ( TonWalletOwnershipProofChallenge    <$> parseJSON v )
-    <|> ( TonWalletSecretPhrase               <$> parseJSON v )
-    <|> ( TonWalletTransaction                <$> parseJSON v )
-    <|> ( TonWalletTransactions               <$> parseJSON v )
-    <|> ( TonWalletTransferResult             <$> parseJSON v )
-    <|> ( TrendingStickerSets                 <$> parseJSON v )
-    <|> ( Update                              <$> parseJSON v )
-    <|> ( Updates                             <$> parseJSON v )
-    <|> ( UpgradeGiftResult                   <$> parseJSON v )
-    <|> ( UpgradedGift                        <$> parseJSON v )
-    <|> ( UpgradedGiftCollectionNames         <$> parseJSON v )
-    <|> ( UpgradedGiftDepositInfo             <$> parseJSON v )
-    <|> ( UpgradedGiftValueInfo               <$> parseJSON v )
-    <|> ( User                                <$> parseJSON v )
-    <|> ( UserFullInfo                        <$> parseJSON v )
-    <|> ( UserLink                            <$> parseJSON v )
-    <|> ( UserPrivacySettingRules             <$> parseJSON v )
-    <|> ( UserSupportInfo                     <$> parseJSON v )
-    <|> ( UserTonWalletAddress                <$> parseJSON v )
-    <|> ( UserTonWalletAddresses              <$> parseJSON v )
-    <|> ( Users                               <$> parseJSON v )
-    <|> ( ValidatedOrderInfo                  <$> parseJSON v )
-    <|> ( VideoMessageAdvertisements          <$> parseJSON v )
-    <|> ( WalletBotBalance                    <$> parseJSON v )
-    <|> ( WebAppInfo                          <$> parseJSON v )
-    <|> ( WebAppUrl                           <$> parseJSON v )
-    <|> ( WebBrowserType                      <$> parseJSON v )
-    <|> ( WebPageInstantView                  <$> parseJSON v )
-    <|> ( WidgetPublicData                    <$> parseJSON v )
-    <|> ( WidgetQueryAnswer                   <$> parseJSON v )
+        ( AccountTtl                           <$> parseJSON v )
+    <|> ( AddedProxies                         <$> parseJSON v )
+    <|> ( AddedProxy                           <$> parseJSON v )
+    <|> ( AddedReactions                       <$> parseJSON v )
+    <|> ( AnimatedEmoji                        <$> parseJSON v )
+    <|> ( Animation                            <$> parseJSON v )
+    <|> ( Animations                           <$> parseJSON v )
+    <|> ( ArchiveChatListSettings              <$> parseJSON v )
+    <|> ( AttachmentMenuBot                    <$> parseJSON v )
+    <|> ( Audios                               <$> parseJSON v )
+    <|> ( AuthenticationCodeInfo               <$> parseJSON v )
+    <|> ( AuthorizationState                   <$> parseJSON v )
+    <|> ( AutoDownloadSettingsPresets          <$> parseJSON v )
+    <|> ( AutosaveSettings                     <$> parseJSON v )
+    <|> ( AvailableGifts                       <$> parseJSON v )
+    <|> ( AvailableReactions                   <$> parseJSON v )
+    <|> ( Background                           <$> parseJSON v )
+    <|> ( Backgrounds                          <$> parseJSON v )
+    <|> ( BankCardInfo                         <$> parseJSON v )
+    <|> ( BasicGroup                           <$> parseJSON v )
+    <|> ( BasicGroupFullInfo                   <$> parseJSON v )
+    <|> ( BotAccessSettings                    <$> parseJSON v )
+    <|> ( BotCommands                          <$> parseJSON v )
+    <|> ( BotMediaPreview                      <$> parseJSON v )
+    <|> ( BotMediaPreviewInfo                  <$> parseJSON v )
+    <|> ( BotMediaPreviews                     <$> parseJSON v )
+    <|> ( BotMenuButton                        <$> parseJSON v )
+    <|> ( BusinessChatLink                     <$> parseJSON v )
+    <|> ( BusinessChatLinkInfo                 <$> parseJSON v )
+    <|> ( BusinessChatLinks                    <$> parseJSON v )
+    <|> ( BusinessConnectedBotInfo             <$> parseJSON v )
+    <|> ( BusinessConnection                   <$> parseJSON v )
+    <|> ( BusinessFeatures                     <$> parseJSON v )
+    <|> ( BusinessMessage                      <$> parseJSON v )
+    <|> ( BusinessMessages                     <$> parseJSON v )
+    <|> ( CallId                               <$> parseJSON v )
+    <|> ( CallbackQueryAnswer                  <$> parseJSON v )
+    <|> ( CanPostStoryResult                   <$> parseJSON v )
+    <|> ( CanSendGiftResult                    <$> parseJSON v )
+    <|> ( CanSendMessageToUserResult           <$> parseJSON v )
+    <|> ( CanTransferOwnershipResult           <$> parseJSON v )
+    <|> ( Chat                                 <$> parseJSON v )
+    <|> ( ChatActiveStories                    <$> parseJSON v )
+    <|> ( ChatAdministrators                   <$> parseJSON v )
+    <|> ( ChatBoostFeatures                    <$> parseJSON v )
+    <|> ( ChatBoostLevelFeatures               <$> parseJSON v )
+    <|> ( ChatBoostLink                        <$> parseJSON v )
+    <|> ( ChatBoostLinkInfo                    <$> parseJSON v )
+    <|> ( ChatBoostSlots                       <$> parseJSON v )
+    <|> ( ChatBoostStatus                      <$> parseJSON v )
+    <|> ( ChatEvents                           <$> parseJSON v )
+    <|> ( ChatFolder                           <$> parseJSON v )
+    <|> ( ChatFolderIcon                       <$> parseJSON v )
+    <|> ( ChatFolderInfo                       <$> parseJSON v )
+    <|> ( ChatFolderInviteLink                 <$> parseJSON v )
+    <|> ( ChatFolderInviteLinkInfo             <$> parseJSON v )
+    <|> ( ChatFolderInviteLinks                <$> parseJSON v )
+    <|> ( ChatInviteLink                       <$> parseJSON v )
+    <|> ( ChatInviteLinkCounts                 <$> parseJSON v )
+    <|> ( ChatInviteLinkInfo                   <$> parseJSON v )
+    <|> ( ChatInviteLinkMembers                <$> parseJSON v )
+    <|> ( ChatInviteLinks                      <$> parseJSON v )
+    <|> ( ChatJoinRequests                     <$> parseJSON v )
+    <|> ( ChatJoinResult                       <$> parseJSON v )
+    <|> ( ChatLists                            <$> parseJSON v )
+    <|> ( ChatMember                           <$> parseJSON v )
+    <|> ( ChatMembers                          <$> parseJSON v )
+    <|> ( ChatMessageCounts                    <$> parseJSON v )
+    <|> ( ChatMessageSenders                   <$> parseJSON v )
+    <|> ( ChatPhotos                           <$> parseJSON v )
+    <|> ( ChatRevenueStatistics                <$> parseJSON v )
+    <|> ( ChatRevenueTransactions              <$> parseJSON v )
+    <|> ( ChatStatistics                       <$> parseJSON v )
+    <|> ( Chats                                <$> parseJSON v )
+    <|> ( CheckChatUsernameResult              <$> parseJSON v )
+    <|> ( CheckStickerSetNameResult            <$> parseJSON v )
+    <|> ( CollectibleItemInfo                  <$> parseJSON v )
+    <|> ( Communities                          <$> parseJSON v )
+    <|> ( CommunityAddChatRequests             <$> parseJSON v )
+    <|> ( CommunityFullInfo                    <$> parseJSON v )
+    <|> ( CommunityId                          <$> parseJSON v )
+    <|> ( CommunityMemberChats                 <$> parseJSON v )
+    <|> ( ConnectedAffiliateProgram            <$> parseJSON v )
+    <|> ( ConnectedAffiliatePrograms           <$> parseJSON v )
+    <|> ( ConnectedWebsites                    <$> parseJSON v )
+    <|> ( Count                                <$> parseJSON v )
+    <|> ( Countries                            <$> parseJSON v )
+    <|> ( CountryInfo                          <$> parseJSON v )
+    <|> ( CraftGiftResult                      <$> parseJSON v )
+    <|> ( CreatedBasicGroupChat                <$> parseJSON v )
+    <|> ( Currencies                           <$> parseJSON v )
+    <|> ( CurrencyExchangeRates                <$> parseJSON v )
+    <|> ( CurrentWeather                       <$> parseJSON v )
+    <|> ( CustomRequestResult                  <$> parseJSON v )
+    <|> ( Data                                 <$> parseJSON v )
+    <|> ( DatabaseStatistics                   <$> parseJSON v )
+    <|> ( DeepLinkInfo                         <$> parseJSON v )
+    <|> ( DirectMessagesChatTopic              <$> parseJSON v )
+    <|> ( EmailAddressAuthenticationCodeInfo   <$> parseJSON v )
+    <|> ( EmojiCategories                      <$> parseJSON v )
+    <|> ( EmojiKeywords                        <$> parseJSON v )
+    <|> ( EmojiReaction                        <$> parseJSON v )
+    <|> ( EmojiStatusCustomEmojis              <$> parseJSON v )
+    <|> ( EmojiStatuses                        <$> parseJSON v )
+    <|> ( Emojis                               <$> parseJSON v )
+    <|> ( Error                                <$> parseJSON v )
+    <|> ( FailedToAddMembers                   <$> parseJSON v )
+    <|> ( File                                 <$> parseJSON v )
+    <|> ( FileDownloadedPrefixSize             <$> parseJSON v )
+    <|> ( FixedText                            <$> parseJSON v )
+    <|> ( FormattedText                        <$> parseJSON v )
+    <|> ( ForumTopic                           <$> parseJSON v )
+    <|> ( ForumTopicInfo                       <$> parseJSON v )
+    <|> ( ForumTopics                          <$> parseJSON v )
+    <|> ( FoundAffiliatePrograms               <$> parseJSON v )
+    <|> ( FoundChatBoosts                      <$> parseJSON v )
+    <|> ( FoundChatMessages                    <$> parseJSON v )
+    <|> ( FoundFileDownloads                   <$> parseJSON v )
+    <|> ( FoundMessages                        <$> parseJSON v )
+    <|> ( FoundPosition                        <$> parseJSON v )
+    <|> ( FoundPositions                       <$> parseJSON v )
+    <|> ( FoundPublicPosts                     <$> parseJSON v )
+    <|> ( FoundStories                         <$> parseJSON v )
+    <|> ( FoundUsers                           <$> parseJSON v )
+    <|> ( FoundWebApp                          <$> parseJSON v )
+    <|> ( GameHighScores                       <$> parseJSON v )
+    <|> ( GiftAuctionAcquiredGifts             <$> parseJSON v )
+    <|> ( GiftAuctionState                     <$> parseJSON v )
+    <|> ( GiftChatThemes                       <$> parseJSON v )
+    <|> ( GiftCollection                       <$> parseJSON v )
+    <|> ( GiftCollections                      <$> parseJSON v )
+    <|> ( GiftOnChainPurchaseOfferTransaction  <$> parseJSON v )
+    <|> ( GiftOnChainSaleTransaction           <$> parseJSON v )
+    <|> ( GiftResaleResult                     <$> parseJSON v )
+    <|> ( GiftUpgradePreview                   <$> parseJSON v )
+    <|> ( GiftUpgradeVariants                  <$> parseJSON v )
+    <|> ( GiftsForCrafting                     <$> parseJSON v )
+    <|> ( GiftsForResale                       <$> parseJSON v )
+    <|> ( GiveawayInfo                         <$> parseJSON v )
+    <|> ( GramRevenueStatistics                <$> parseJSON v )
+    <|> ( GroupCall                            <$> parseJSON v )
+    <|> ( GroupCallId                          <$> parseJSON v )
+    <|> ( GroupCallInfo                        <$> parseJSON v )
+    <|> ( GroupCallParticipant                 <$> parseJSON v )
+    <|> ( GroupCallParticipants                <$> parseJSON v )
+    <|> ( GroupCallStreams                     <$> parseJSON v )
+    <|> ( Hashtags                             <$> parseJSON v )
+    <|> ( HttpUrl                              <$> parseJSON v )
+    <|> ( ImportedContacts                     <$> parseJSON v )
+    <|> ( InlineMessageId                      <$> parseJSON v )
+    <|> ( InlineQueryResults                   <$> parseJSON v )
+    <|> ( InternalLinkType                     <$> parseJSON v )
+    <|> ( InviteGroupCallParticipantResult     <$> parseJSON v )
+    <|> ( JsonValue                            <$> parseJSON v )
+    <|> ( KeyboardButton                       <$> parseJSON v )
+    <|> ( LanguagePackInfo                     <$> parseJSON v )
+    <|> ( LanguagePackStringValue              <$> parseJSON v )
+    <|> ( LanguagePackStrings                  <$> parseJSON v )
+    <|> ( LinkPreview                          <$> parseJSON v )
+    <|> ( LiveStoryDonors                      <$> parseJSON v )
+    <|> ( LocalizationTargetInfo               <$> parseJSON v )
+    <|> ( LogStream                            <$> parseJSON v )
+    <|> ( LogTags                              <$> parseJSON v )
+    <|> ( LogVerbosityLevel                    <$> parseJSON v )
+    <|> ( LoginUrlInfo                         <$> parseJSON v )
+    <|> ( MainWebApp                           <$> parseJSON v )
+    <|> ( Message                              <$> parseJSON v )
+    <|> ( MessageAutoDeleteTime                <$> parseJSON v )
+    <|> ( MessageCalendar                      <$> parseJSON v )
+    <|> ( MessageEffect                        <$> parseJSON v )
+    <|> ( MessageFileType                      <$> parseJSON v )
+    <|> ( MessageLink                          <$> parseJSON v )
+    <|> ( MessageLinkInfo                      <$> parseJSON v )
+    <|> ( MessagePositions                     <$> parseJSON v )
+    <|> ( MessageProperties                    <$> parseJSON v )
+    <|> ( MessageReadDate                      <$> parseJSON v )
+    <|> ( MessageSender                        <$> parseJSON v )
+    <|> ( MessageSenders                       <$> parseJSON v )
+    <|> ( MessageStatistics                    <$> parseJSON v )
+    <|> ( MessageThreadInfo                    <$> parseJSON v )
+    <|> ( MessageViewers                       <$> parseJSON v )
+    <|> ( Messages                             <$> parseJSON v )
+    <|> ( NetworkStatistics                    <$> parseJSON v )
+    <|> ( NewChatPrivacySettings               <$> parseJSON v )
+    <|> ( NotificationSound                    <$> parseJSON v )
+    <|> ( NotificationSounds                   <$> parseJSON v )
+    <|> ( OauthLinkInfo                        <$> parseJSON v )
+    <|> ( Ok                                   <$> parseJSON v )
+    <|> ( OnRampPaymentAvailability            <$> parseJSON v )
+    <|> ( OnRampPaymentLimits                  <$> parseJSON v )
+    <|> ( OnRampPaymentQuote                   <$> parseJSON v )
+    <|> ( OnRampPaymentSession                 <$> parseJSON v )
+    <|> ( OnRampProviders                      <$> parseJSON v )
+    <|> ( OptionValue                          <$> parseJSON v )
+    <|> ( OrderInfo                            <$> parseJSON v )
+    <|> ( Outline                              <$> parseJSON v )
+    <|> ( Passkey                              <$> parseJSON v )
+    <|> ( Passkeys                             <$> parseJSON v )
+    <|> ( PassportAuthorizationForm            <$> parseJSON v )
+    <|> ( PassportElement                      <$> parseJSON v )
+    <|> ( PassportElements                     <$> parseJSON v )
+    <|> ( PassportElementsWithErrors           <$> parseJSON v )
+    <|> ( PasswordState                        <$> parseJSON v )
+    <|> ( PaymentForm                          <$> parseJSON v )
+    <|> ( PaymentReceipt                       <$> parseJSON v )
+    <|> ( PaymentResult                        <$> parseJSON v )
+    <|> ( PhoneNumberInfo                      <$> parseJSON v )
+    <|> ( PollOptionProperties                 <$> parseJSON v )
+    <|> ( PollVoteStatistics                   <$> parseJSON v )
+    <|> ( PollVoters                           <$> parseJSON v )
+    <|> ( PremiumFeatures                      <$> parseJSON v )
+    <|> ( PremiumGiftCodeInfo                  <$> parseJSON v )
+    <|> ( PremiumGiftPaymentOptions            <$> parseJSON v )
+    <|> ( PremiumGiveawayPaymentOptions        <$> parseJSON v )
+    <|> ( PremiumLimit                         <$> parseJSON v )
+    <|> ( PremiumState                         <$> parseJSON v )
+    <|> ( PreparedInlineMessage                <$> parseJSON v )
+    <|> ( PreparedInlineMessageId              <$> parseJSON v )
+    <|> ( ProfileShareThemeBackdrops           <$> parseJSON v )
+    <|> ( PublicForwards                       <$> parseJSON v )
+    <|> ( PublicPostSearchLimits               <$> parseJSON v )
+    <|> ( PushReceiverId                       <$> parseJSON v )
+    <|> ( QuickReplyMessage                    <$> parseJSON v )
+    <|> ( QuickReplyMessages                   <$> parseJSON v )
+    <|> ( ReadDatePrivacySettings              <$> parseJSON v )
+    <|> ( ReceivedGift                         <$> parseJSON v )
+    <|> ( ReceivedGifts                        <$> parseJSON v )
+    <|> ( RecommendedChatFolders               <$> parseJSON v )
+    <|> ( RecoveryEmailAddress                 <$> parseJSON v )
+    <|> ( ReportChatResult                     <$> parseJSON v )
+    <|> ( ReportSponsoredResult                <$> parseJSON v )
+    <|> ( ReportStoryResult                    <$> parseJSON v )
+    <|> ( ResetPasswordResult                  <$> parseJSON v )
+    <|> ( RichMessage                          <$> parseJSON v )
+    <|> ( RtmpUrl                              <$> parseJSON v )
+    <|> ( SavedMessagesTags                    <$> parseJSON v )
+    <|> ( ScopeNotificationSettings            <$> parseJSON v )
+    <|> ( Seconds                              <$> parseJSON v )
+    <|> ( SecretChat                           <$> parseJSON v )
+    <|> ( Session                              <$> parseJSON v )
+    <|> ( Sessions                             <$> parseJSON v )
+    <|> ( SpeechRecognitionLanguages           <$> parseJSON v )
+    <|> ( SpeechRecognitionModels              <$> parseJSON v )
+    <|> ( SponsoredChats                       <$> parseJSON v )
+    <|> ( SponsoredMessages                    <$> parseJSON v )
+    <|> ( StakeDiceState                       <$> parseJSON v )
+    <|> ( StarAmount                           <$> parseJSON v )
+    <|> ( StarCount                            <$> parseJSON v )
+    <|> ( StarGiveawayPaymentOptions           <$> parseJSON v )
+    <|> ( StarPaymentOptions                   <$> parseJSON v )
+    <|> ( StarRevenueStatistics                <$> parseJSON v )
+    <|> ( StarSubscriptions                    <$> parseJSON v )
+    <|> ( StarTransactions                     <$> parseJSON v )
+    <|> ( StartLiveStoryResult                 <$> parseJSON v )
+    <|> ( StatisticalGraph                     <$> parseJSON v )
+    <|> ( Sticker                              <$> parseJSON v )
+    <|> ( StickerSet                           <$> parseJSON v )
+    <|> ( StickerSets                          <$> parseJSON v )
+    <|> ( Stickers                             <$> parseJSON v )
+    <|> ( StorageStatistics                    <$> parseJSON v )
+    <|> ( StorageStatisticsFast                <$> parseJSON v )
+    <|> ( Stories                              <$> parseJSON v )
+    <|> ( Story                                <$> parseJSON v )
+    <|> ( StoryAlbum                           <$> parseJSON v )
+    <|> ( StoryAlbums                          <$> parseJSON v )
+    <|> ( StoryInteractions                    <$> parseJSON v )
+    <|> ( StoryStatistics                      <$> parseJSON v )
+    <|> ( Supergroup                           <$> parseJSON v )
+    <|> ( SupergroupFullInfo                   <$> parseJSON v )
+    <|> ( TMeUrls                              <$> parseJSON v )
+    <|> ( TemporaryPasswordState               <$> parseJSON v )
+    <|> ( TestBytes                            <$> parseJSON v )
+    <|> ( TestInt                              <$> parseJSON v )
+    <|> ( TestString                           <$> parseJSON v )
+    <|> ( TestVectorInt                        <$> parseJSON v )
+    <|> ( TestVectorIntObject                  <$> parseJSON v )
+    <|> ( TestVectorString                     <$> parseJSON v )
+    <|> ( TestVectorStringObject               <$> parseJSON v )
+    <|> ( Text                                 <$> parseJSON v )
+    <|> ( TextCompositionStyle                 <$> parseJSON v )
+    <|> ( TextCompositionStyleExample          <$> parseJSON v )
+    <|> ( TextEntities                         <$> parseJSON v )
+    <|> ( TextRanges                           <$> parseJSON v )
+    <|> ( TimeZones                            <$> parseJSON v )
+    <|> ( TonCenterStreamingApiUrl             <$> parseJSON v )
+    <|> ( TonConnectChallenge                  <$> parseJSON v )
+    <|> ( TonConnectRequests                   <$> parseJSON v )
+    <|> ( TonConnectSession                    <$> parseJSON v )
+    <|> ( TonConnectSessionEventId             <$> parseJSON v )
+    <|> ( TonConnectSessions                   <$> parseJSON v )
+    <|> ( TonNfts                              <$> parseJSON v )
+    <|> ( TonTransactions                      <$> parseJSON v )
+    <|> ( TonWalletCard                        <$> parseJSON v )
+    <|> ( TonWalletOwnershipProofChallenge     <$> parseJSON v )
+    <|> ( TonWalletSecretPhrase                <$> parseJSON v )
+    <|> ( TonWalletTransaction                 <$> parseJSON v )
+    <|> ( TonWalletTransactions                <$> parseJSON v )
+    <|> ( TonWalletTransferResult              <$> parseJSON v )
+    <|> ( TrendingStickerSets                  <$> parseJSON v )
+    <|> ( Update                               <$> parseJSON v )
+    <|> ( Updates                              <$> parseJSON v )
+    <|> ( UpgradeGiftResult                    <$> parseJSON v )
+    <|> ( UpgradedGift                         <$> parseJSON v )
+    <|> ( UpgradedGiftCollectionNames          <$> parseJSON v )
+    <|> ( UpgradedGiftDepositInfo              <$> parseJSON v )
+    <|> ( UpgradedGiftValueInfo                <$> parseJSON v )
+    <|> ( User                                 <$> parseJSON v )
+    <|> ( UserFullInfo                         <$> parseJSON v )
+    <|> ( UserLink                             <$> parseJSON v )
+    <|> ( UserPrivacySettingRules              <$> parseJSON v )
+    <|> ( UserSupportInfo                      <$> parseJSON v )
+    <|> ( UserTonWalletAddress                 <$> parseJSON v )
+    <|> ( UserTonWalletAddresses               <$> parseJSON v )
+    <|> ( Users                                <$> parseJSON v )
+    <|> ( ValidatedOrderInfo                   <$> parseJSON v )
+    <|> ( VideoMessageAdvertisements           <$> parseJSON v )
+    <|> ( WalletBotBalance                     <$> parseJSON v )
+    <|> ( WebAppInfo                           <$> parseJSON v )
+    <|> ( WebAppUrl                            <$> parseJSON v )
+    <|> ( WebBrowserType                       <$> parseJSON v )
+    <|> ( WebPageInstantView                   <$> parseJSON v )
+    <|> ( WidgetPublicData                     <$> parseJSON v )
+    <|> ( WidgetQueryAnswer                    <$> parseJSON v )

@@ -11,7 +11,7 @@ import qualified TD.Data.InputProfileShareTheme as InputProfileShareTheme
 -- | Changes the theme of the screen for sharing a link to the current user or a chat. The chat must have a username. Requires can_change_info administrator right in supergroups and channels. Returns 'TD.Data.Ok.Ok'
 data SetProfileShareTheme
   = SetProfileShareTheme
-    { chat_id :: Maybe Int                                           -- ^ Identifier of the chat with the current user, or identifier of a supergroup or a channel chat
+    { chat_id :: Maybe Int                                           -- ^ Identifier of the chat with the current user, or an identifier of a supergroup or a channel chat
     , theme   :: Maybe InputProfileShareTheme.InputProfileShareTheme -- ^ The new theme; pass null to use the default theme
     }
   deriving (Eq, Show)

@@ -9,13 +9,13 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.GroupCallDataChannel as GroupCallDataChannel
 import qualified Data.ByteString as BS
 
--- | Encrypts group call data before sending them over network using tgcalls. Returns 'TD.Data.Data.Data'
+-- | Encrypts group call data before sending it over the network using tgcalls. Returns 'TD.Data.Data.Data'
 data EncryptGroupCallData
   = EncryptGroupCallData
     { group_call_id           :: Maybe Int                                       -- ^ Group call identifier. The call must not be a video chat
     , data_channel            :: Maybe GroupCallDataChannel.GroupCallDataChannel -- ^ Data channel for which data is encrypted
     , _data                   :: Maybe BS.ByteString                             -- ^ Data to encrypt
-    , unencrypted_prefix_size :: Maybe Int                                       -- ^ Size of data prefix that must be kept unencrypted
+    , unencrypted_prefix_size :: Maybe Int                                       -- ^ Size of the data prefix that must be kept unencrypted
     }
   deriving (Eq, Show)
 

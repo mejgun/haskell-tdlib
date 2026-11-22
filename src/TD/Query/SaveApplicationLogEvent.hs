@@ -9,11 +9,11 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.JsonValue as JsonValue
 
--- | Saves application log event on the server. Can be called before authorization. Returns 'TD.Data.Ok.Ok'
+-- | Saves an application log event on the server. Can be called before authorization. Returns 'TD.Data.Ok.Ok'
 data SaveApplicationLogEvent
   = SaveApplicationLogEvent
     { _type   :: Maybe T.Text              -- ^ Event type
-    , chat_id :: Maybe Int                 -- ^ Optional chat identifier, associated with the event
+    , chat_id :: Maybe Int                 -- ^ Optional chat identifier associated with the event
     , _data   :: Maybe JsonValue.JsonValue -- ^ The log event data
     }
   deriving (Eq, Show)

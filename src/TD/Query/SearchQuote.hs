@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.FormattedText as FormattedText
 
--- | Searches for a given quote in a text. Returns found quote start position in UTF-16 code units. Returns a 404 error if the quote is not found. Can be called synchronously. Returns 'TD.Data.FoundPosition.FoundPosition'
+-- | Searches for a given quote in a text. Returns the start position of the found quote in UTF-16 code units. Returns a 404 error if the quote is not found. Can be called synchronously. Returns 'TD.Data.FoundPosition.FoundPosition'
 data SearchQuote
   = SearchQuote
     { text           :: Maybe FormattedText.FormattedText -- ^ Text in which to search for the quote

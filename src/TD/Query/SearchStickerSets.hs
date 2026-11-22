@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StickerType as StickerType
 import qualified Data.Text as T
 
--- | Searches for sticker sets by looking for specified query in their title and name. Excludes installed sticker sets from the results. Returns 'TD.Data.StickerSets.StickerSets'
+-- | Searches for sticker sets by looking for the specified query in their title and name. Excludes installed sticker sets from the results. Returns 'TD.Data.StickerSets.StickerSets'
 data SearchStickerSets
   = SearchStickerSets
     { sticker_type :: Maybe StickerType.StickerType -- ^ Type of the sticker sets to return

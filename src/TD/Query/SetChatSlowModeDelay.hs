@@ -7,11 +7,11 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Changes the slow mode delay of a chat. Available only for supergroups; requires can_restrict_members administrator right. Returns 'TD.Data.Ok.Ok'
+-- | Changes the slow mode delay of a chat. Available only in supergroups; requires can_restrict_members administrator right. Returns 'TD.Data.Ok.Ok'
 data SetChatSlowModeDelay
   = SetChatSlowModeDelay
     { chat_id         :: Maybe Int -- ^ Chat identifier
-    , slow_mode_delay :: Maybe Int -- ^ New slow mode delay for the chat, in seconds; must be one of 0, 5, 10, 30, 60, 300, 900, 3600
+    , slow_mode_delay :: Maybe Int -- ^ New slow mode delay for the chat, in seconds; must be one of 0, 5, 10, 30, 60, 300, 900, or 3600
     }
   deriving (Eq, Show)
 

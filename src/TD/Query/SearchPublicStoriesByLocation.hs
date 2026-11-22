@@ -13,7 +13,7 @@ import qualified Data.Text as T
 data SearchPublicStoriesByLocation
   = SearchPublicStoriesByLocation
     { address :: Maybe LocationAddress.LocationAddress -- ^ Address of the location
-    , offset  :: Maybe T.Text                          -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset  :: Maybe T.Text                          -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit   :: Maybe Int                             -- ^ The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
     }
   deriving (Eq, Show)

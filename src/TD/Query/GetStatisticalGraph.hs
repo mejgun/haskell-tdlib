@@ -8,12 +8,12 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Loads an asynchronous or a zoomed in statistical graph. Returns 'TD.Data.StatisticalGraph.StatisticalGraph'
+-- | Loads an asynchronous or a zoomed-in statistical graph. Returns 'TD.Data.StatisticalGraph.StatisticalGraph'
 data GetStatisticalGraph
   = GetStatisticalGraph
     { chat_id :: Maybe Int    -- ^ Chat identifier
     , token   :: Maybe T.Text -- ^ The token for graph loading
-    , x       :: Maybe Int    -- ^ X-value for zoomed in graph or 0 otherwise
+    , x       :: Maybe Int    -- ^ X-value for a zoomed-in graph or 0 otherwise
     }
   deriving (Eq, Show)
 

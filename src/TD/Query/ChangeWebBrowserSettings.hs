@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data ChangeWebBrowserSettings
   = ChangeWebBrowserSettings
     { open_external_browser :: Maybe Bool -- ^ Pass true if links must be opened in an external browser by default
-    , display_close_button  :: Maybe Bool -- ^ Pass true if a close button must be shown in the in-app browser; for Android app only
+    , display_close_button  :: Maybe Bool -- ^ Pass true if a close button must be shown in the in-app browser; for the Android app only
     }
   deriving (Eq, Show)
 

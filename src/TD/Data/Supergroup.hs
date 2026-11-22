@@ -20,21 +20,21 @@ data Supergroup
     , boost_level                           :: Maybe Int                                   -- ^ Approximate boost level for the chat
     , has_automatic_translation             :: Maybe Bool                                  -- ^ True, if automatic translation of messages is enabled in the channel
     , has_linked_chat                       :: Maybe Bool                                  -- ^ True, if the channel has a discussion group, or the supergroup is the designated discussion group for a channel
-    , has_location                          :: Maybe Bool                                  -- ^ True, if the supergroup is connected to a location, i.e. the supergroup is a location-based supergroup
-    , sign_messages                         :: Maybe Bool                                  -- ^ True, if messages sent to the channel contains name of the sender. This field is only applicable to channels
+    , has_location                          :: Maybe Bool                                  -- ^ True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup
+    , sign_messages                         :: Maybe Bool                                  -- ^ True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels
     , show_message_sender                   :: Maybe Bool                                  -- ^ True, if messages sent to the channel have information about the sender user. This field is only applicable to channels
     , join_to_send_messages                 :: Maybe Bool                                  -- ^ True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups
     , join_by_request                       :: Maybe Bool                                  -- ^ True, if all users directly joining the supergroup need to be approved by supergroup administrators
     , is_slow_mode_enabled                  :: Maybe Bool                                  -- ^ True, if the slow mode is enabled in the supergroup
     , is_channel                            :: Maybe Bool                                  -- ^ True, if the supergroup is a channel, which can have an unlimited number of subscribers, but only administrators can post there and see the list of subscribers
-    , is_broadcast_group                    :: Maybe Bool                                  -- ^ True, if the supergroup is a broadcast group, i.e. only administrators can send messages and there is no limit on the number of members
+    , is_broadcast_group                    :: Maybe Bool                                  -- ^ True, if the supergroup is a broadcast group, i.e., only administrators can send messages and there is no limit on the number of members
     , is_forum                              :: Maybe Bool                                  -- ^ True, if the supergroup is a forum with topics
-    , is_direct_messages_group              :: Maybe Bool                                  -- ^ True, if the supergroup is a direct message group for a channel chat
+    , is_direct_messages_group              :: Maybe Bool                                  -- ^ True, if the supergroup is a direct messages group for a channel chat
     , is_administered_direct_messages_group :: Maybe Bool                                  -- ^ True, if the supergroup is a direct messages group for a channel chat that is administered by the current user
-    , verification_status                   :: Maybe VerificationStatus.VerificationStatus -- ^ Information about verification status of the supergroup or channel; may be null if none
-    , has_direct_messages_group             :: Maybe Bool                                  -- ^ True, if the channel has direct messages group
-    , has_forum_tabs                        :: Maybe Bool                                  -- ^ True, if the supergroup is a forum, which topics are shown in the same way as in channel direct messages groups
-    , has_forum_sidebar                     :: Maybe Bool                                  -- ^ True, if the supergroup is a forum, which topics are shown in a sidebar. If true, then has_forum_tabs is false
+    , verification_status                   :: Maybe VerificationStatus.VerificationStatus -- ^ Information about the verification status of the supergroup or channel; may be null if none
+    , has_direct_messages_group             :: Maybe Bool                                  -- ^ True, if the channel has a direct messages group
+    , has_forum_tabs                        :: Maybe Bool                                  -- ^ True, if the supergroup is a forum whose topics are shown in the same way as in channel direct messages groups
+    , has_forum_sidebar                     :: Maybe Bool                                  -- ^ True, if the supergroup is a forum whose topics are shown in a sidebar. If true, then has_forum_tabs is false
     , restriction_info                      :: Maybe RestrictionInfo.RestrictionInfo       -- ^ Information about the restrictions that must be applied to the corresponding supergroup or channel chat; may be null if none
     , paid_message_star_count               :: Maybe Int                                   -- ^ Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message
     , active_story_state                    :: Maybe ActiveStoryState.ActiveStoryState     -- ^ State of active stories of the supergroup or channel; may be null if there are no active stories

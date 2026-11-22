@@ -13,7 +13,7 @@ data ReportMessageReactions
   = ReportMessageReactions
     { chat_id    :: Maybe Int                         -- ^ Chat identifier
     , message_id :: Maybe Int                         -- ^ Message identifier
-    , sender_id  :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender, which added the reaction
+    , sender_id  :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender who added the reaction
     }
   deriving (Eq, Show)
 

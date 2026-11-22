@@ -12,28 +12,28 @@ import qualified TD.Data.ChatStatisticsAdministratorActionsInfo as ChatStatistic
 import qualified TD.Data.ChatStatisticsInviterInfo as ChatStatisticsInviterInfo
 import qualified TD.Data.ChatStatisticsInteractionInfo as ChatStatisticsInteractionInfo
 
--- | Contains a detailed statistics about a chat
+-- | Contains detailed statistics about a chat
 data ChatStatistics
-  = ChatStatisticsSupergroup -- ^ A detailed statistics about a supergroup chat
-    { period                :: Maybe DateRange.DateRange                                                             -- ^ A period to which the statistics applies
+  = ChatStatisticsSupergroup -- ^ Detailed statistics about a supergroup chat
+    { period                :: Maybe DateRange.DateRange                                                             -- ^ A period to which the statistics apply
     , member_count          :: Maybe StatisticalValue.StatisticalValue                                               -- ^ Number of members in the chat
     , message_count         :: Maybe StatisticalValue.StatisticalValue                                               -- ^ Number of messages sent to the chat
     , viewer_count          :: Maybe StatisticalValue.StatisticalValue                                               -- ^ Number of users who viewed messages in the chat
     , sender_count          :: Maybe StatisticalValue.StatisticalValue                                               -- ^ Number of users who sent messages to the chat
-    , member_count_graph    :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing number of members in the chat
-    , join_graph            :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing number of members joined and left the chat
-    , join_by_source_graph  :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing number of new member joins per source
-    , language_graph        :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing distribution of active users per language
-    , message_content_graph :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing distribution of sent messages by content type
-    , action_graph          :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing number of different actions in the chat
-    , day_graph             :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing distribution of message views per hour
-    , week_graph            :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing distribution of message views per day of week
-    , top_senders           :: Maybe [ChatStatisticsMessageSenderInfo.ChatStatisticsMessageSenderInfo]               -- ^ List of users sent most messages in the last week
-    , top_administrators    :: Maybe [ChatStatisticsAdministratorActionsInfo.ChatStatisticsAdministratorActionsInfo] -- ^ List of most active administrators in the last week
-    , top_inviters          :: Maybe [ChatStatisticsInviterInfo.ChatStatisticsInviterInfo]                           -- ^ List of most active inviters of new members in the last week
+    , member_count_graph    :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the number of members in the chat
+    , join_graph            :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the number of members who joined and left the chat
+    , join_by_source_graph  :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the number of new member joins per source
+    , language_graph        :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the distribution of active users per language
+    , message_content_graph :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the distribution of sent messages by content type
+    , action_graph          :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the number of different actions in the chat
+    , day_graph             :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the distribution of message views per hour
+    , week_graph            :: Maybe StatisticalGraph.StatisticalGraph                                               -- ^ A graph containing the distribution of message views per day of the week
+    , top_senders           :: Maybe [ChatStatisticsMessageSenderInfo.ChatStatisticsMessageSenderInfo]               -- ^ List of users who sent the most messages in the last week
+    , top_administrators    :: Maybe [ChatStatisticsAdministratorActionsInfo.ChatStatisticsAdministratorActionsInfo] -- ^ List of the most active administrators in the last week
+    , top_inviters          :: Maybe [ChatStatisticsInviterInfo.ChatStatisticsInviterInfo]                           -- ^ List of the most active inviters of new members in the last week
     }
-  | ChatStatisticsChannel -- ^ A detailed statistics about a channel chat
-    { period                           :: Maybe DateRange.DateRange                                           -- ^ A period to which the statistics applies
+  | ChatStatisticsChannel -- ^ Detailed statistics about a channel chat
+    { period                           :: Maybe DateRange.DateRange                                           -- ^ A period to which the statistics apply
     , member_count                     :: Maybe StatisticalValue.StatisticalValue                             -- ^ Number of members in the chat
     , mean_message_view_count          :: Maybe StatisticalValue.StatisticalValue                             -- ^ Mean number of times the recently sent messages were viewed
     , mean_message_share_count         :: Maybe StatisticalValue.StatisticalValue                             -- ^ Mean number of times the recently sent messages were shared
@@ -42,19 +42,19 @@ data ChatStatistics
     , mean_story_share_count           :: Maybe StatisticalValue.StatisticalValue                             -- ^ Mean number of times the recently posted stories were shared
     , mean_story_reaction_count        :: Maybe StatisticalValue.StatisticalValue                             -- ^ Mean number of times reactions were added to the recently posted stories
     , enabled_notifications_percentage :: Maybe Double                                                        -- ^ A percentage of users with enabled notifications for the chat; 0-100
-    , member_count_graph               :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of members in the chat
-    , join_graph                       :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of members joined and left the chat
-    , mute_graph                       :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of members muted and unmuted the chat
-    , view_count_by_hour_graph         :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of message views in a given hour in the last two weeks
-    , view_count_by_source_graph       :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of message views per source
-    , join_by_source_graph             :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of new member joins per source
-    , language_graph                   :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of users viewed chat messages per language
-    , message_interaction_graph        :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of chat message views and shares
-    , message_reaction_graph           :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of reactions on messages
-    , story_interaction_graph          :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of story views and shares
-    , story_reaction_graph             :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of reactions on stories
-    , instant_view_interaction_graph   :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing number of views of associated with the chat instant views
-    , recent_interactions              :: Maybe [ChatStatisticsInteractionInfo.ChatStatisticsInteractionInfo] -- ^ Detailed statistics about number of views and shares of recently sent messages and posted stories
+    , member_count_graph               :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of members in the chat
+    , join_graph                       :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of members who joined and left the chat
+    , mute_graph                       :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of members who muted and unmuted the chat
+    , view_count_by_hour_graph         :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of message views in a given hour in the last two weeks
+    , view_count_by_source_graph       :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of message views per source
+    , join_by_source_graph             :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of new member joins per source
+    , language_graph                   :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of users who viewed chat messages per language
+    , message_interaction_graph        :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of chat message views and shares
+    , message_reaction_graph           :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of reactions on messages
+    , story_interaction_graph          :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of story views and shares
+    , story_reaction_graph             :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of reactions on stories
+    , instant_view_interaction_graph   :: Maybe StatisticalGraph.StatisticalGraph                             -- ^ A graph containing the number of views of instant views associated with the chat
+    , recent_interactions              :: Maybe [ChatStatisticsInteractionInfo.ChatStatisticsInteractionInfo] -- ^ Detailed statistics about the number of views and shares of recently sent messages and posted stories
     }
   deriving (Eq, Show)
 

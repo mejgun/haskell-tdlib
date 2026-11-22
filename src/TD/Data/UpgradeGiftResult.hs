@@ -14,10 +14,10 @@ data UpgradeGiftResult
     , is_saved                         :: Maybe Bool                      -- ^ True, if the gift is displayed on the user's or the channel's profile page
     , can_be_transferred               :: Maybe Bool                      -- ^ True, if the gift can be transferred to another owner
     , transfer_star_count              :: Maybe Int                       -- ^ Number of Telegram Stars that must be paid to transfer the upgraded gift
-    , drop_original_details_star_count :: Maybe Int                       -- ^ Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available
+    , drop_original_details_star_count :: Maybe Int                       -- ^ Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available
     , next_transfer_date               :: Maybe Int                       -- ^ Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible
     , next_resale_date                 :: Maybe Int                       -- ^ Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
-    , export_date                      :: Maybe Int                       -- ^ Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past
+    , mint_date                        :: Maybe Int                       -- ^ Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past
     }
   deriving (Eq, Show)
 
@@ -31,7 +31,7 @@ instance I.ShortShow UpgradeGiftResult where
     , drop_original_details_star_count = drop_original_details_star_count_
     , next_transfer_date               = next_transfer_date_
     , next_resale_date                 = next_resale_date_
-    , export_date                      = export_date_
+    , mint_date                        = mint_date_
     }
       = "UpgradeGiftResult"
         ++ I.cc
@@ -43,7 +43,7 @@ instance I.ShortShow UpgradeGiftResult where
         , "drop_original_details_star_count" `I.p` drop_original_details_star_count_
         , "next_transfer_date"               `I.p` next_transfer_date_
         , "next_resale_date"                 `I.p` next_resale_date_
-        , "export_date"                      `I.p` export_date_
+        , "mint_date"                        `I.p` mint_date_
         ]
 
 instance AT.FromJSON UpgradeGiftResult where
@@ -65,7 +65,7 @@ instance AT.FromJSON UpgradeGiftResult where
         drop_original_details_star_count_ <- o A..:?  "drop_original_details_star_count"
         next_transfer_date_               <- o A..:?  "next_transfer_date"
         next_resale_date_                 <- o A..:?  "next_resale_date"
-        export_date_                      <- o A..:?  "export_date"
+        mint_date_                        <- o A..:?  "mint_date"
         pure $ UpgradeGiftResult
           { gift                             = gift_
           , received_gift_id                 = received_gift_id_
@@ -75,7 +75,7 @@ instance AT.FromJSON UpgradeGiftResult where
           , drop_original_details_star_count = drop_original_details_star_count_
           , next_transfer_date               = next_transfer_date_
           , next_resale_date                 = next_resale_date_
-          , export_date                      = export_date_
+          , mint_date                        = mint_date_
           }
   parseJSON _ = mempty
 

@@ -12,7 +12,7 @@ data CallbackQueryPayload
   = CallbackQueryPayloadData -- ^ The payload for a general callback button
     { _data :: Maybe BS.ByteString -- ^ Data that was attached to the callback button
     }
-  | CallbackQueryPayloadDataWithPassword -- ^ The payload for a callback button requiring password
+  | CallbackQueryPayloadDataWithPassword -- ^ The payload for a callback button requiring a password
     { password :: Maybe T.Text        -- ^ The 2-step verification password for the current user
     , _data    :: Maybe BS.ByteString -- ^ Data that was attached to the callback button
     }

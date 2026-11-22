@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.PremiumLimitType as PremiumLimitType
 
 data PremiumLimit
-  = PremiumLimit -- ^ Contains information about a limit, increased for Premium users
+  = PremiumLimit -- ^ Contains information about a limit increased for Premium users
     { _type         :: Maybe PremiumLimitType.PremiumLimitType -- ^ The type of the limit
     , default_value :: Maybe Int                               -- ^ Default value of the limit
     , premium_value :: Maybe Int                               -- ^ Value of the limit for Premium users

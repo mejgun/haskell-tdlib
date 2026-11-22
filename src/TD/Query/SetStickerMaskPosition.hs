@@ -13,7 +13,7 @@ import qualified TD.Data.MaskPosition as MaskPosition
 data SetStickerMaskPosition
   = SetStickerMaskPosition
     { sticker       :: Maybe InputFile.InputFile       -- ^ Sticker
-    , mask_position :: Maybe MaskPosition.MaskPosition -- ^ Position where the mask is placed; pass null to remove mask position
+    , mask_position :: Maybe MaskPosition.MaskPosition -- ^ Position where the mask is placed; pass null to remove the mask position
     }
   deriving (Eq, Show)
 

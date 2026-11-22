@@ -10,7 +10,7 @@ import qualified TD.Data.MessageSender as MessageSender
 data AddedReaction
   = AddedReaction -- ^ Represents a reaction applied to a message
     { _type       :: Maybe ReactionType.ReactionType   -- ^ Type of the reaction
-    , sender_id   :: Maybe MessageSender.MessageSender -- ^ Identifier of the chat member, applied the reaction
+    , sender_id   :: Maybe MessageSender.MessageSender -- ^ Identifier of the chat member who applied the reaction
     , is_outgoing :: Maybe Bool                        -- ^ True, if the reaction was added by the current user
     , date        :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the reaction was added
     }

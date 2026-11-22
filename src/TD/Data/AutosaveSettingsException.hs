@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ScopeAutosaveSettings as ScopeAutosaveSettings
 
 data AutosaveSettingsException
-  = AutosaveSettingsException -- ^ Contains autosave settings for a chat, which overrides default settings for the corresponding scope
+  = AutosaveSettingsException -- ^ Contains autosave settings for a chat, which override default settings for the corresponding scope
     { chat_id  :: Maybe Int                                         -- ^ Chat identifier
     , settings :: Maybe ScopeAutosaveSettings.ScopeAutosaveSettings -- ^ Autosave settings for the chat
     }

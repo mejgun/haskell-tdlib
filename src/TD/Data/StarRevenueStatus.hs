@@ -12,7 +12,7 @@ data StarRevenueStatus
     , current_amount     :: Maybe StarAmount.StarAmount -- ^ The Telegram Star amount that isn't withdrawn yet
     , available_amount   :: Maybe StarAmount.StarAmount -- ^ The Telegram Star amount that is available for withdrawal
     , withdrawal_enabled :: Maybe Bool                  -- ^ True, if Telegram Stars can be withdrawn now or later
-    , next_withdrawal_in :: Maybe Int                   -- ^ Time left before the next withdrawal can be started, in seconds; 0 if withdrawal can be started now
+    , next_withdrawal_in :: Maybe Int                   -- ^ Time left before the next withdrawal can be started, in seconds; 0 if a withdrawal can be started now
     }
   deriving (Eq, Show)
 

@@ -10,7 +10,7 @@ import qualified TD.Lib.Internal as I
 -- | Returns the last message sent in a Saved Messages topic no later than the specified date. Returns 'TD.Data.Message.Message'
 data GetSavedMessagesTopicMessageByDate
   = GetSavedMessagesTopicMessageByDate
-    { saved_messages_topic_id :: Maybe Int -- ^ Identifier of Saved Messages topic which message will be returned
+    { saved_messages_topic_id :: Maybe Int -- ^ Identifier of the Saved Messages topic whose message will be returned
     , date                    :: Maybe Int -- ^ Point in time (Unix timestamp) relative to which to search for messages
     }
   deriving (Eq, Show)

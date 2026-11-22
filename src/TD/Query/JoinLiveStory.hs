@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.GroupCallJoinParameters as GroupCallJoinParameters
 
--- | Joins a group call of an active live story. Returns join response payload for tgcalls. Returns 'TD.Data.Text.Text'
+-- | Joins a group call of an active live story. Returns the join response payload for tgcalls. Returns 'TD.Data.Text.Text'
 data JoinLiveStory
   = JoinLiveStory
     { group_call_id   :: Maybe Int                                             -- ^ Group call identifier

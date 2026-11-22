@@ -20,12 +20,12 @@ data UserType
     , allows_users_to_create_topics   :: Maybe Bool   -- ^ True, if users can create and delete topics in the chat with the bot
     , can_manage_bots                 :: Maybe Bool   -- ^ True, if the bot can manage other bots
     , is_inline                       :: Maybe Bool   -- ^ True, if the bot supports inline queries
-    , inline_query_placeholder        :: Maybe T.Text -- ^ Placeholder for inline queries (displayed on the application input field)
+    , inline_query_placeholder        :: Maybe T.Text -- ^ Placeholder for inline queries (displayed in the application input field)
     , supports_guest_queries          :: Maybe Bool   -- ^ True, if the bot can be queried by username from any non-secret chat
     , is_guard                        :: Maybe Bool   -- ^ True, if the bot can be set as a guard bot in supergroup chats
     , need_location                   :: Maybe Bool   -- ^ True, if the location of the user is expected to be sent with every inline query to this bot
     , can_connect_to_business         :: Maybe Bool   -- ^ True, if the bot supports connection to user accounts for chat automation
-    , can_be_added_to_attachment_menu :: Maybe Bool   -- ^ True, if the bot can be added to attachment or side menu
+    , can_be_added_to_attachment_menu :: Maybe Bool   -- ^ True, if the bot can be added to the attachment or side menu
     , active_user_count               :: Maybe Int    -- ^ The number of recently active users of the bot
     }
   | UserTypeUnknown -- ^ No information on the user besides the user identifier is available, yet this user has not been deleted. This object is extremely rare and must be handled like a deleted user. It is not possible to perform any actions on users of this type

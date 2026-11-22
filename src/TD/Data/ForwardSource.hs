@@ -8,13 +8,13 @@ import qualified TD.Data.MessageSender as MessageSender
 import qualified Data.Text as T
 
 data ForwardSource
-  = ForwardSource -- ^ Contains information about the last message from which a new message was forwarded last time
+  = ForwardSource -- ^ Contains information about the last message from which a new message was last forwarded
     { chat_id     :: Maybe Int                         -- ^ Identifier of the chat to which the message that was forwarded belonged; may be 0 if unknown
     , message_id  :: Maybe Int                         -- ^ Identifier of the message; may be 0 if unknown
-    , sender_id   :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender of the message; may be null if unknown or the new message was forwarded not to Saved Messages
+    , sender_id   :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender of the message; may be null if unknown or the new message wasn't forwarded to Saved Messages
     , sender_name :: Maybe T.Text                      -- ^ Name of the sender of the message if the sender is hidden by their privacy settings
-    , date        :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the message is sent; 0 if unknown
-    , is_outgoing :: Maybe Bool                        -- ^ True, if the message that was forwarded is outgoing; always false if sender is unknown
+    , date        :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the message was sent; 0 if unknown
+    , is_outgoing :: Maybe Bool                        -- ^ True, if the message that was forwarded is outgoing; always false if the sender is unknown
     }
   deriving (Eq, Show)
 

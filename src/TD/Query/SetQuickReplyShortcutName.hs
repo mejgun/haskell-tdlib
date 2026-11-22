@@ -8,11 +8,11 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Changes name of a quick reply shortcut. Returns 'TD.Data.Ok.Ok'
+-- | Changes the name of a quick reply shortcut. Returns 'TD.Data.Ok.Ok'
 data SetQuickReplyShortcutName
   = SetQuickReplyShortcutName
     { shortcut_id :: Maybe Int    -- ^ Unique identifier of the quick reply shortcut
-    , name        :: Maybe T.Text -- ^ New name for the shortcut. Use checkQuickReplyShortcutName to check its validness
+    , name        :: Maybe T.Text -- ^ New name for the shortcut. Use checkQuickReplyShortcutName to check its validity
     }
   deriving (Eq, Show)
 

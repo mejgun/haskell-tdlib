@@ -15,7 +15,7 @@ data PassportElementErrorSource
   | PassportElementErrorSourceFrontSide -- ^ The front side of the document contains an error. The error will be considered resolved when the file with the front side changes
   | PassportElementErrorSourceReverseSide -- ^ The reverse side of the document contains an error. The error will be considered resolved when the file with the reverse side changes
   | PassportElementErrorSourceSelfie -- ^ The selfie with the document contains an error. The error will be considered resolved when the file with the selfie changes
-  | PassportElementErrorSourceTranslationFile -- ^ One of files with the translation of the document contains an error. The error will be considered resolved when the file changes
+  | PassportElementErrorSourceTranslationFile -- ^ One of the files with the translation of the document contains an error. The error will be considered resolved when the file changes
     { file_index :: Maybe Int -- ^ Index of a file with the error
     }
   | PassportElementErrorSourceTranslationFiles -- ^ The translation of the document contains an error. The error will be considered resolved when the list of translation files changes

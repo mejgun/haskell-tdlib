@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ProfileShareThemeBackdrop as ProfileShareThemeBackdrop
 
 data ProfileShareThemeBackdrops
-  = ProfileShareThemeBackdrops -- ^ Contains a list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat
+  = ProfileShareThemeBackdrops -- ^ Contains a list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat
     { backdrops :: Maybe [ProfileShareThemeBackdrop.ProfileShareThemeBackdrop] -- ^ The list of backdrops
     }
   deriving (Eq, Show)

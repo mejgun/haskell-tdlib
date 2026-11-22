@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.DateTimeFormattingType as DateTimeFormattingType
 
--- | Represents a part of the text which must be formatted differently
+-- | Represents a part of the text that must be formatted differently
 data TextEntityType
   = TextEntityTypeMention -- ^ A mention of a user, a supergroup, or a channel by their username
   | TextEntityTypeHashtag -- ^ A hashtag text, beginning with "#" and optionally containing a chat username at the end
@@ -17,7 +17,7 @@ data TextEntityType
   | TextEntityTypeEmailAddress -- ^ An email address
   | TextEntityTypePhoneNumber -- ^ A phone number
   | TextEntityTypeBankCardNumber -- ^ A bank card number. The getBankCardInfo method can be used to get information about the bank card
-  | TextEntityTypeTonAddress -- ^ An address in the TON blockchain
+  | TextEntityTypeTonAddress -- ^ An address on the TON blockchain
   | TextEntityTypeBold -- ^ A bold text
   | TextEntityTypeItalic -- ^ An italic text
   | TextEntityTypeUnderline -- ^ An underlined text
@@ -25,11 +25,11 @@ data TextEntityType
   | TextEntityTypeSpoiler -- ^ A spoiler text
   | TextEntityTypeCode -- ^ Text that must be formatted as if inside a code HTML tag
   | TextEntityTypePre -- ^ Text that must be formatted as if inside a pre HTML tag
-  | TextEntityTypePreCode -- ^ Text that must be formatted as if inside pre, and code HTML tags
+  | TextEntityTypePreCode -- ^ Text that must be formatted as if inside pre and code HTML tags
     { language :: Maybe T.Text -- ^ Programming language of the code; as defined by the sender
     }
   | TextEntityTypeBlockQuote -- ^ Text that must be formatted as if inside a blockquote HTML tag; not supported in secret chats
-  | TextEntityTypeExpandableBlockQuote -- ^ Text that must be formatted as if inside a blockquote HTML tag and collapsed by default to 3 lines with the ability to show full text; not supported in secret chats
+  | TextEntityTypeExpandableBlockQuote -- ^ Text that must be formatted as if inside a blockquote HTML tag and collapsed by default to 3 lines with the ability to show the full text; not supported in secret chats
   | TextEntityTypeTextUrl -- ^ A text description shown instead of a raw URL
     { url :: Maybe T.Text -- ^ HTTP or tg:// URL to be opened when the link is clicked
     }
@@ -40,7 +40,7 @@ data TextEntityType
     { custom_emoji_id :: Maybe Int -- ^ Unique identifier of the custom emoji
     }
   | TextEntityTypeMediaTimestamp -- ^ A media timestamp
-    { media_timestamp :: Maybe Int -- ^ Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds. The media can be in the content or the link preview of the current message, or in the same places in the replied message
+    { media_timestamp :: Maybe Int -- ^ Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds. The media can be in the content or the link preview of the current message, or in the same places in the replied-to message
     }
   | TextEntityTypeDateTime -- ^ A date and time
     { unix_time       :: Maybe Int                                           -- ^ Point in time (Unix timestamp) representing the date and time

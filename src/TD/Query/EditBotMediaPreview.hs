@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.InputStoryContent as InputStoryContent
 
--- | Replaces media preview in the list of media previews of a bot. Returns the new preview after edit is completed server-side. Returns 'TD.Data.BotMediaPreview.BotMediaPreview'
+-- | Replaces a media preview in the list of media previews of a bot. Returns the new preview after the edit is completed server-side. Returns 'TD.Data.BotMediaPreview.BotMediaPreview'
 data EditBotMediaPreview
   = EditBotMediaPreview
     { bot_user_id   :: Maybe Int                                 -- ^ Identifier of the target bot. The bot must be owned and must have the main Web App

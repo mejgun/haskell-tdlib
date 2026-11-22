@@ -11,8 +11,8 @@ import qualified TD.Data.BackgroundType as BackgroundType
 data Background
   = Background -- ^ Describes a chat background
     { _id        :: Maybe Int                           -- ^ Unique background identifier
-    , is_default :: Maybe Bool                          -- ^ True, if this is one of default backgrounds
-    , is_dark    :: Maybe Bool                          -- ^ True, if the background is dark and is recommended to be used with dark theme
+    , is_default :: Maybe Bool                          -- ^ True, if this is one of the default backgrounds
+    , is_dark    :: Maybe Bool                          -- ^ True, if the background is dark and is recommended to be used with a dark theme
     , name       :: Maybe T.Text                        -- ^ Unique background name
     , document   :: Maybe Document.Document             -- ^ Document with the background; may be null. Null only for filled and chat theme backgrounds
     , _type      :: Maybe BackgroundType.BackgroundType -- ^ Type of the background

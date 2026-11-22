@@ -7,11 +7,11 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Informs TDLib that an audio was listened by the user. Returns 'TD.Data.Ok.Ok'
+-- | Informs TDLib that an audio file was listened to by the user. Returns 'TD.Data.Ok.Ok'
 data ListenToAudio
   = ListenToAudio
-    { audio_file_id :: Maybe Int -- ^ Identifier of the file with an audio
-    , duration      :: Maybe Int -- ^ Duration of the listening to the audio, in seconds
+    { audio_file_id :: Maybe Int -- ^ Identifier of the file with the audio
+    , duration      :: Maybe Int -- ^ Duration of listening to the audio, in seconds
     }
   deriving (Eq, Show)
 

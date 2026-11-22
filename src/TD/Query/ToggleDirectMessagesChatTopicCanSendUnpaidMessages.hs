@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Allows to send unpaid messages to the given topic of the channel direct messages chat administered by the current user. Returns 'TD.Data.Ok.Ok'
+-- | Allows sending unpaid messages to the given topic of the channel direct messages chat administered by the current user. Returns 'TD.Data.Ok.Ok'
 data ToggleDirectMessagesChatTopicCanSendUnpaidMessages
   = ToggleDirectMessagesChatTopicCanSendUnpaidMessages
     { chat_id                  :: Maybe Int  -- ^ Chat identifier

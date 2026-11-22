@@ -7,10 +7,10 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Changes accent color and background custom emoji for profile of the current user; for Telegram Premium users only. Returns 'TD.Data.Ok.Ok'
+-- | Changes the accent color and background custom emoji for the profile of the current user; for Telegram Premium users only. Returns 'TD.Data.Ok.Ok'
 data SetProfileAccentColor
   = SetProfileAccentColor
-    { profile_accent_color_id            :: Maybe Int -- ^ Identifier of the accent color to use for profile; pass -1 if none
+    { profile_accent_color_id            :: Maybe Int -- ^ Identifier of the accent color to use for the profile; pass -1 if none
     , profile_background_custom_emoji_id :: Maybe Int -- ^ Identifier of a custom emoji to be shown on the user's profile photo background; 0 if none
     }
   deriving (Eq, Show)

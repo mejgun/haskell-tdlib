@@ -10,7 +10,7 @@ import qualified Data.Text as T
 import {-# SOURCE #-} qualified TD.Data.InputMessageContent as InputMessageContent
 
 data InputRichMessageMedia
-  = InputRichMessageMedia -- ^ Describes a media to be used in a sent rich message
+  = InputRichMessageMedia -- ^ Describes media to be used in a sent rich message
     { _id   :: Maybe T.Text                                  -- ^ Unique identifier of the media; 1-64 base64url characters
     , media :: Maybe InputMessageContent.InputMessageContent -- ^ The media to send. Must be one of the following types: inputMessageAnimation, inputMessageAudio, inputMessagePhoto, inputMessageVideo, or inputMessageVoiceNote
     }

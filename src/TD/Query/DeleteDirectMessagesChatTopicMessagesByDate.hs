@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data DeleteDirectMessagesChatTopicMessagesByDate
   = DeleteDirectMessagesChatTopicMessagesByDate
     { chat_id  :: Maybe Int -- ^ Chat identifier of the channel direct messages chat
-    , topic_id :: Maybe Int -- ^ Identifier of the topic which messages will be deleted
+    , topic_id :: Maybe Int -- ^ Identifier of the topic whose messages will be deleted
     , min_date :: Maybe Int -- ^ The minimum date of the messages to delete
     , max_date :: Maybe Int -- ^ The maximum date of the messages to delete
     }

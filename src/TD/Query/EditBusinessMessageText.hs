@@ -13,11 +13,11 @@ import qualified TD.Data.InputMessageContent as InputMessageContent
 -- | Edits the text of a text or game message sent on behalf of a business account; for bots only. Returns 'TD.Data.BusinessMessage.BusinessMessage'
 data EditBusinessMessageText
   = EditBusinessMessageText
-    { business_connection_id :: Maybe T.Text                                  -- ^ Unique identifier of business connection on behalf of which the message was sent
+    { business_connection_id :: Maybe T.Text                                  -- ^ Unique identifier of the business connection on behalf of which the message was sent
     , chat_id                :: Maybe Int                                     -- ^ The chat the message belongs to
     , message_id             :: Maybe Int                                     -- ^ Identifier of the message
     , reply_markup           :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The new message reply markup; pass null if none
-    , input_message_content  :: Maybe InputMessageContent.InputMessageContent -- ^ New text content of the message. Must be of type inputMessageText or inputMessageRichMessage
+    , input_message_content  :: Maybe InputMessageContent.InputMessageContent -- ^ New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage
     }
   deriving (Eq, Show)
 

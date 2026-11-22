@@ -10,7 +10,7 @@ import qualified Data.Text as T
 data FirebaseAuthenticationSettings
   = FirebaseAuthenticationSettingsAndroid -- ^ Settings for Firebase Authentication in the official Android application
   | FirebaseAuthenticationSettingsIos -- ^ Settings for Firebase Authentication in the official iOS application
-    { device_token   :: Maybe T.Text -- ^ Device token from Apple Push Notification service
+    { device_token   :: Maybe T.Text -- ^ Device token from the Apple Push Notification service
     , is_app_sandbox :: Maybe Bool   -- ^ True, if App Sandbox is enabled
     }
   deriving (Eq, Show)

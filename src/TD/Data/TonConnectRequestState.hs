@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes state of a request received from a dApp through TON Connect
 data TonConnectRequestState
-  = TonConnectRequestStatePending -- ^ The request must be accepted or rejected if it isn't expired yet
+  = TonConnectRequestStatePending -- ^ The request must be accepted or rejected if it hasn't expired yet
     { expiration_date :: Maybe Int -- ^ Point in time (Unix timestamp) when the request will expire or has expired
     }
   | TonConnectRequestStateAccepted -- ^ The request was accepted

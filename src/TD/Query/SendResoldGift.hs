@@ -11,14 +11,14 @@ import qualified TD.Data.MessageSender as MessageSender
 import qualified TD.Data.GiftResalePrice as GiftResalePrice
 import qualified TD.Data.FormattedText as FormattedText
 
--- | Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user must be transferred using transferGift and can't be passed to the method. Returns 'TD.Data.GiftResaleResult.GiftResaleResult'
+-- | Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user must be transferred using transferGift and can't be passed to the method. Gifts for which upgradedGift.uses_on_chain_resale is true must be bought using getGiftOnChainPurchaseTransaction. Returns 'TD.Data.GiftResaleResult.GiftResaleResult'
 data SendResoldGift
   = SendResoldGift
     { gift_name  :: Maybe T.Text                          -- ^ Name of the upgraded gift to send
     , owner_id   :: Maybe MessageSender.MessageSender     -- ^ Identifier of the user or the channel chat that will receive the gift
     , price      :: Maybe GiftResalePrice.GiftResalePrice -- ^ The price that the user agreed to pay for the gift
     , text       :: Maybe FormattedText.FormattedText     -- ^ Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user
-    , is_private :: Maybe Bool                            -- ^ Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+    , is_private :: Maybe Bool                            -- ^ Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
     }
   deriving (Eq, Show)
 

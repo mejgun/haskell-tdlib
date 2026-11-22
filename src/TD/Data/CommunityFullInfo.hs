@@ -15,7 +15,7 @@ data CommunityFullInfo
     , administrator_count    :: Maybe Int                                               -- ^ Number of privileged users in the community; 0 if the current user isn't an administrator of the community
     , banned_count           :: Maybe Int                                               -- ^ Number of users banned from the community; 0 if the current user isn't an administrator of the community
     , add_chat_request_count :: Maybe Int                                               -- ^ Number of pending requests for addition of chats to the community; 0 if the current user isn't an administrator of the community
-    , notification_settings  :: Maybe ChatNotificationSettings.ChatNotificationSettings -- ^ Notification settings for the community. Default notification settings are chosen based on the type of a chat in the community
+    , notification_settings  :: Maybe ChatNotificationSettings.ChatNotificationSettings -- ^ Notification settings for the community. Default notification settings are chosen based on the type of chat in the community
     }
   deriving (Eq, Show)
 

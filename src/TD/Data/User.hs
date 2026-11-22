@@ -33,17 +33,17 @@ data User
     , is_contact                         :: Maybe Bool                                  -- ^ The user is a contact of the current user
     , is_mutual_contact                  :: Maybe Bool                                  -- ^ The user is a contact of the current user and the current user is a contact of the user
     , is_close_friend                    :: Maybe Bool                                  -- ^ The user is a close friend of the current user; implies that the user is a contact
-    , verification_status                :: Maybe VerificationStatus.VerificationStatus -- ^ Information about verification status of the user; may be null if none
+    , verification_status                :: Maybe VerificationStatus.VerificationStatus -- ^ Information about the verification status of the user; may be null if none
     , is_premium                         :: Maybe Bool                                  -- ^ True, if the user is a Telegram Premium user
-    , is_support                         :: Maybe Bool                                  -- ^ True, if the user is Telegram support account
+    , is_support                         :: Maybe Bool                                  -- ^ True, if the user is a Telegram support account
     , restriction_info                   :: Maybe RestrictionInfo.RestrictionInfo       -- ^ Information about restrictions that must be applied to the corresponding private chat; may be null if none
     , active_story_state                 :: Maybe ActiveStoryState.ActiveStoryState     -- ^ State of active stories of the user; may be null if the user has no active stories
     , restricts_new_chats                :: Maybe Bool                                  -- ^ True, if the user may restrict new chats with non-contacts. Use canSendMessageToUser to check whether the current user can message the user or try to create a chat with them
-    , paid_message_star_count            :: Maybe Int                                   -- ^ Number of Telegram Stars that must be paid by general user for each sent message to the user. If positive and userFullInfo is unknown, use canSendMessageToUser to check whether the current user must pay
-    , have_access                        :: Maybe Bool                                  -- ^ If false, the user is inaccessible, and the only information known about the user is inside this class. Identifier of the user can't be passed to any method
+    , paid_message_star_count            :: Maybe Int                                   -- ^ Number of Telegram Stars that must be paid by a general user for each sent message to the user. If positive and userFullInfo is unknown, use canSendMessageToUser to check whether the current user must pay
+    , have_access                        :: Maybe Bool                                  -- ^ If false, the user is inaccessible, and the only information known about the user is inside this class. The identifier of the user can't be passed to any method
     , _type                              :: Maybe UserType.UserType                     -- ^ Type of the user
     , language_code                      :: Maybe T.Text                                -- ^ IETF language tag of the user's language; only available to bots
-    , added_to_attachment_menu           :: Maybe Bool                                  -- ^ True, if the user added the current bot to attachment menu; only available to bots
+    , added_to_attachment_menu           :: Maybe Bool                                  -- ^ True, if the user added the current bot to the attachment menu; only available to bots
     }
   deriving (Eq, Show)
 

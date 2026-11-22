@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.GiftResalePrice as GiftResalePrice
 
--- | Changes resale price of a unique gift owned by the current user. Returns 'TD.Data.Ok.Ok'
+-- | Changes the resale price of a unique gift owned by the current user; can be used only for gifts for which upgradedGift.uses_on_chain_resale is false. Returns 'TD.Data.Ok.Ok'
 data SetGiftResalePrice
   = SetGiftResalePrice
     { received_gift_id :: Maybe T.Text                          -- ^ Identifier of the unique gift

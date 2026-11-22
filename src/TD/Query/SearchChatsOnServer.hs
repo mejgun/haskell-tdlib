@@ -9,11 +9,11 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.SearchChatTypeFilter as SearchChatTypeFilter
 
--- | Searches for the specified query in the title and username of already known chats via request to the server. Returns chats in the order seen in the main chat list. Returns 'TD.Data.Chats.Chats'
+-- | Searches for the specified query in the title and username of already known chats via a request to the server. Returns chats in the order seen in the main chat list. Returns 'TD.Data.Chats.Chats'
 data SearchChatsOnServer
   = SearchChatsOnServer
     { query       :: Maybe T.Text                                    -- ^ Query to search for
-    , type_filter :: Maybe SearchChatTypeFilter.SearchChatTypeFilter -- ^ Additional filter for type of the chats to be returned; pass null to search for chats of all types
+    , type_filter :: Maybe SearchChatTypeFilter.SearchChatTypeFilter -- ^ Additional filter for the type of the chats to be returned; pass null to search for chats of all types
     , limit       :: Maybe Int                                       -- ^ The maximum number of chats to be returned
     }
   deriving (Eq, Show)

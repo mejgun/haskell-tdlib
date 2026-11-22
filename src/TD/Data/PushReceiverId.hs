@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 
 data PushReceiverId
   = PushReceiverId -- ^ Contains a globally unique push receiver identifier, which can be used to identify which account has received a push notification
-    { _id :: Maybe Int -- ^ The globally unique identifier of push notification subscription
+    { _id :: Maybe Int -- ^ The globally unique identifier of the push notification subscription
     }
   deriving (Eq, Show)
 

@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns information about value of an upgraded gift by its name. Returns 'TD.Data.UpgradedGiftValueInfo.UpgradedGiftValueInfo'
+-- | Returns information about the value of an upgraded gift by its name. Returns 'TD.Data.UpgradedGiftValueInfo.UpgradedGiftValueInfo'
 data GetUpgradedGiftValueInfo
   = GetUpgradedGiftValueInfo
     { name :: Maybe T.Text -- ^ Unique name of the upgraded gift

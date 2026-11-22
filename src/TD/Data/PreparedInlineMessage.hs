@@ -8,9 +8,9 @@ import qualified TD.Data.InlineQueryResult as InlineQueryResult
 import qualified TD.Data.TargetChatTypes as TargetChatTypes
 
 data PreparedInlineMessage
-  = PreparedInlineMessage -- ^ Represents a ready to send inline message. Use sendInlineQueryResultMessage to send the message
+  = PreparedInlineMessage -- ^ Represents a ready-to-send inline message. Use sendInlineQueryResultMessage to send the message
     { inline_query_id :: Maybe Int                                 -- ^ Unique identifier of the inline query to pass to sendInlineQueryResultMessage
-    , result          :: Maybe InlineQueryResult.InlineQueryResult -- ^ Resulted inline message of the query
+    , result          :: Maybe InlineQueryResult.InlineQueryResult -- ^ Resulting inline message of the query
     , chat_types      :: Maybe TargetChatTypes.TargetChatTypes     -- ^ Types of the chats to which the message can be sent
     }
   deriving (Eq, Show)

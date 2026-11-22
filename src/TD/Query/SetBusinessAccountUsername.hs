@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Changes the editable username of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data SetBusinessAccountUsername
   = SetBusinessAccountUsername
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection
     , username               :: Maybe T.Text -- ^ The new value of the username
     }
   deriving (Eq, Show)

@@ -7,11 +7,11 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes reset state of an email address
 data EmailAddressResetState
-  = EmailAddressResetStateAvailable -- ^ Email address can be reset after the given period. Call resetAuthenticationEmailAddress to reset it and allow the user to authorize with a code sent to the user's phone number
+  = EmailAddressResetStateAvailable -- ^ The email address can be reset after the given period. Call resetAuthenticationEmailAddress to reset it and allow the user to authorize with a code sent to the user's phone number
     { wait_period :: Maybe Int -- ^ Time required to wait before the email address can be reset; 0 if the user is subscribed to Telegram Premium
     }
   | EmailAddressResetStatePending -- ^ Email address reset has already been requested. Call resetAuthenticationEmailAddress to check whether immediate reset is possible
-    { reset_in :: Maybe Int -- ^ Left time before the email address will be reset, in seconds. updateAuthorizationState is not sent when this field changes
+    { reset_in :: Maybe Int -- ^ Time left before the email address will be reset, in seconds. updateAuthorizationState is not sent when this field changes
     }
   deriving (Eq, Show)
 

@@ -9,9 +9,9 @@ import qualified TD.Lib.Internal as I
 import qualified Data.ByteString as BS
 
 data Minithumbnail
-  = Minithumbnail -- ^ Thumbnail image of a very poor quality and low resolution
-    { width  :: Maybe Int           -- ^ Thumbnail width, usually doesn't exceed 40
-    , height :: Maybe Int           -- ^ Thumbnail height, usually doesn't exceed 40
+  = Minithumbnail -- ^ Thumbnail image of very poor quality and low resolution
+    { width  :: Maybe Int           -- ^ Thumbnail width; usually doesn't exceed 40
+    , height :: Maybe Int           -- ^ Thumbnail height; usually doesn't exceed 40
     , _data  :: Maybe BS.ByteString -- ^ The thumbnail in JPEG format
     }
   deriving (Eq, Show)

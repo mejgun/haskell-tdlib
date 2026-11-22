@@ -10,7 +10,7 @@ import qualified TD.Data.TonWalletCardSticker as TonWalletCardSticker
 data TonWalletCard
   = TonWalletCard -- ^ Describes a TON wallet card, which is shown on the profile page of a user to everyone
     { address                :: Maybe T.Text                                      -- ^ Address of the wallet
-    , gram_amount            :: Maybe Int                                         -- ^ Balance of the wallet, in the smallest units of the cryptocurrency; may be slightly outdated
+    , gram_amount            :: Maybe Int                                         -- ^ Balance of the wallet, in the smallest units of TON Grams; may be slightly outdated
     , stickers               :: Maybe [TonWalletCardSticker.TonWalletCardSticker] -- ^ Stickers placed on the card
     , background_nft_address :: Maybe T.Text                                      -- ^ Address of the NFT of one of the stickers, whose colors must be used for the card background; may be empty if the default background must be used
     }

@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Adds a special handling for the opening of the specified URL. Returns 'TD.Data.Ok.Ok'
+-- | Adds special handling for the opening of the specified URL. Returns 'TD.Data.Ok.Ok'
 data AddWebBrowserSettingsException
   = AddWebBrowserSettingsException
     { open_external_browser :: Maybe Bool   -- ^ Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser. There can be at most 100 exceptions in each list of the exceptions

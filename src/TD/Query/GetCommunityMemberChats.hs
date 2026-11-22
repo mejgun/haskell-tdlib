@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.MessageSender as MessageSender
 
--- | Returns chats in a community, which were joined by a member of the community; requires can_ban_members administrator right in the community. Can be used to show chats that will be affected by the member ban. Returns 'TD.Data.CommunityMemberChats.CommunityMemberChats'
+-- | Returns chats in a community that were joined by a member of the community; requires can_ban_members administrator right in the community. Can be used to show chats that will be affected by the member ban. Returns 'TD.Data.CommunityMemberChats.CommunityMemberChats'
 data GetCommunityMemberChats
   = GetCommunityMemberChats
     { community_id :: Maybe Int                         -- ^ Identifier of the community

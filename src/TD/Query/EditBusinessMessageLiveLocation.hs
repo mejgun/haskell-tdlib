@@ -13,7 +13,7 @@ import qualified TD.Data.LiveLocation as LiveLocation
 -- | Edits the content of a live location in a message sent on behalf of a business account; for bots only. Returns 'TD.Data.BusinessMessage.BusinessMessage'
 data EditBusinessMessageLiveLocation
   = EditBusinessMessageLiveLocation
-    { business_connection_id :: Maybe T.Text                    -- ^ Unique identifier of business connection on behalf of which the message was sent
+    { business_connection_id :: Maybe T.Text                    -- ^ Unique identifier of the business connection on behalf of which the message was sent
     , chat_id                :: Maybe Int                       -- ^ The chat the message belongs to
     , message_id             :: Maybe Int                       -- ^ Identifier of the message
     , reply_markup           :: Maybe ReplyMarkup.ReplyMarkup   -- ^ The new message reply markup; pass null if none

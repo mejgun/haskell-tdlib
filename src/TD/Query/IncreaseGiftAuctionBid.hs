@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Increases a bid for an auction gift without changing gift text and receiver. Returns 'TD.Data.Ok.Ok'
+-- | Increases a bid for an auction gift without changing the gift text and receiver. Returns 'TD.Data.Ok.Ok'
 data IncreaseGiftAuctionBid
   = IncreaseGiftAuctionBid
     { gift_id    :: Maybe Int -- ^ Identifier of the gift to put the bid on

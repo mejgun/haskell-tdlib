@@ -8,7 +8,7 @@ import qualified Data.Text as T
 
 data TonWalletSecretPhrase
   = TonWalletSecretPhrase -- ^ Contains the secret phrase of a TON wallet
-    { secret_phrase :: Maybe T.Text -- ^ The secret phrase as a space separated list of words
+    { secret_phrase :: Maybe T.Text -- ^ The secret phrase as a space-separated list of words
     }
   deriving (Eq, Show)
 

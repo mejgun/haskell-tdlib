@@ -19,7 +19,7 @@ import qualified TD.Data.StarAmount as StarAmount
 -- | Describes type of transaction with Telegram Stars
 data StarTransactionType
   = StarTransactionTypePremiumBotDeposit -- ^ The transaction is a deposit of Telegram Stars from the Premium bot; relevant for regular users only
-  | StarTransactionTypeAppStoreDeposit -- ^ The transaction is a deposit of Telegram Stars from App Store; relevant for regular users only
+  | StarTransactionTypeAppStoreDeposit -- ^ The transaction is a deposit of Telegram Stars from the App Store; relevant for regular users only
   | StarTransactionTypeGooglePlayDeposit -- ^ The transaction is a deposit of Telegram Stars from Google Play; relevant for regular users only
   | StarTransactionTypeFragmentDeposit -- ^ The transaction is a deposit of Telegram Stars from Fragment; relevant for regular users and bots only
   | StarTransactionTypeUserDeposit -- ^ The transaction is a deposit of Telegram Stars by another user; relevant for regular users only
@@ -30,10 +30,10 @@ data StarTransactionType
     { chat_id             :: Maybe Int -- ^ Identifier of a supergroup or a channel chat that created the giveaway
     , giveaway_message_id :: Maybe Int -- ^ Identifier of the message with the giveaway; may be 0 or an identifier of a deleted message
     }
-  | StarTransactionTypeFragmentWithdrawal -- ^ The transaction is a withdrawal of earned Telegram Stars to Fragment; relevant for regular users, bots, supergroup and channel chats only
+  | StarTransactionTypeFragmentWithdrawal -- ^ The transaction is a withdrawal of earned Telegram Stars to Fragment; relevant for regular users, bots, and supergroup and channel chats only
     { withdrawal_state :: Maybe RevenueWithdrawalState.RevenueWithdrawalState -- ^ State of the withdrawal; may be null for refunds from Fragment
     }
-  | StarTransactionTypeTelegramAdsWithdrawal -- ^ The transaction is a withdrawal of earned Telegram Stars to Telegram Ad platform; relevant for bots and channel chats only
+  | StarTransactionTypeTelegramAdsWithdrawal -- ^ The transaction is a withdrawal of earned Telegram Stars to the Telegram Ad platform; relevant for bots and channel chats only
   | StarTransactionTypeTelegramApiUsage -- ^ The transaction is a payment for Telegram API usage; relevant for bots only
     { request_count :: Maybe Int -- ^ The number of billed requests
     }
@@ -45,7 +45,7 @@ data StarTransactionType
     { user_id   :: Maybe Int                         -- ^ Identifier of the user who bought the media
     , media     :: Maybe [PaidMedia.PaidMedia]       -- ^ The bought media
     , payload   :: Maybe T.Text                      -- ^ Bot-provided payload
-    , affiliate :: Maybe AffiliateInfo.AffiliateInfo -- ^ Information about the affiliate which received commission from the transaction; may be null if none
+    , affiliate :: Maybe AffiliateInfo.AffiliateInfo -- ^ Information about the affiliate that received commission from the transaction; may be null if none
     }
   | StarTransactionTypeChannelPaidMediaPurchase -- ^ The transaction is a purchase of paid media from a channel by the current user; relevant for regular users only
     { chat_id    :: Maybe Int                   -- ^ Identifier of the channel chat that sent the paid media
@@ -65,27 +65,27 @@ data StarTransactionType
     { user_id         :: Maybe Int                         -- ^ Identifier of the user who bought the product
     , product_info    :: Maybe ProductInfo.ProductInfo     -- ^ Information about the bought product
     , invoice_payload :: Maybe BS.ByteString               -- ^ Invoice payload
-    , affiliate       :: Maybe AffiliateInfo.AffiliateInfo -- ^ Information about the affiliate which received commission from the transaction; may be null if none
+    , affiliate       :: Maybe AffiliateInfo.AffiliateInfo -- ^ Information about the affiliate that received commission from the transaction; may be null if none
     }
   | StarTransactionTypeBotSubscriptionPurchase -- ^ The transaction is a purchase of a subscription from a bot or a business account by the current user; relevant for regular users only
     { user_id             :: Maybe Int                     -- ^ Identifier of the bot or the business account user who created the subscription link
-    , subscription_period :: Maybe Int                     -- ^ The number of seconds between consecutive Telegram Star debitings
+    , subscription_period :: Maybe Int                     -- ^ The number of seconds between consecutive Telegram Star debits
     , product_info        :: Maybe ProductInfo.ProductInfo -- ^ Information about the bought subscription; may be null if no information about the subscription is available
     }
   | StarTransactionTypeBotSubscriptionSale -- ^ The transaction is a sale of a subscription by the bot; relevant for bots only
     { user_id             :: Maybe Int                         -- ^ Identifier of the user who bought the subscription
-    , subscription_period :: Maybe Int                         -- ^ The number of seconds between consecutive Telegram Star debitings
+    , subscription_period :: Maybe Int                         -- ^ The number of seconds between consecutive Telegram Star debits
     , product_info        :: Maybe ProductInfo.ProductInfo     -- ^ Information about the bought subscription; may be null if no information about the subscription is available
     , invoice_payload     :: Maybe BS.ByteString               -- ^ Invoice payload
-    , affiliate           :: Maybe AffiliateInfo.AffiliateInfo -- ^ Information about the affiliate which received commission from the transaction; may be null if none
+    , affiliate           :: Maybe AffiliateInfo.AffiliateInfo -- ^ Information about the affiliate that received commission from the transaction; may be null if none
     }
   | StarTransactionTypeChannelSubscriptionPurchase -- ^ The transaction is a purchase of a subscription to a channel chat by the current user; relevant for regular users only
     { chat_id             :: Maybe Int -- ^ Identifier of the channel chat that created the subscription
-    , subscription_period :: Maybe Int -- ^ The number of seconds between consecutive Telegram Star debitings
+    , subscription_period :: Maybe Int -- ^ The number of seconds between consecutive Telegram Star debits
     }
   | StarTransactionTypeChannelSubscriptionSale -- ^ The transaction is a sale of a subscription by the channel chat; relevant for channel chats only
     { user_id             :: Maybe Int -- ^ Identifier of the user who bought the subscription
-    , subscription_period :: Maybe Int -- ^ The number of seconds between consecutive Telegram Star debitings
+    , subscription_period :: Maybe Int -- ^ The number of seconds between consecutive Telegram Star debits
     }
   | StarTransactionTypeGiftAuctionBid -- ^ The transaction is a bid on a gift auction; relevant for regular users only
     { owner_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the user who will receive the gift
@@ -102,7 +102,7 @@ data StarTransactionType
     { owner_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel that received the gift
     , _gift    :: Maybe UpgradedGift.UpgradedGift   -- ^ The gift
     }
-  | StarTransactionTypeGiftOriginalDetailsDrop -- ^ The transaction is a drop of original details of an upgraded gift; relevant for regular users only
+  | StarTransactionTypeGiftOriginalDetailsDrop -- ^ The transaction is a drop of the original details of an upgraded gift; relevant for regular users only
     { owner_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel that owns the gift
     , _gift    :: Maybe UpgradedGift.UpgradedGift   -- ^ The gift
     }
@@ -125,55 +125,55 @@ data StarTransactionType
   | StarTransactionTypeUpgradedGiftSale -- ^ The transaction is a sale of an upgraded gift; relevant for regular users only
     { user_id                :: Maybe Int                       -- ^ Identifier of the user who bought the gift
     , _gift                  :: Maybe UpgradedGift.UpgradedGift -- ^ The gift
-    , commission_per_mille   :: Maybe Int                       -- ^ The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars received by the seller of the gift
+    , commission_per_mille   :: Maybe Int                       -- ^ The number of Telegram Stars received by Telegram for each 1000 Telegram Stars received by the seller of the gift
     , commission_star_amount :: Maybe StarAmount.StarAmount     -- ^ The Telegram Star amount that was received by Telegram; can be negative for refunds
     , via_offer              :: Maybe Bool                      -- ^ True, if the gift was sold through a purchase offer
     }
-  | StarTransactionTypeChannelPaidReactionSend -- ^ The transaction is a sending of a paid reaction to a message in a channel chat by the current user; relevant for regular users only
+  | StarTransactionTypeChannelPaidReactionSend -- ^ The transaction is the sending of a paid reaction to a message in a channel chat by the current user; relevant for regular users only
     { chat_id    :: Maybe Int -- ^ Identifier of the channel chat
-    , message_id :: Maybe Int -- ^ Identifier of the reacted message; may be 0 or an identifier of a deleted message
+    , message_id :: Maybe Int -- ^ Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message
     }
-  | StarTransactionTypeChannelPaidReactionReceive -- ^ The transaction is a receiving of a paid reaction to a message by the channel chat; relevant for channel chats only
+  | StarTransactionTypeChannelPaidReactionReceive -- ^ The transaction is the receiving of a paid reaction to a message by the channel chat; relevant for channel chats only
     { user_id    :: Maybe Int -- ^ Identifier of the user who added the paid reaction
-    , message_id :: Maybe Int -- ^ Identifier of the reacted message; may be 0 or an identifier of a deleted message
+    , message_id :: Maybe Int -- ^ Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message
     }
-  | StarTransactionTypeAffiliateProgramCommission -- ^ The transaction is a receiving of a commission from an affiliate program; relevant for regular users, bots and channel chats only
+  | StarTransactionTypeAffiliateProgramCommission -- ^ The transaction is the receiving of a commission from an affiliate program; relevant for regular users, bots, and channel chats only
     { chat_id              :: Maybe Int -- ^ Identifier of the chat that created the affiliate program
     , commission_per_mille :: Maybe Int -- ^ The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner
     }
-  | StarTransactionTypePaidMessageSend -- ^ The transaction is a sending of a paid message; relevant for regular users only
+  | StarTransactionTypePaidMessageSend -- ^ The transaction is the sending of a paid message; relevant for regular users only
     { chat_id       :: Maybe Int -- ^ Identifier of the chat that received the payment
     , message_count :: Maybe Int -- ^ Number of sent paid messages
     }
-  | StarTransactionTypePaidMessageReceive -- ^ The transaction is a receiving of a paid message; relevant for regular users, supergroup and channel chats only
+  | StarTransactionTypePaidMessageReceive -- ^ The transaction is the receiving of a paid message; relevant for regular users and supergroup and channel chats only
     { sender_id              :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender of the message
     , message_count          :: Maybe Int                         -- ^ Number of received paid messages
-    , commission_per_mille   :: Maybe Int                         -- ^ The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending
+    , commission_per_mille   :: Maybe Int                         -- ^ The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending
     , commission_star_amount :: Maybe StarAmount.StarAmount       -- ^ The Telegram Star amount that was received by Telegram; can be negative for refunds
     }
-  | StarTransactionTypePaidGroupCallMessageSend -- ^ The transaction is a sending of a paid group call message; relevant for regular users only
+  | StarTransactionTypePaidGroupCallMessageSend -- ^ The transaction is the sending of a paid group call message; relevant for regular users only
     { chat_id :: Maybe Int -- ^ Identifier of the chat that received the payment
     }
-  | StarTransactionTypePaidGroupCallMessageReceive -- ^ The transaction is a receiving of a paid group call message; relevant for regular users and channel chats only
+  | StarTransactionTypePaidGroupCallMessageReceive -- ^ The transaction is the receiving of a paid group call message; relevant for regular users and channel chats only
     { sender_id              :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender of the message
-    , commission_per_mille   :: Maybe Int                         -- ^ The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending
+    , commission_per_mille   :: Maybe Int                         -- ^ The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending
     , commission_star_amount :: Maybe StarAmount.StarAmount       -- ^ The Telegram Star amount that was received by Telegram; can be negative for refunds
     }
-  | StarTransactionTypePaidGroupCallReactionSend -- ^ The transaction is a sending of a paid group call reaction; relevant for regular users only
+  | StarTransactionTypePaidGroupCallReactionSend -- ^ The transaction is the sending of a paid group call reaction; relevant for regular users only
     { chat_id :: Maybe Int -- ^ Identifier of the chat that received the payment
     }
-  | StarTransactionTypePaidGroupCallReactionReceive -- ^ The transaction is a receiving of a paid group call reaction; relevant for regular users and channel chats only
+  | StarTransactionTypePaidGroupCallReactionReceive -- ^ The transaction is the receiving of a paid group call reaction; relevant for regular users and channel chats only
     { sender_id              :: Maybe MessageSender.MessageSender -- ^ Identifier of the sender of the reaction
-    , commission_per_mille   :: Maybe Int                         -- ^ The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for reaction sending
+    , commission_per_mille   :: Maybe Int                         -- ^ The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for reaction sending
     , commission_star_amount :: Maybe StarAmount.StarAmount       -- ^ The Telegram Star amount that was received by Telegram; can be negative for refunds
     }
   | StarTransactionTypeSuggestedPostPaymentSend -- ^ The transaction is a payment for a suggested post; relevant for regular users only
     { chat_id :: Maybe Int -- ^ Identifier of the channel chat that posted the post
     }
-  | StarTransactionTypeSuggestedPostPaymentReceive -- ^ The transaction is a receiving of a payment for a suggested post by the channel chat; relevant for channel chats only
+  | StarTransactionTypeSuggestedPostPaymentReceive -- ^ The transaction is the receiving of a payment for a suggested post by the channel chat; relevant for channel chats only
     { user_id :: Maybe Int -- ^ Identifier of the user who paid for the suggested post
     }
-  | StarTransactionTypePremiumPurchase -- ^ The transaction is a purchase of Telegram Premium subscription; relevant for regular users and bots only
+  | StarTransactionTypePremiumPurchase -- ^ The transaction is a purchase of a Telegram Premium subscription; relevant for regular users and bots only
     { user_id     :: Maybe Int             -- ^ Identifier of the user who received the Telegram Premium subscription
     , month_count :: Maybe Int             -- ^ Number of months the Telegram Premium subscription will be active
     , sticker     :: Maybe Sticker.Sticker -- ^ A sticker to be shown in the transaction information; may be null if unknown

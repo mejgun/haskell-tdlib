@@ -7,10 +7,10 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes style of a button
 data ButtonStyle
-  = ButtonStyleDefault -- ^ The button has default style
-  | ButtonStylePrimary -- ^ The button has dark blue color
-  | ButtonStyleDanger -- ^ The button has red color
-  | ButtonStyleSuccess -- ^ The button has green color
+  = ButtonStyleDefault -- ^ The button has the default style
+  | ButtonStylePrimary -- ^ The button has a dark blue color
+  | ButtonStyleDanger -- ^ The button has a red color
+  | ButtonStyleSuccess -- ^ The button has a green color
   | ButtonStyleLink -- ^ The button must be shown as a link. The style is allowed only for callback buttons in inlineButton
   deriving (Eq, Show)
 

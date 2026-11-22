@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.InputBusinessChatLink as InputBusinessChatLink
 
--- | Creates a business chat link for the current account. Requires Telegram Business subscription. There can be up to getOption("business_chat_link_count_max") links created. Returns the created link. Returns 'TD.Data.BusinessChatLink.BusinessChatLink'
+-- | Creates a business chat link for the current account. Requires a Telegram Business subscription. There can be up to getOption("business_chat_link_count_max") links created. Returns the created link. Returns 'TD.Data.BusinessChatLink.BusinessChatLink'
 data CreateBusinessChatLink
   = CreateBusinessChatLink
     { link_info :: Maybe InputBusinessChatLink.InputBusinessChatLink -- ^ Information about the link to create

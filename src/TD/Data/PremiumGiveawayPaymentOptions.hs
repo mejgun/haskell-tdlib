@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.PremiumGiveawayPaymentOption as PremiumGiveawayPaymentOption
 
 data PremiumGiveawayPaymentOptions
-  = PremiumGiveawayPaymentOptions -- ^ Contains a list of options for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members
+  = PremiumGiveawayPaymentOptions -- ^ Contains a list of options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members
     { options :: Maybe [PremiumGiveawayPaymentOption.PremiumGiveawayPaymentOption] -- ^ The list of options
     }
   deriving (Eq, Show)

@@ -11,17 +11,17 @@ import qualified TD.Data.MessageSchedulingState as MessageSchedulingState
 
 data MessageSendOptions
   = MessageSendOptions -- ^ Options to be used when a message is sent
-    { suggested_post_info                    :: Maybe InputSuggestedPostInfo.InputSuggestedPostInfo -- ^ Information about the suggested post; pass null if none. For messages to channel direct messages chat only. Applicable only to sendMessage and addOffer
+    { suggested_post_info                    :: Maybe InputSuggestedPostInfo.InputSuggestedPostInfo -- ^ Information about the suggested post; pass null if none. For messages to a channel direct messages chat only. Applicable only to sendMessage and addOffer
     , disable_notification                   :: Maybe Bool                                          -- ^ Pass true to disable notification for the message
     , from_background                        :: Maybe Bool                                          -- ^ Pass true if the message is sent from the background
     , protect_content                        :: Maybe Bool                                          -- ^ Pass true if the content of the message must be protected from forwarding and saving; for bots only
     , allow_paid_broadcast                   :: Maybe Bool                                          -- ^ Pass true to allow the message to ignore regular broadcast limits for a small fee; for bots only
     , paid_message_star_count                :: Maybe Int                                           -- ^ The number of Telegram Stars the user agreed to pay to send the messages
     , update_order_of_installed_sticker_sets :: Maybe Bool                                          -- ^ Pass true if the user has explicitly chosen a sticker or a custom emoji from an installed sticker set; applicable only to sendMessage and sendMessageAlbum
-    , scheduling_state                       :: Maybe MessageSchedulingState.MessageSchedulingState -- ^ Message scheduling state; pass null to send message immediately. Messages sent to a secret chat, to a chat with paid messages, to a channel direct messages chat, live location messages and self-destructing messages can't be scheduled
+    , scheduling_state                       :: Maybe MessageSchedulingState.MessageSchedulingState -- ^ Message scheduling state; pass null to send the message immediately. Messages sent to a secret chat, to a chat with paid messages, to a channel direct messages chat, live location messages and self-destructing messages can't be scheduled
     , effect_id                              :: Maybe Int                                           -- ^ Identifier of the effect to apply to the message; pass 0 if none; applicable only to sendMessage, sendMessageAlbum in private chats and forwardMessages with one message to private chats
-    , sending_id                             :: Maybe Int                                           -- ^ Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
-    , only_preview                           :: Maybe Bool                                          -- ^ Pass true to get a fake message instead of actually sending them
+    , sending_id                             :: Maybe Int                                           -- ^ Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
+    , only_preview                           :: Maybe Bool                                          -- ^ Pass true to get fake messages instead of actually sending them
     }
   deriving (Eq, Show)
 

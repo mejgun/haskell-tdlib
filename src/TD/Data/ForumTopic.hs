@@ -13,7 +13,7 @@ data ForumTopic
   = ForumTopic -- ^ Describes a forum topic
     { info                        :: Maybe ForumTopicInfo.ForumTopicInfo                     -- ^ Basic information about the topic
     , last_message                :: Maybe Message.Message                                   -- ^ Last message in the topic; may be null if unknown
-    , order                       :: Maybe Int                                               -- ^ A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+    , order                       :: Maybe Int                                               -- ^ A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
     , is_pinned                   :: Maybe Bool                                              -- ^ True, if the topic is pinned in the topic list
     , unread_count                :: Maybe Int                                               -- ^ Number of unread messages in the topic
     , last_read_inbox_message_id  :: Maybe Int                                               -- ^ Identifier of the last read incoming message

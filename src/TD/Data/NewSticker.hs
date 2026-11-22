@@ -13,11 +13,11 @@ import qualified TD.Data.MaskPosition as MaskPosition
 
 data NewSticker
   = NewSticker -- ^ A sticker to be added to a sticker set
-    { sticker       :: Maybe InputFile.InputFile         -- ^ File with the sticker; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
+    { sticker       :: Maybe InputFile.InputFile         -- ^ File with the sticker; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
     , format        :: Maybe StickerFormat.StickerFormat -- ^ Format of the sticker
     , emojis        :: Maybe T.Text                      -- ^ String with 1-20 emoji corresponding to the sticker
     , mask_position :: Maybe MaskPosition.MaskPosition   -- ^ Position where the mask is placed; pass null if not specified
-    , keywords      :: Maybe [T.Text]                    -- ^ List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker
+    , keywords      :: Maybe [T.Text]                    -- ^ List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker
     }
   deriving (Eq, Show)
 

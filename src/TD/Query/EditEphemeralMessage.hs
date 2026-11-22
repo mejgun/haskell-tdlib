@@ -16,7 +16,7 @@ data EditEphemeralMessage
     , receiver_user_id      :: Maybe Int                                     -- ^ Identifier of the user who received the message
     , ephemeral_message_id  :: Maybe Int                                     -- ^ Identifier of the ephemeral message
     , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The new message reply markup; pass null if none
-    , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+    , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote
     }
   deriving (Eq, Show)
 

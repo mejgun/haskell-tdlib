@@ -41,7 +41,7 @@ data PageBlock
     }
   | PageBlockSectionHeading -- ^ A section heading
     { text :: Maybe RichText.RichText -- ^ Text of the section heading
-    , size :: Maybe Int               -- ^ Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+    , size :: Maybe Int               -- ^ Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest
     }
   | PageBlockKicker -- ^ A kicker; instant view only
     { kicker :: Maybe RichText.RichText -- ^ Kicker
@@ -74,7 +74,7 @@ data PageBlock
     , credit :: Maybe RichText.RichText -- ^ Quote credit; may be null if none
     }
   | PageBlockExpandableBlockQuote -- ^ An expandable block quote
-    { text   :: Maybe RichText.RichText -- ^ Text of the quote
+    { blocks :: Maybe [PageBlock]       -- ^ Quote blocks
     , credit :: Maybe RichText.RichText -- ^ Quote credit; may be null if none
     }
   | PageBlockPullQuote -- ^ A pull quote
@@ -117,7 +117,7 @@ data PageBlock
     }
   | PageBlockEmbedded -- ^ An embedded web page; instant view only
     { url             :: Maybe T.Text                            -- ^ URL of the embedded page, if available
-    , html            :: Maybe T.Text                            -- ^ HTML-markup of the embedded page
+    , html            :: Maybe T.Text                            -- ^ HTML markup of the embedded page
     , poster_photo    :: Maybe Photo.Photo                       -- ^ Poster photo, if available; may be null
     , width           :: Maybe Int                               -- ^ Block width; 0 if unknown
     , height          :: Maybe Int                               -- ^ Block height; 0 if unknown
@@ -294,12 +294,12 @@ instance I.ShortShow PageBlock where
         , "credit" `I.p` credit_
         ]
   shortShow PageBlockExpandableBlockQuote
-    { text   = text_
+    { blocks = blocks_
     , credit = credit_
     }
       = "PageBlockExpandableBlockQuote"
         ++ I.cc
-        [ "text"   `I.p` text_
+        [ "blocks" `I.p` blocks_
         , "credit" `I.p` credit_
         ]
   shortShow PageBlockPullQuote
@@ -661,10 +661,10 @@ instance AT.FromJSON PageBlock where
           }
       parsePageBlockExpandableBlockQuote :: A.Value -> AT.Parser PageBlock
       parsePageBlockExpandableBlockQuote = A.withObject "PageBlockExpandableBlockQuote" $ \o -> do
-        text_   <- o A..:?  "text"
+        blocks_ <- o A..:?  "blocks"
         credit_ <- o A..:?  "credit"
         pure $ PageBlockExpandableBlockQuote
-          { text   = text_
+          { blocks = blocks_
           , credit = credit_
           }
       parsePageBlockPullQuote :: A.Value -> AT.Parser PageBlock
@@ -982,12 +982,12 @@ instance AT.ToJSON PageBlock where
         , "credit" A..= credit_
         ]
   toJSON PageBlockExpandableBlockQuote
-    { text   = text_
+    { blocks = blocks_
     , credit = credit_
     }
       = A.object
         [ "@type"  A..= AT.String "pageBlockExpandableBlockQuote"
-        , "text"   A..= text_
+        , "blocks" A..= blocks_
         , "credit" A..= credit_
         ]
   toJSON PageBlockPullQuote

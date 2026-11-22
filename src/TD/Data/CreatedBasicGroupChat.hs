@@ -9,7 +9,7 @@ import qualified TD.Data.FailedToAddMembers as FailedToAddMembers
 data CreatedBasicGroupChat
   = CreatedBasicGroupChat -- ^ Contains information about a newly created basic group chat
     { chat_id               :: Maybe Int                                   -- ^ Chat identifier
-    , failed_to_add_members :: Maybe FailedToAddMembers.FailedToAddMembers -- ^ Information about failed to add members
+    , failed_to_add_members :: Maybe FailedToAddMembers.FailedToAddMembers -- ^ Information about members who failed to be added
     }
   deriving (Eq, Show)
 

@@ -14,7 +14,7 @@ data StoryInteractionType
     { chosen_reaction_type :: Maybe ReactionType.ReactionType -- ^ Type of the reaction that was chosen by the viewer; may be null if none
     }
   | StoryInteractionTypeForward -- ^ A forward of the story as a message
-    { message :: Maybe Message.Message -- ^ The message with story forward
+    { message :: Maybe Message.Message -- ^ The message with the story forward
     }
   | StoryInteractionTypeRepost -- ^ A repost of the story as a story
     { story :: Maybe Story.Story -- ^ The reposted story

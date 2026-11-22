@@ -17,13 +17,13 @@ data InputInlineQueryResult
     { _id                   :: Maybe T.Text                                  -- ^ Unique identifier of the query result
     , title                 :: Maybe T.Text                                  -- ^ Title of the query result
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the result thumbnail (JPEG, GIF, or MPEG4), if it exists
-    , thumbnail_mime_type   :: Maybe T.Text                                  -- ^ MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif" and "video/mp4"
-    , video_url             :: Maybe T.Text                                  -- ^ The URL of the video file (file size must not exceed 1MB)
+    , thumbnail_mime_type   :: Maybe T.Text                                  -- ^ MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif", and "video/mp4"
+    , video_url             :: Maybe T.Text                                  -- ^ The URL of the video file (file size must not exceed 1 MB)
     , video_mime_type       :: Maybe T.Text                                  -- ^ MIME type of the video file. Must be one of "image/gif" and "video/mp4"
     , video_duration        :: Maybe Int                                     -- ^ Duration of the video, in seconds
     , video_width           :: Maybe Int                                     -- ^ Width of the video
     , video_height          :: Maybe Int                                     -- ^ Height of the video
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultArticle -- ^ Represents a link to an article or web page
@@ -34,7 +34,7 @@ data InputInlineQueryResult
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the result thumbnail, if it exists
     , thumbnail_width       :: Maybe Int                                     -- ^ Thumbnail width, if known
     , thumbnail_height      :: Maybe Int                                     -- ^ Thumbnail height, if known
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultAudio -- ^ Represents a link to an MP3 audio file
@@ -43,7 +43,7 @@ data InputInlineQueryResult
     , performer             :: Maybe T.Text                                  -- ^ Performer of the audio file
     , audio_url             :: Maybe T.Text                                  -- ^ The URL of the audio file
     , audio_duration        :: Maybe Int                                     -- ^ Audio file duration, in seconds
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultContact -- ^ Represents a user contact
@@ -52,7 +52,7 @@ data InputInlineQueryResult
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the result thumbnail, if it exists
     , thumbnail_width       :: Maybe Int                                     -- ^ Thumbnail width, if known
     , thumbnail_height      :: Maybe Int                                     -- ^ Thumbnail height, if known
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultDocument -- ^ Represents a link to a file
@@ -64,13 +64,13 @@ data InputInlineQueryResult
     , thumbnail_url         :: Maybe T.Text                                  -- ^ The URL of the file thumbnail, if it exists
     , thumbnail_width       :: Maybe Int                                     -- ^ Width of the thumbnail
     , thumbnail_height      :: Maybe Int                                     -- ^ Height of the thumbnail
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultGame -- ^ Represents a game
     { _id             :: Maybe T.Text                  -- ^ Unique identifier of the query result
     , game_short_name :: Maybe T.Text                  -- ^ Short name of the game
-    , reply_markup    :: Maybe ReplyMarkup.ReplyMarkup -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup    :: Maybe ReplyMarkup.ReplyMarkup -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     }
   | InputInlineQueryResultLocation -- ^ Represents a point on the map
     { _id                   :: Maybe T.Text                                  -- ^ Unique identifier of the query result
@@ -80,27 +80,27 @@ data InputInlineQueryResult
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the result thumbnail, if it exists
     , thumbnail_width       :: Maybe Int                                     -- ^ Thumbnail width, if known
     , thumbnail_height      :: Maybe Int                                     -- ^ Thumbnail height, if known
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
-  | InputInlineQueryResultPhoto -- ^ Represents link to a JPEG image
+  | InputInlineQueryResultPhoto -- ^ Represents a link to a JPEG image
     { _id                   :: Maybe T.Text                                  -- ^ Unique identifier of the query result
     , title                 :: Maybe T.Text                                  -- ^ Title of the result, if known
     , description           :: Maybe T.Text                                  -- ^ A short description of the result, if known
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the photo thumbnail, if it exists
-    , photo_url             :: Maybe T.Text                                  -- ^ The URL of the JPEG photo (photo size must not exceed 5MB)
+    , photo_url             :: Maybe T.Text                                  -- ^ The URL of the JPEG photo (photo size must not exceed 5 MB)
     , photo_width           :: Maybe Int                                     -- ^ Width of the photo
     , photo_height          :: Maybe Int                                     -- ^ Height of the photo
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultSticker -- ^ Represents a link to a WEBP, TGS, or WEBM sticker
     { _id                   :: Maybe T.Text                                  -- ^ Unique identifier of the query result
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the sticker thumbnail, if it exists
-    , sticker_url           :: Maybe T.Text                                  -- ^ The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5MB)
+    , sticker_url           :: Maybe T.Text                                  -- ^ The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5 MB)
     , sticker_width         :: Maybe Int                                     -- ^ Width of the sticker
     , sticker_height        :: Maybe Int                                     -- ^ Height of the sticker
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultVenue -- ^ Represents information about a venue
@@ -109,7 +109,7 @@ data InputInlineQueryResult
     , thumbnail_url         :: Maybe T.Text                                  -- ^ URL of the result thumbnail, if it exists
     , thumbnail_width       :: Maybe Int                                     -- ^ Thumbnail width, if known
     , thumbnail_height      :: Maybe Int                                     -- ^ Thumbnail height, if known
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   | InputInlineQueryResultVideo -- ^ Represents a link to a page containing an embedded video player or a video file
@@ -118,19 +118,19 @@ data InputInlineQueryResult
     , description           :: Maybe T.Text                                  -- ^ A short description of the result, if known
     , thumbnail_url         :: Maybe T.Text                                  -- ^ The URL of the video thumbnail (JPEG), if it exists
     , video_url             :: Maybe T.Text                                  -- ^ URL of the embedded video player or video file
-    , mime_type             :: Maybe T.Text                                  -- ^ MIME type of the content of the video URL, only "text/html" or "video/mp4" are currently supported
+    , mime_type             :: Maybe T.Text                                  -- ^ MIME type of the content of the video URL; only "text/html" or "video/mp4" are currently supported
     , video_width           :: Maybe Int                                     -- ^ Width of the video
     , video_height          :: Maybe Int                                     -- ^ Height of the video
     , video_duration        :: Maybe Int                                     -- ^ Video duration, in seconds
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
-  | InputInlineQueryResultVoiceNote -- ^ Represents a link to an opus-encoded audio file within an OGG container, single channel audio
+  | InputInlineQueryResultVoiceNote -- ^ Represents a link to an Opus-encoded audio file within an OGG container, single-channel audio
     { _id                   :: Maybe T.Text                                  -- ^ Unique identifier of the query result
     , title                 :: Maybe T.Text                                  -- ^ Title of the voice note
     , voice_note_url        :: Maybe T.Text                                  -- ^ The URL of the voice note file
     , voice_note_duration   :: Maybe Int                                     -- ^ Duration of the voice note, in seconds
-    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+    , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
     }
   deriving (Eq, Show)

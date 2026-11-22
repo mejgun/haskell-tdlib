@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 
 data StarGiveawayWinnerOption
   = StarGiveawayWinnerOption -- ^ Describes an option for the number of winners of a Telegram Star giveaway
-    { winner_count   :: Maybe Int  -- ^ The number of users that will be chosen as winners
+    { winner_count   :: Maybe Int  -- ^ The number of users who will be chosen as winners
     , won_star_count :: Maybe Int  -- ^ The number of Telegram Stars that will be won by the winners of the giveaway
     , is_default     :: Maybe Bool -- ^ True, if the option must be chosen by default
     }

@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns auction state for a gift. Returns 'TD.Data.GiftAuctionState.GiftAuctionState'
+-- | Returns the auction state for a gift. Returns 'TD.Data.GiftAuctionState.GiftAuctionState'
 data GetGiftAuctionState
   = GetGiftAuctionState
     { auction_id :: Maybe T.Text -- ^ Unique identifier of the auction

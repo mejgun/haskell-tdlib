@@ -9,7 +9,7 @@ import qualified Data.Text as T
 
 data ChatRevenueTransactions
   = ChatRevenueTransactions -- ^ Contains a list of chat revenue transactions
-    { gram_amount  :: Maybe Int                                             -- ^ The amount of owned TON Grams; in the smallest units of the cryptocurrency
+    { gram_amount  :: Maybe Int                                             -- ^ The owned amount, in the smallest units of TON Grams
     , transactions :: Maybe [ChatRevenueTransaction.ChatRevenueTransaction] -- ^ List of transactions
     , next_offset  :: Maybe T.Text                                          -- ^ The offset for the next request. If empty, then there are no more results
     }

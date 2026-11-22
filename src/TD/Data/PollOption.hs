@@ -13,13 +13,13 @@ data PollOption
   = PollOption -- ^ Describes one answer option of a poll
     { _id              :: Maybe T.Text                        -- ^ Unique identifier of the option in the poll; may be empty if yet unassigned
     , text             :: Maybe FormattedText.FormattedText   -- ^ Option text; 1-100 characters; may contain only custom emoji entities
-    , media            :: Maybe PollMedia.PollMedia           -- ^ Option media; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaLink, pollMediaLocation, pollMediaPhoto, pollMediaSticker, pollMediaVenue, or pollMediaVideo
-    , voter_count      :: Maybe Int                           -- ^ Number of voters for this option, available only for closed or voted polls, or if the current user is the creator of the poll
+    , media            :: Maybe PollMedia.PollMedia           -- ^ Option media; may be null if none. If present, currently, can only be of the types pollMediaAnimation, pollMediaLink, pollMediaLocation, pollMediaPhoto, pollMediaSticker, pollMediaVenue, or pollMediaVideo
+    , voter_count      :: Maybe Int                           -- ^ Number of voters for this option; available only for closed or voted polls, or if the current user is the creator of the poll
     , vote_percentage  :: Maybe Int                           -- ^ The percentage of votes for this option; 0-100
     , recent_voter_ids :: Maybe [MessageSender.MessageSender] -- ^ Identifiers of recent voters for the option, if the poll is non-anonymous and poll results are available
     , is_chosen        :: Maybe Bool                          -- ^ True, if the option was chosen by the user
     , is_being_chosen  :: Maybe Bool                          -- ^ True, if the option is being chosen by a pending setPollAnswer request
-    , author           :: Maybe MessageSender.MessageSender   -- ^ Identifier of the user or chat who added the option; may be null if the option existed from creation of the poll
+    , author           :: Maybe MessageSender.MessageSender   -- ^ Identifier of the user or chat that added the option; may be null if the option existed from creation of the poll
     , addition_date    :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the option was added; 0 if the option existed from creation of the poll
     }
   deriving (Eq, Show)

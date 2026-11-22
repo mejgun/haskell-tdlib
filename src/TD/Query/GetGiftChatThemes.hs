@@ -8,10 +8,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns available to the current user gift chat themes. Returns 'TD.Data.GiftChatThemes.GiftChatThemes'
+-- | Returns gift chat themes available to the current user. Returns 'TD.Data.GiftChatThemes.GiftChatThemes'
 data GetGiftChatThemes
   = GetGiftChatThemes
-    { offset :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    { offset :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit  :: Maybe Int    -- ^ The maximum number of chat themes to return
     }
   deriving (Eq, Show)

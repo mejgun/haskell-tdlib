@@ -15,13 +15,13 @@ data UserStatus
     { was_online :: Maybe Int -- ^ Point in time (Unix timestamp) when the user was last online
     }
   | UserStatusRecently -- ^ The user was online recently
-    { by_my_privacy_settings :: Maybe Bool -- ^ Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+    { by_my_privacy_settings :: Maybe Bool -- ^ The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
     }
   | UserStatusLastWeek -- ^ The user is offline, but was online last week
-    { by_my_privacy_settings :: Maybe Bool -- ^ Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+    { by_my_privacy_settings :: Maybe Bool -- ^ The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
     }
   | UserStatusLastMonth -- ^ The user is offline, but was online last month
-    { by_my_privacy_settings :: Maybe Bool -- ^ Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+    { by_my_privacy_settings :: Maybe Bool -- ^ The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
     }
   deriving (Eq, Show)
 

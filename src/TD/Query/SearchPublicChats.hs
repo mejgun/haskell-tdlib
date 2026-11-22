@@ -9,11 +9,11 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.SearchChatTypeFilter as SearchChatTypeFilter
 
--- | Searches public chats by looking for specified query in their username and title. Currently, only private chats, supergroups and channels can be public. Returns a meaningful number of results. Excludes private chats with contacts and chats from the chat list from the results. Returns 'TD.Data.Chats.Chats'
+-- | Searches for public chats by looking for the specified query in their username and title. Currently, only private chats, supergroups, and channels can be public. Returns a meaningful number of results. Excludes private chats with contacts and chats from the chat list from the results. Returns 'TD.Data.Chats.Chats'
 data SearchPublicChats
   = SearchPublicChats
     { query       :: Maybe T.Text                                    -- ^ Query to search for
-    , type_filter :: Maybe SearchChatTypeFilter.SearchChatTypeFilter -- ^ Additional filter for type of the chats to be returned; pass null to search for chats of all types
+    , type_filter :: Maybe SearchChatTypeFilter.SearchChatTypeFilter -- ^ Additional filter for the type of the chats to be returned; pass null to search for chats of all types
     }
   deriving (Eq, Show)
 

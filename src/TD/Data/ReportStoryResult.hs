@@ -11,7 +11,7 @@ import qualified Data.ByteString as BS
 -- | Describes result of story report
 data ReportStoryResult
   = ReportStoryResultOk -- ^ The story was reported successfully
-  | ReportStoryResultOptionRequired -- ^ The user must choose an option to report the story and repeat request with the chosen option
+  | ReportStoryResultOptionRequired -- ^ The user must choose an option to report the story and repeat the request with the chosen option
     { title   :: Maybe T.Text                      -- ^ Title for the option choice
     , options :: Maybe [ReportOption.ReportOption] -- ^ List of available options
     }

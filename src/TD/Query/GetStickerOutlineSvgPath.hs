@@ -7,12 +7,12 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns outline of a sticker as an SVG path. This is an offline method. Returns an empty string if the outline isn't known. Returns 'TD.Data.Text.Text'
+-- | Returns the outline of a sticker as an SVG path. This is an offline method. Returns an empty string if the outline isn't known. Returns 'TD.Data.Text.Text'
 data GetStickerOutlineSvgPath
   = GetStickerOutlineSvgPath
     { sticker_file_id                    :: Maybe Int  -- ^ File identifier of the sticker
     , for_animated_emoji                 :: Maybe Bool -- ^ Pass true to get the outline scaled for animated emoji
-    , for_clicked_animated_emoji_message :: Maybe Bool -- ^ Pass true to get the outline scaled for clicked animated emoji message
+    , for_clicked_animated_emoji_message :: Maybe Bool -- ^ Pass true to get the outline scaled for a clicked animated emoji message
     }
   deriving (Eq, Show)
 

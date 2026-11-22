@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Changes the minimum number of Telegram Stars that must be paid by general participant for each sent message to a live story call. Requires groupCall.can_be_managed right. Returns 'TD.Data.Ok.Ok'
+-- | Changes the minimum number of Telegram Stars that must be paid by a general participant for each sent message to a live story call. Requires groupCall.can_be_managed right. Returns 'TD.Data.Ok.Ok'
 data SetGroupCallPaidMessageStarCount
   = SetGroupCallPaidMessageStarCount
     { group_call_id           :: Maybe Int -- ^ Group call identifier; must be an identifier of a live story call

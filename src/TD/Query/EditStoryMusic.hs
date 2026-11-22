@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.InputAudio as InputAudio
 
--- | Changes music attached to a story. Can be called only if story.can_be_edited == true and the story isn't being edited now. Returns 'TD.Data.Ok.Ok'
+-- | Changes the music attached to a story. Can be called only if story.can_be_edited == true and the story isn't being edited now. Returns 'TD.Data.Ok.Ok'
 data EditStoryMusic
   = EditStoryMusic
     { story_poster_chat_id :: Maybe Int                   -- ^ Identifier of the chat that posted the story

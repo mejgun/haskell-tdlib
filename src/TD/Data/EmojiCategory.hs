@@ -11,7 +11,7 @@ import qualified TD.Data.EmojiCategorySource as EmojiCategorySource
 data EmojiCategory
   = EmojiCategory -- ^ Describes an emoji category
     { name        :: Maybe T.Text                                  -- ^ Name of the category
-    , icon        :: Maybe Sticker.Sticker                         -- ^ Custom emoji sticker, which represents icon of the category
+    , icon        :: Maybe Sticker.Sticker                         -- ^ Custom emoji sticker that represents the icon of the category
     , source      :: Maybe EmojiCategorySource.EmojiCategorySource -- ^ Source of stickers for the emoji category
     , is_greeting :: Maybe Bool                                    -- ^ True, if the category must be shown first when choosing a sticker for the start page
     }

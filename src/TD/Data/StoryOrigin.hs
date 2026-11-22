@@ -9,7 +9,7 @@ import qualified Data.Text as T
 -- | Contains information about the origin of a story that was reposted
 data StoryOrigin
   = StoryOriginPublicStory -- ^ The original story was a public story that was posted by a known chat
-    { chat_id  :: Maybe Int -- ^ Identifier of the chat that posted original story
+    { chat_id  :: Maybe Int -- ^ Identifier of the chat that posted the original story
     , story_id :: Maybe Int -- ^ Story identifier of the original story
     }
   | StoryOriginHiddenUser -- ^ The original story was posted by an unknown user

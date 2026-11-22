@@ -8,7 +8,7 @@ import qualified Data.Text as T
 
 data WalletBotBalance
   = WalletBotBalance -- ^ Describes balance of the current user in the bot https://t.me/walt
-    { has_balance :: Maybe Bool   -- ^ True, if the user has positive TON Gram balance
+    { has_balance :: Maybe Bool   -- ^ True, if the user has a positive TON Gram balance
     , url         :: Maybe T.Text -- ^ The URL to open to launch the bot; may be empty if none
     }
   deriving (Eq, Show)

@@ -12,7 +12,7 @@ import qualified Data.Text as T
 data SendWebAppData
   = SendWebAppData
     { bot_user_id :: Maybe Int    -- ^ Identifier of the target bot
-    , button_text :: Maybe T.Text -- ^ Text of the keyboardButtonTypeWebApp button, which opened the Web App
+    , button_text :: Maybe T.Text -- ^ Text of the keyboardButtonTypeWebApp button that opened the Web App
     , _data       :: Maybe T.Text -- ^ The data
     }
   deriving (Eq, Show)

@@ -9,12 +9,12 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.MessageSender as MessageSender
 import qualified Data.Text as T
 
--- | Changes order of gifts in a collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection. Returns 'TD.Data.GiftCollection.GiftCollection'
+-- | Changes the order of gifts in a collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection. Returns 'TD.Data.GiftCollection.GiftCollection'
 data ReorderGiftCollectionGifts
   = ReorderGiftCollectionGifts
     { owner_id          :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel chat that owns the collection
     , collection_id     :: Maybe Int                         -- ^ Identifier of the gift collection
-    , received_gift_ids :: Maybe [T.Text]                    -- ^ Identifier of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts
+    , received_gift_ids :: Maybe [T.Text]                    -- ^ Identifiers of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts
     }
   deriving (Eq, Show)
 

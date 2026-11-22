@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns the list of message sender identifiers, which can be used to send a paid reaction in a chat. Returns 'TD.Data.MessageSenders.MessageSenders'
+-- | Returns the list of message sender identifiers that can be used to send a paid reaction in a chat. Returns 'TD.Data.MessageSenders.MessageSenders'
 data GetChatAvailablePaidMessageReactionSenders
   = GetChatAvailablePaidMessageReactionSenders
     { chat_id :: Maybe Int -- ^ Chat identifier

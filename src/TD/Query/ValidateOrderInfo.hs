@@ -13,7 +13,7 @@ import qualified TD.Data.OrderInfo as OrderInfo
 data ValidateOrderInfo
   = ValidateOrderInfo
     { input_invoice :: Maybe InputInvoice.InputInvoice -- ^ The invoice
-    , order_info    :: Maybe OrderInfo.OrderInfo       -- ^ The order information, provided by the user; pass null if empty
+    , order_info    :: Maybe OrderInfo.OrderInfo       -- ^ The order information provided by the user; pass null if empty
     , allow_save    :: Maybe Bool                      -- ^ Pass true to save the order information
     }
   deriving (Eq, Show)

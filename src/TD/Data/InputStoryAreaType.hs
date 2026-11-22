@@ -9,7 +9,7 @@ import qualified TD.Data.LocationAddress as LocationAddress
 import qualified Data.Text as T
 import qualified TD.Data.ReactionType as ReactionType
 
--- | Describes type of clickable area on a story media to be added
+-- | Describes type of clickable area on story media to be added
 data InputStoryAreaType
   = InputStoryAreaTypeLocation -- ^ An area pointing to a location
     { location :: Maybe Location.Location               -- ^ The location
@@ -21,8 +21,8 @@ data InputStoryAreaType
     }
   | InputStoryAreaTypeSuggestedReaction -- ^ An area pointing to a suggested reaction
     { reaction_type :: Maybe ReactionType.ReactionType -- ^ Type of the reaction
-    , is_dark       :: Maybe Bool                      -- ^ True, if reaction has a dark background
-    , is_flipped    :: Maybe Bool                      -- ^ True, if reaction corner is flipped
+    , is_dark       :: Maybe Bool                      -- ^ True, if the reaction has a dark background
+    , is_flipped    :: Maybe Bool                      -- ^ True, if the reaction corner is flipped
     }
   | InputStoryAreaTypeMessage -- ^ An area pointing to a message
     { chat_id    :: Maybe Int -- ^ Identifier of the chat with the message. Currently, the chat must be a supergroup or a channel chat
@@ -32,7 +32,7 @@ data InputStoryAreaType
     { url :: Maybe T.Text -- ^ HTTP or tg:// URL to be opened when the area is clicked
     }
   | InputStoryAreaTypeWeather -- ^ An area with information about weather
-    { temperature      :: Maybe Double -- ^ Temperature, in degree Celsius
+    { temperature      :: Maybe Double -- ^ Temperature, in degrees Celsius
     , emoji            :: Maybe T.Text -- ^ Emoji representing the weather
     , background_color :: Maybe Int    -- ^ A color of the area background in the ARGB format
     }

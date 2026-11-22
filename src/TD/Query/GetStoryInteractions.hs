@@ -12,11 +12,11 @@ import qualified Data.Text as T
 data GetStoryInteractions
   = GetStoryInteractions
     { story_id             :: Maybe Int    -- ^ Story identifier
-    , query                :: Maybe T.Text -- ^ Query to search for in names, usernames and titles; may be empty to get all relevant interactions
+    , query                :: Maybe T.Text -- ^ Query to search for in names, usernames, and titles; may be empty to get all relevant interactions
     , only_contacts        :: Maybe Bool   -- ^ Pass true to get only interactions by contacts; pass false to get all relevant interactions
     , prefer_forwards      :: Maybe Bool   -- ^ Pass true to get forwards and reposts first, then reactions, then other views; pass false to get interactions sorted just by interaction date
-    , prefer_with_reaction :: Maybe Bool   -- ^ Pass true to get interactions with reaction first; pass false to get interactions sorted just by interaction date. Ignored if prefer_forwards == true
-    , offset               :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , prefer_with_reaction :: Maybe Bool   -- ^ Pass true to get interactions with a reaction first; pass false to get interactions sorted just by interaction date. Ignored if prefer_forwards == true
+    , offset               :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit                :: Maybe Int    -- ^ The maximum number of story interactions to return
     }
   deriving (Eq, Show)

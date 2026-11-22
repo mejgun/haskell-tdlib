@@ -10,9 +10,9 @@ import qualified Data.Text as T
 import qualified Data.ByteString as BS
 
 data WidgetQueryWallet
-  = WidgetQueryWallet -- ^ Describes a TON wallet of the user, who is used in a widget query
+  = WidgetQueryWallet -- ^ Describes the user's TON wallet used in a widget query
     { address     :: Maybe T.Text        -- ^ Address of the wallet
-    , gram_amount :: Maybe Int           -- ^ Balance of the wallet, in the smallest units of the cryptocurrency
+    , gram_amount :: Maybe Int           -- ^ Balance of the wallet, in the smallest units of TON Grams
     , public_key  :: Maybe BS.ByteString -- ^ Public key of the wallet; may be empty if unknown
     , state_init  :: Maybe BS.ByteString -- ^ Serialized StateInit of the wallet contract; must be empty if and only if public_key is empty
     }

@@ -13,7 +13,7 @@ import qualified TD.Data.JsonValue as JsonValue
 import qualified TD.Data.UpgradedGift as UpgradedGift
 
 data TonNft
-  = TonNft -- ^ Represents an NFT in the TON blockchain
+  = TonNft -- ^ Represents an NFT on the TON blockchain
     { collection_address :: Maybe T.Text                            -- ^ Address of the collection to which the NFT belongs; may be empty if unknown
     , address            :: Maybe T.Text                            -- ^ Address of the NFT
     , owner_address      :: Maybe T.Text                            -- ^ Address of the owner of the NFT

@@ -16,11 +16,11 @@ data AuthorizationState
   | AuthorizationStateWaitPhoneNumber -- ^ TDLib needs the user's phone number to authorize. Call setAuthenticationPhoneNumber to provide the phone number, or use requestQrCodeAuthentication, getAuthenticationPasskeyParameters, checkAuthenticationWebToken, or checkAuthenticationBotToken for other authentication options
   | AuthorizationStateWaitPremiumPurchase -- ^ The user must buy Telegram Premium as an in-store purchase to log in. Call checkAuthenticationPremiumPurchase and then setAuthenticationPremiumPurchaseTransaction
     { store_product_id      :: Maybe T.Text -- ^ Identifier of the store product that must be bought
-    , premium_day_count     :: Maybe Int    -- ^ Duration of the Telegram Premium subscription after the purchase; may be 0 if Telegram Premium subscription will not be granted
-    , support_email_address :: Maybe T.Text -- ^ Email address to use for support if the user has issues with Telegram Premium purchase
+    , premium_day_count     :: Maybe Int    -- ^ Duration of the Telegram Premium subscription after the purchase; may be 0 if a Telegram Premium subscription will not be granted
+    , support_email_address :: Maybe T.Text -- ^ Email address to use for support if the user has issues with the Telegram Premium purchase
     , support_email_subject :: Maybe T.Text -- ^ Subject for the email sent to the support email address
     }
-  | AuthorizationStateWaitEmailAddress -- ^ TDLib needs the user's email address to authorize. Call setAuthenticationEmailAddress to provide the email address, or directly call checkAuthenticationEmailCode with Apple ID/Google ID token if allowed
+  | AuthorizationStateWaitEmailAddress -- ^ TDLib needs the user's email address to authorize. Call setAuthenticationEmailAddress to provide the email address, or directly call checkAuthenticationEmailCode with an Apple ID/Google ID token if allowed
     { allow_apple_id  :: Maybe Bool -- ^ True, if authorization through Apple ID is allowed
     , allow_google_id :: Maybe Bool -- ^ True, if authorization through Google ID is allowed
     }
@@ -33,10 +33,10 @@ data AuthorizationState
   | AuthorizationStateWaitCode -- ^ TDLib needs the user's authentication code to authorize. Call checkAuthenticationCode to check the code
     { _code_info :: Maybe AuthenticationCodeInfo.AuthenticationCodeInfo -- ^ Information about the authorization code that was sent
     }
-  | AuthorizationStateWaitOtherDeviceConfirmation -- ^ The user needs to confirm authorization on another logged in device by scanning a QR code with the provided link
+  | AuthorizationStateWaitOtherDeviceConfirmation -- ^ The user needs to confirm authorization on another logged-in device by scanning a QR code with the provided link
     { link :: Maybe T.Text -- ^ A tg:// URL for the QR code. The link will be updated frequently
     }
-  | AuthorizationStateWaitRegistration -- ^ The user is unregistered and needs to accept terms of service and enter their first name and last name to finish registration. Call registerUser to accept the terms of service and provide the data
+  | AuthorizationStateWaitRegistration -- ^ The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration. Call registerUser to accept the terms of service and provide the data
     { terms_of_service :: Maybe TermsOfService.TermsOfService -- ^ Telegram terms of service
     }
   | AuthorizationStateWaitPassword -- ^ The user has been authorized, but needs to enter a 2-step verification password to start using the application. Call checkAuthenticationPassword to provide the password, or requestAuthenticationPasswordRecovery to recover the password, or deleteAccount to delete the account after a week
@@ -47,8 +47,8 @@ data AuthorizationState
     }
   | AuthorizationStateReady -- ^ The user has been successfully authorized. TDLib is now ready to answer general requests
   | AuthorizationStateLoggingOut -- ^ The user is currently logging out
-  | AuthorizationStateClosing -- ^ TDLib is closing, all subsequent queries will be answered with the error 500. Note that closing TDLib can take a while. All resources will be freed only after authorizationStateClosed has been received
-  | AuthorizationStateClosed -- ^ TDLib client is in its final state. All databases are closed and all resources are released. No other updates will be received after this. All queries will be responded to with error code 500. To continue working, one must create a new instance of the TDLib client
+  | AuthorizationStateClosing -- ^ TDLib is closing; all subsequent queries will be answered with the error 500. Note that closing TDLib can take a while. All resources will be freed only after authorizationStateClosed has been received
+  | AuthorizationStateClosed -- ^ The TDLib client is in its final state. All databases are closed and all resources are released. No other updates will be received after this. All queries will be responded to with error code 500. To continue working, one must create a new instance of the TDLib client
   deriving (Eq, Show)
 
 instance I.ShortShow AuthorizationState where

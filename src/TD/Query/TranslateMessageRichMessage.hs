@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Extracts rich message of the given message and translates it to the given language. Returns 'TD.Data.RichMessage.RichMessage'
+-- | Extracts the rich message of the given message and translates it to the given language. Returns 'TD.Data.RichMessage.RichMessage'
 data TranslateMessageRichMessage
   = TranslateMessageRichMessage
     { chat_id          :: Maybe Int    -- ^ Identifier of the chat to which the message belongs

@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Transfers Telegram Stars from the business account to the business bot; for bots only. Returns 'TD.Data.Ok.Ok'
 data TransferBusinessAccountStars
   = TransferBusinessAccountStars
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection
     , star_count             :: Maybe Int    -- ^ Number of Telegram Stars to transfer
     }
   deriving (Eq, Show)

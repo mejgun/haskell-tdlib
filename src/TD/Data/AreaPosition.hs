@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data AreaPosition
-  = AreaPosition -- ^ Describes position of a rectangle area on a story media or a TON wallet card
+  = AreaPosition -- ^ Describes position of a rectangular area on story media or a TON wallet card
     { x_percentage             :: Maybe Double -- ^ The abscissa of the rectangle's center, as a percentage of the media or the card width
     , y_percentage             :: Maybe Double -- ^ The ordinate of the rectangle's center, as a percentage of the media or the card height
     , width_percentage         :: Maybe Double -- ^ The width of the rectangle, as a percentage of the media or the card width

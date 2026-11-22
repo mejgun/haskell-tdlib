@@ -10,10 +10,10 @@ import qualified TD.Data.InlineKeyboardButton as InlineKeyboardButton
 
 -- | Contains a description of a custom keyboard and actions that can be done with it to quickly reply to bots
 data ReplyMarkup
-  = ReplyMarkupRemoveKeyboard -- ^ Instructs application to remove the keyboard once this message has been received. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with reply_markup_message == null will be sent
+  = ReplyMarkupRemoveKeyboard -- ^ Instructs the application to remove the keyboard once this message has been received. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with reply_markup_message == null will be sent
     { is_personal :: Maybe Bool -- ^ True, if the keyboard is removed only for the mentioned users or the target user of a reply
     }
-  | ReplyMarkupForceReply -- ^ Instructs application to force a reply to this message
+  | ReplyMarkupForceReply -- ^ Instructs the application to force a reply to this message
     { is_personal             :: Maybe Bool   -- ^ True, if a forced reply must automatically be shown to the current user. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply
     , input_field_placeholder :: Maybe T.Text -- ^ If non-empty, the placeholder to be shown in the input field when the reply is active; 0-64 characters
     }
@@ -23,7 +23,7 @@ data ReplyMarkup
     , resize_keyboard         :: Maybe Bool                              -- ^ True, if the application needs to resize the keyboard vertically
     , one_time                :: Maybe Bool                              -- ^ True, if the application needs to hide the keyboard after use
     , is_personal             :: Maybe Bool                              -- ^ True, if the keyboard must automatically be shown to the current user. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply
-    , force_reply             :: Maybe Bool                              -- ^ True, if the keyboard must force reply to the message with the keyboard
+    , force_reply             :: Maybe Bool                              -- ^ True, if the keyboard must force a reply to the message with the keyboard
     , input_field_placeholder :: Maybe T.Text                            -- ^ If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters
     }
   | ReplyMarkupInlineKeyboard -- ^ Contains an inline keyboard layout

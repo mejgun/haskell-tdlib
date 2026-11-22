@@ -8,11 +8,11 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Drops original details for an upgraded gift. Returns 'TD.Data.Ok.Ok'
+-- | Drops the original details for an upgraded gift. Returns 'TD.Data.Ok.Ok'
 data DropGiftOriginalDetails
   = DropGiftOriginalDetails
     { received_gift_id :: Maybe T.Text -- ^ Identifier of the gift
-    , star_count       :: Maybe Int    -- ^ The Telegram Star amount required to pay for the operation
+    , star_count       :: Maybe Int    -- ^ The Telegram Star amount that must be paid for the operation
     }
   deriving (Eq, Show)
 

@@ -7,8 +7,8 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.FailedToAddMember as FailedToAddMember
 
 data FailedToAddMembers
-  = FailedToAddMembers -- ^ Represents a list of users that has failed to be added to a chat
-    { failed_to_add_members :: Maybe [FailedToAddMember.FailedToAddMember] -- ^ Information about users that weren't added to the chat
+  = FailedToAddMembers -- ^ Represents a list of users who have failed to be added to a chat
+    { failed_to_add_members :: Maybe [FailedToAddMember.FailedToAddMember] -- ^ Information about users who weren't added to the chat
     }
   deriving (Eq, Show)
 

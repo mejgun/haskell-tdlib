@@ -8,8 +8,8 @@ import qualified TD.Data.StatisticalGraph as StatisticalGraph
 import qualified TD.Data.StarRevenueStatus as StarRevenueStatus
 
 data StarRevenueStatistics
-  = StarRevenueStatistics -- ^ A detailed statistics about Telegram Stars earned by a user or a chat
-    { revenue_by_day_graph :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing amount of revenue in a given day
+  = StarRevenueStatistics -- ^ Detailed statistics about Telegram Stars earned by a user or a chat
+    { revenue_by_day_graph :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing the amount of revenue on a given day
     , status               :: Maybe StarRevenueStatus.StarRevenueStatus -- ^ Telegram Star revenue status
     , usd_rate             :: Maybe Double                              -- ^ Current exchange rate of a Telegram Star to USD
     }

@@ -7,11 +7,11 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Deletes background in a specific chat. Returns 'TD.Data.Ok.Ok'
+-- | Deletes the background in a specific chat. Returns 'TD.Data.Ok.Ok'
 data DeleteChatBackground
   = DeleteChatBackground
     { chat_id          :: Maybe Int  -- ^ Chat identifier
-    , restore_previous :: Maybe Bool -- ^ Pass true to restore previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user
+    , restore_previous :: Maybe Bool -- ^ Pass true to restore the previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user
     }
   deriving (Eq, Show)
 

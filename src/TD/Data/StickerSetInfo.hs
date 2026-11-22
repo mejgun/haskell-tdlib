@@ -26,7 +26,7 @@ data StickerSetInfo
     , is_allowed_as_chat_emoji_status :: Maybe Bool                    -- ^ True, if stickers in the sticker set are custom emoji that can be used as chat emoji status; for custom emoji sticker sets only
     , is_viewed                       :: Maybe Bool                    -- ^ True for already viewed trending sticker sets
     , size                            :: Maybe Int                     -- ^ Total number of stickers in the set
-    , covers                          :: Maybe [Sticker.Sticker]       -- ^ Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers the full sticker set needs to be requested
+    , covers                          :: Maybe [Sticker.Sticker]       -- ^ Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers, the full sticker set needs to be requested
     }
   deriving (Eq, Show)
 

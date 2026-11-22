@@ -13,7 +13,7 @@ data DiscardCall
   = DiscardCall
     { call_id         :: Maybe Int    -- ^ Call identifier
     , is_disconnected :: Maybe Bool   -- ^ Pass true if the user was disconnected
-    , invite_link     :: Maybe T.Text -- ^ If the call was upgraded to a group call, pass invite link to the group call
+    , invite_link     :: Maybe T.Text -- ^ If the call was upgraded to a group call, pass the invite link to the group call
     , duration        :: Maybe Int    -- ^ The call duration, in seconds
     , is_video        :: Maybe Bool   -- ^ Pass true if the call was a video call
     , connection_id   :: Maybe Int    -- ^ Identifier of the connection used during the call

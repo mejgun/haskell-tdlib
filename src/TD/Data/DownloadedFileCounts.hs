@@ -6,7 +6,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data DownloadedFileCounts
-  = DownloadedFileCounts -- ^ Contains number of being downloaded and recently downloaded files found
+  = DownloadedFileCounts -- ^ Contains the number of files being downloaded and recently downloaded files found
     { active_count    :: Maybe Int -- ^ Number of active file downloads found, including paused
     , paused_count    :: Maybe Int -- ^ Number of paused file downloads found
     , completed_count :: Maybe Int -- ^ Number of completed file downloads found

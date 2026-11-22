@@ -5,7 +5,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Represents the type of device from which session was created
+-- | Represents the type of device from which the session was created
 data SessionDeviceType
   = SessionDeviceTypeAndroid -- ^ The session is running on an Android device
   | SessionDeviceTypeApple -- ^ The session is running on a generic Apple device

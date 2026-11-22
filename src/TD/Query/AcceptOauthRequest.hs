@@ -14,8 +14,8 @@ data AcceptOauthRequest
   = AcceptOauthRequest
     { url                       :: Maybe T.Text                                      -- ^ URL of the OAuth deep link
     , match_code                :: Maybe T.Text                                      -- ^ The matching code chosen by the user
-    , allow_write_access        :: Maybe Bool                                        -- ^ Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to send them messages
-    , allow_phone_number_access :: Maybe Bool                                        -- ^ Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to access their phone number
+    , allow_write_access        :: Maybe Bool                                        -- ^ Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to send them messages
+    , allow_phone_number_access :: Maybe Bool                                        -- ^ Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to access their phone number
     , ton_connect_connect_data  :: Maybe TonConnectConnectData.TonConnectConnectData -- ^ Pass data required to access the user's TON wallet via TON Connect if the current user allowed this; pass null if the access wasn't requested or the user declined access
     }
   deriving (Eq, Show)

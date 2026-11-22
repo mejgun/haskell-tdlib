@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.BusinessFeature as BusinessFeature
 
 data BusinessFeatures
-  = BusinessFeatures -- ^ Contains information about features, available to Business user accounts
+  = BusinessFeatures -- ^ Contains information about features available to Business user accounts
     { features :: Maybe [BusinessFeature.BusinessFeature] -- ^ The list of available business features
     }
   deriving (Eq, Show)

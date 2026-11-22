@@ -6,7 +6,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data VerificationStatus
-  = VerificationStatus -- ^ Contains information about verification status of a chat or a user
+  = VerificationStatus -- ^ Contains information about the verification status of a chat or a user
     { is_verified                           :: Maybe Bool -- ^ True, if the chat or the user is verified by Telegram
     , is_scam                               :: Maybe Bool -- ^ True, if the chat or the user is marked as scam by Telegram
     , is_fake                               :: Maybe Bool -- ^ True, if the chat or the user is marked as fake by Telegram

@@ -10,10 +10,10 @@ import qualified Data.Text as T
 import qualified Data.ByteString as BS
 import qualified TD.Data.TonWalletOwnershipProof as TonWalletOwnershipProof
 
--- | Replaces the current TON wallet with another existing v6r2 wallet or changes private key of the current TON wallet; can be used only if getOption("can_use_ton_wallet"). Returns 'TD.Data.Ok.Ok'
+-- | Replaces the current TON wallet with another existing v6r2 wallet or changes the private key of the current TON wallet; can be used only if getOption("can_use_ton_wallet"). Returns 'TD.Data.Ok.Ok'
 data ReplaceTonWallet
   = ReplaceTonWallet
-    { password          :: Maybe T.Text                                          -- ^ Password of the current user; pass an empty string unless receive an error with a message "PASSWORD_MISSING" for a passwordless request
+    { password          :: Maybe T.Text                                          -- ^ Password of the current user; pass an empty string unless an error with a message "PASSWORD_MISSING" was received for a passwordless request
     , anchor_public_key :: Maybe BS.ByteString                                   -- ^ Original public key of the new TON wallet
     , proof             :: Maybe TonWalletOwnershipProof.TonWalletOwnershipProof -- ^ Proof of ownership of the new private key of the TON wallet; use getTonWalletOwnershipProofChallenge to get a challenge for the proof
     }

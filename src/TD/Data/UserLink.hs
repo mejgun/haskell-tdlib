@@ -7,9 +7,9 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
 data UserLink
-  = UserLink -- ^ Contains an HTTPS URL, which can be used to get information about a user
+  = UserLink -- ^ Contains an HTTPS URL that can be used to get information about a user
     { url                    :: Maybe T.Text -- ^ The URL
-    , expires_in             :: Maybe Int    -- ^ Left time for which the link is valid, in seconds; 0 if the link is permanent
+    , expires_in             :: Maybe Int    -- ^ Remaining time for which the link is valid, in seconds; 0 if the link is permanent
     , can_get_permanent_link :: Maybe Bool   -- ^ True, if a permanent link to the current user can be received; false if all links to the current user expire
     }
   deriving (Eq, Show)

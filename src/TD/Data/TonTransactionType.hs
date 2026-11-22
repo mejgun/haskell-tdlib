@@ -30,12 +30,12 @@ data TonTransactionType
   | TonTransactionTypeUpgradedGiftSale -- ^ The transaction is a sale of an upgraded gift
     { user_id                :: Maybe Int                       -- ^ Identifier of the user who bought the gift
     , gift                   :: Maybe UpgradedGift.UpgradedGift -- ^ The gift
-    , commission_per_mille   :: Maybe Int                       -- ^ The number of Grams received by the Telegram for each 1000 Grams received by the seller of the gift
-    , commission_gram_amount :: Maybe Int                       -- ^ The Gram amount that was received by the Telegram; in the smallest units of the currency
+    , commission_per_mille   :: Maybe Int                       -- ^ The number of Grams received by Telegram for each 1000 Grams received by the seller of the gift
+    , commission_gram_amount :: Maybe Int                       -- ^ The Gram amount that was received by Telegram, in the smallest units of the currency
     , via_offer              :: Maybe Bool                      -- ^ True, if the gift was sold through a purchase offer
     }
-  | TonTransactionTypeStakeDiceStake -- ^ The transaction is a payment for stake dice throw
-  | TonTransactionTypeStakeDicePayout -- ^ The transaction is a payment for successful stake dice throw
+  | TonTransactionTypeStakeDiceStake -- ^ The transaction is a payment for a stake dice throw
+  | TonTransactionTypeStakeDicePayout -- ^ The transaction is a payment for a successful stake dice throw
   | TonTransactionTypeUnsupported -- ^ The transaction is a transaction of an unsupported type
   deriving (Eq, Show)
 

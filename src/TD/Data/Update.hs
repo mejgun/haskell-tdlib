@@ -25,6 +25,7 @@ import qualified TD.Data.ChatActionBar as ChatActionBar
 import qualified TD.Data.BusinessBotManageBar as BusinessBotManageBar
 import qualified TD.Data.ChatAvailableReactions as ChatAvailableReactions
 import qualified TD.Data.DraftMessage as DraftMessage
+import qualified TD.Data.TextCompositionParameters as TextCompositionParameters
 import qualified TD.Data.EmojiStatus as EmojiStatus
 import qualified TD.Data.MessageSender as MessageSender
 import qualified TD.Data.ChatNotificationSettings as ChatNotificationSettings
@@ -138,11 +139,11 @@ data Update
     , message_id :: Maybe Int -- ^ A temporary message identifier
     }
   | UpdateMessageSendSucceeded -- ^ A message has been successfully sent
-    { message        :: Maybe Message.Message -- ^ The sent message. Almost any field of the new message can be different from the corresponding field of the original message. For example, the field scheduling_state may change, making the message scheduled, or non-scheduled
+    { message        :: Maybe Message.Message -- ^ The sent message. Almost any field of the new message can be different from the corresponding field of the original message. For example, the field scheduling_state may change, making the message scheduled or non-scheduled
     , old_message_id :: Maybe Int             -- ^ The previous temporary message identifier
     }
   | UpdateMessageSendFailed -- ^ A message failed to send. Be aware that some messages being sent can be irrecoverably deleted, in which case updateDeleteMessages will be received instead of this update
-    { message        :: Maybe Message.Message -- ^ The failed to send message
+    { message        :: Maybe Message.Message -- ^ The message that failed to send
     , old_message_id :: Maybe Int             -- ^ The previous temporary message identifier
     , _error         :: Maybe Error.Error     -- ^ The cause of the message sending failure
     }
@@ -172,7 +173,7 @@ data Update
     , message_id       :: Maybe Int                                           -- ^ Message identifier
     , interaction_info :: Maybe MessageInteractionInfo.MessageInteractionInfo -- ^ New information about interactions with the message; may be null
     }
-  | UpdateMessageContentOpened -- ^ The message content was opened. Updates voice note messages to "listened", video note messages to "viewed" and starts the self-destruct timer
+  | UpdateMessageContentOpened -- ^ The message content was opened. Updates voice note messages to "listened", video note messages to "viewed", and starts the self-destruct timer
     { chat_id    :: Maybe Int -- ^ Chat identifier
     , message_id :: Maybe Int -- ^ Message identifier
     }
@@ -187,7 +188,7 @@ data Update
     , unread_reactions      :: Maybe [UnreadReaction.UnreadReaction] -- ^ The new list of unread reactions
     , unread_reaction_count :: Maybe Int                             -- ^ The new number of messages with unread reactions in the chat
     }
-  | UpdateMessageContainsUnreadPollVotes -- ^ Unread votes were added or removed from a poll message
+  | UpdateMessageContainsUnreadPollVotes -- ^ Unread votes were added to or removed from a poll message
     { chat_id                    :: Maybe Int  -- ^ Chat identifier
     , message_id                 :: Maybe Int  -- ^ Message identifier
     , contains_unread_poll_votes :: Maybe Bool -- ^ True, if the message is a poll message with unread votes
@@ -198,16 +199,16 @@ data Update
     , message_id :: Maybe Int                 -- ^ Message identifier
     , fact_check :: Maybe FactCheck.FactCheck -- ^ The new fact-check
     }
-  | UpdateMessageSuggestedPostInfo -- ^ Information about suggested post of a message was changed
+  | UpdateMessageSuggestedPostInfo -- ^ Information about the suggested post of a message was changed
     { chat_id             :: Maybe Int                                 -- ^ Chat identifier
     , message_id          :: Maybe Int                                 -- ^ Message identifier
     , suggested_post_info :: Maybe SuggestedPostInfo.SuggestedPostInfo -- ^ The new information about the suggested post
     }
   | UpdateMessageLiveLocationViewed -- ^ A message with a live location was viewed. When the update is received, the application is expected to update the live location
     { chat_id    :: Maybe Int -- ^ Identifier of the chat with the live location message
-    , message_id :: Maybe Int -- ^ Identifier of the message with live location
+    , message_id :: Maybe Int -- ^ Identifier of the message with the live location
     }
-  | UpdateVideoPublished -- ^ An automatically scheduled message with video has been successfully sent after conversion
+  | UpdateVideoPublished -- ^ An automatically scheduled message with a video has been successfully sent after conversion
     { chat_id    :: Maybe Int -- ^ Identifier of the chat with the message
     , message_id :: Maybe Int -- ^ Identifier of the sent message
     }
@@ -236,12 +237,12 @@ data Update
     }
   | UpdateChatLastMessage -- ^ The last message of a chat was changed
     { chat_id      :: Maybe Int                         -- ^ Chat identifier
-    , last_message :: Maybe Message.Message             -- ^ The new last message in the chat; may be null if the last message became unknown. While the last message is unknown, new messages can be added to the chat without corresponding updateNewMessage update
+    , last_message :: Maybe Message.Message             -- ^ The new last message in the chat; may be null if the last message became unknown. While the last message is unknown, new messages can be added to the chat without the corresponding updateNewMessage update
     , positions    :: Maybe [ChatPosition.ChatPosition] -- ^ The new chat positions in the chat lists
     }
   | UpdateChatPosition -- ^ The position of a chat in a chat list has changed. An updateChatLastMessage or updateChatDraftMessage update might be sent instead of the update
     { chat_id  :: Maybe Int                       -- ^ Chat identifier
-    , position :: Maybe ChatPosition.ChatPosition -- ^ New chat position. If new order is 0, then the chat needs to be removed from the list
+    , position :: Maybe ChatPosition.ChatPosition -- ^ New chat position. If the new order is 0, then the chat needs to be removed from the list
     }
   | UpdateChatAddedToList -- ^ A chat was added to a chat list
     { chat_id   :: Maybe Int               -- ^ Chat identifier
@@ -258,32 +259,36 @@ data Update
     }
   | UpdateChatReadOutbox -- ^ Outgoing messages were read
     { chat_id                     :: Maybe Int -- ^ Chat identifier
-    , last_read_outbox_message_id :: Maybe Int -- ^ Identifier of last read outgoing message
+    , last_read_outbox_message_id :: Maybe Int -- ^ Identifier of the last read outgoing message
     }
   | UpdateChatActionBar -- ^ The chat action bar was changed
     { chat_id    :: Maybe Int                         -- ^ Chat identifier
     , action_bar :: Maybe ChatActionBar.ChatActionBar -- ^ The new value of the action bar; may be null
     }
-  | UpdateChatBusinessBotManageBar -- ^ The bar for managing business bot was changed in a chat
+  | UpdateChatBusinessBotManageBar -- ^ The bar for managing a business bot was changed in a chat
     { chat_id                 :: Maybe Int                                       -- ^ Chat identifier
     , business_bot_manage_bar :: Maybe BusinessBotManageBar.BusinessBotManageBar -- ^ The new value of the business bot manage bar; may be null
     }
   | UpdateChatAvailableReactions -- ^ The chat available reactions were changed
     { chat_id             :: Maybe Int                                           -- ^ Chat identifier
-    , available_reactions :: Maybe ChatAvailableReactions.ChatAvailableReactions -- ^ The new reactions, available in the chat
+    , available_reactions :: Maybe ChatAvailableReactions.ChatAvailableReactions -- ^ The new reactions available in the chat
     }
   | UpdateChatDraftMessage -- ^ A chat draft has changed. Be aware that the update may come in the currently opened chat but with old content of the draft. If the user has changed the content of the draft, this update mustn't be applied
     { chat_id       :: Maybe Int                         -- ^ Chat identifier
     , draft_message :: Maybe DraftMessage.DraftMessage   -- ^ The new draft message; may be null if none
     , positions     :: Maybe [ChatPosition.ChatPosition] -- ^ The new chat positions in the chat lists
     }
-  | UpdateChatEmojiStatus -- ^ Chat emoji status has changed
+  | UpdateChatTextCompositionParameters -- ^ Default parameters for text composition with AI in a chat have changed
+    { chat_id                     :: Maybe Int                                                 -- ^ Chat identifier
+    , text_composition_parameters :: Maybe TextCompositionParameters.TextCompositionParameters -- ^ The new default parameters; may be null if none
+    }
+  | UpdateChatEmojiStatus -- ^ The emoji status of a chat has changed
     { chat_id      :: Maybe Int                     -- ^ Chat identifier
     , emoji_status :: Maybe EmojiStatus.EmojiStatus -- ^ The new chat emoji status; may be null
     }
   | UpdateChatMessageSender -- ^ The message sender that is selected to send messages in a chat has changed
     { chat_id           :: Maybe Int                         -- ^ Chat identifier
-    , message_sender_id :: Maybe MessageSender.MessageSender -- ^ New value of message_sender_id; may be null if the user can't change message sender
+    , message_sender_id :: Maybe MessageSender.MessageSender -- ^ New value of message_sender_id; may be null if the user can't change the message sender
     }
   | UpdateChatMessageAutoDeleteTime -- ^ The message auto-delete or self-destruct timer setting for a chat was changed
     { chat_id                  :: Maybe Int -- ^ Chat identifier
@@ -303,11 +308,11 @@ data Update
     }
   | UpdateChatBackground -- ^ The chat background was changed
     { chat_id    :: Maybe Int                           -- ^ Chat identifier
-    , background :: Maybe ChatBackground.ChatBackground -- ^ The new chat background; may be null if background was reset to default
+    , background :: Maybe ChatBackground.ChatBackground -- ^ The new chat background; may be null if the background was reset to the default
     }
   | UpdateChatTheme -- ^ The chat theme was changed
     { chat_id :: Maybe Int                 -- ^ Chat identifier
-    , theme   :: Maybe ChatTheme.ChatTheme -- ^ The new theme of the chat; may be null if theme was reset to default
+    , theme   :: Maybe ChatTheme.ChatTheme -- ^ The new theme of the chat; may be null if the theme was reset to the default
     }
   | UpdateChatUnreadMentionCount -- ^ The chat unread_mention_count has changed
     { chat_id              :: Maybe Int -- ^ Chat identifier
@@ -321,7 +326,7 @@ data Update
     { chat_id                :: Maybe Int -- ^ Chat identifier
     , unread_poll_vote_count :: Maybe Int -- ^ The number of messages with unread poll votes left in the chat
     }
-  | UpdateChatVideoChat -- ^ A chat video chat state has changed
+  | UpdateChatVideoChat -- ^ A chat's video chat state has changed
     { chat_id    :: Maybe Int                 -- ^ Chat identifier
     , video_chat :: Maybe VideoChat.VideoChat -- ^ New value of video_chat
     }
@@ -329,7 +334,7 @@ data Update
     { chat_id                      :: Maybe Int  -- ^ Chat identifier
     , default_disable_notification :: Maybe Bool -- ^ The new default_disable_notification value
     }
-  | UpdateChatHasProtectedContent -- ^ A chat content was allowed or restricted for saving
+  | UpdateChatHasProtectedContent -- ^ Chat content was allowed or restricted for saving
     { chat_id               :: Maybe Int  -- ^ Chat identifier
     , has_protected_content :: Maybe Bool -- ^ New value of has_protected_content
     }
@@ -341,7 +346,7 @@ data Update
     { chat_id             :: Maybe Int  -- ^ Chat identifier
     , is_marked_as_unread :: Maybe Bool -- ^ New value of is_marked_as_unread
     }
-  | UpdateChatViewAsTopics -- ^ A chat default appearance has changed
+  | UpdateChatViewAsTopics -- ^ A chat's default appearance has changed
     { chat_id        :: Maybe Int  -- ^ Chat identifier
     , view_as_topics :: Maybe Bool -- ^ New value of view_as_topics
     }
@@ -359,24 +364,24 @@ data Update
     }
   | UpdateChatFolders -- ^ The list of chat folders or a chat folder has changed
     { chat_folders            :: Maybe [ChatFolderInfo.ChatFolderInfo] -- ^ The new list of chat folders
-    , main_chat_list_position :: Maybe Int                             -- ^ Position of the main chat list among chat folders, 0-based
+    , main_chat_list_position :: Maybe Int                             -- ^ Position of the main chat list among chat folders; 0-based
     , are_tags_enabled        :: Maybe Bool                            -- ^ True, if folder tags are enabled
     }
-  | UpdateChatOnlineMemberCount -- ^ The number of online group members has changed. This update with non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed
+  | UpdateChatOnlineMemberCount -- ^ The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed
     { chat_id             :: Maybe Int -- ^ Identifier of the chat
     , online_member_count :: Maybe Int -- ^ New number of online members in the chat, or 0 if unknown
     }
   | UpdateSavedMessagesTopic -- ^ Basic information about a Saved Messages topic has changed. This update is guaranteed to come before the topic identifier is returned to the application
     { topic :: Maybe SavedMessagesTopic.SavedMessagesTopic -- ^ New data about the topic
     }
-  | UpdateSavedMessagesTopicCount -- ^ Number of Saved Messages topics has changed
+  | UpdateSavedMessagesTopicCount -- ^ The number of Saved Messages topics has changed
     { topic_count :: Maybe Int -- ^ Approximate total number of Saved Messages topics
     }
   | UpdateDirectMessagesChatTopic -- ^ Basic information about a topic in a channel direct messages chat administered by the current user has changed. This update is guaranteed to come before the topic identifier is returned to the application
     { _topic :: Maybe DirectMessagesChatTopic.DirectMessagesChatTopic -- ^ New data about the topic
     }
-  | UpdateTopicMessageCount -- ^ Number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only
-    { chat_id       :: Maybe Int                       -- ^ Identifier of the chat in topic of which the number of messages has changed
+  | UpdateTopicMessageCount -- ^ The number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only
+    { chat_id       :: Maybe Int                       -- ^ Identifier of the chat in a topic of which the number of messages has changed
     , topic_id      :: Maybe MessageTopic.MessageTopic -- ^ Identifier of the topic
     , message_count :: Maybe Int                       -- ^ Approximate number of messages in the topic
     }
@@ -427,16 +432,16 @@ data Update
     { notification_group_id         :: Maybe Int                                         -- ^ Unique notification group identifier
     , _type                         :: Maybe NotificationGroupType.NotificationGroupType -- ^ New type of the notification group
     , chat_id                       :: Maybe Int                                         -- ^ Identifier of a chat to which all notifications in the group belong
-    , notification_settings_chat_id :: Maybe Int                                         -- ^ Chat identifier, which notification settings must be applied to the added notifications
+    , notification_settings_chat_id :: Maybe Int                                         -- ^ Identifier of the chat whose notification settings must be applied to the added notifications
     , notification_sound_id         :: Maybe Int                                         -- ^ Identifier of the notification sound to be played; 0 if sound is disabled
-    , total_count                   :: Maybe Int                                         -- ^ Total number of unread notifications in the group, can be bigger than number of active notifications
+    , total_count                   :: Maybe Int                                         -- ^ Total number of unread notifications in the group; can be greater than the number of active notifications
     , added_notifications           :: Maybe [Notification.Notification]                 -- ^ List of added group notifications, sorted by notification identifier
     , removed_notification_ids      :: Maybe [Int]                                       -- ^ Identifiers of removed group notifications, sorted by notification identifier
     }
-  | UpdateActiveNotifications -- ^ Contains active notifications that were shown on previous application launches. This update is sent only if the message database is used. In that case it comes once before any updateNotification and updateNotificationGroup update
+  | UpdateActiveNotifications -- ^ Contains active notifications that were shown on previous application launches. This update is sent only if the message database is used. In that case, it comes once before any updateNotification and updateNotificationGroup updates
     { groups :: Maybe [NotificationGroup.NotificationGroup] -- ^ Lists of active notification groups
     }
-  | UpdateHavePendingNotifications -- ^ Describes whether there are some pending notification updates. Can be used to prevent application from killing, while there are some pending notifications
+  | UpdateHavePendingNotifications -- ^ Describes whether there are some pending notification updates. Can be used to prevent the application from being killed while there are some pending notifications
     { have_delayed_notifications    :: Maybe Bool -- ^ True, if there are some delayed notification updates, which will be sent soon
     , have_unreceived_notifications :: Maybe Bool -- ^ True, if there can be some yet unreceived notifications, which are being fetched from the server
     }
@@ -446,7 +451,7 @@ data Update
     , is_permanent :: Maybe Bool  -- ^ True, if the messages are permanently deleted by a user (as opposed to just becoming inaccessible)
     , from_cache   :: Maybe Bool  -- ^ True, if the messages are deleted only from the cache and can possibly be retrieved again in the future
     }
-  | UpdateChatAction -- ^ A message sender activity in the chat has changed
+  | UpdateChatAction -- ^ A message sender's activity in the chat has changed
     { chat_id   :: Maybe Int                         -- ^ Chat identifier
     , topic_id  :: Maybe MessageTopic.MessageTopic   -- ^ Identifier of the specific topic in which the action was performed; may be null if none
     , sender_id :: Maybe MessageSender.MessageSender -- ^ Identifier of a message sender performing the action
@@ -454,7 +459,7 @@ data Update
     }
   | UpdatePendingMessage -- ^ A new pending text or rich message was received in a chat with a bot. The message must be shown in the chat for at most getOption("pending_text_message_period") seconds, replace any other pending message with the same draft_id with animation, and be deleted whenever any incoming message or a pending message with another draft_id is received in the message thread
     { chat_id        :: Maybe Int                           -- ^ Chat identifier
-    , forum_topic_id :: Maybe Int                           -- ^ The forum topic identifier in which the message will be sent; 0 if none
+    , forum_topic_id :: Maybe Int                           -- ^ The identifier of the forum topic in which the message will be sent; 0 if none
     , draft_id       :: Maybe Int                           -- ^ Unique identifier of the message draft within the message thread
     , can_stop       :: Maybe Bool                          -- ^ True, if a button that calls stopPendingMessage to stop further message generation must be shown
     , keep_on_stop   :: Maybe Bool                          -- ^ True, if the pending message must not be automatically deleted when the user presses the Stop button
@@ -500,8 +505,8 @@ data Update
     { community_id        :: Maybe Int                                 -- ^ Identifier of the community
     , community_full_info :: Maybe CommunityFullInfo.CommunityFullInfo -- ^ New full information about the community
     }
-  | UpdateServiceNotification -- ^ A service notification from the server was received. Upon receiving this the application must show a popup with the content of the notification
-    { __type  :: Maybe T.Text                        -- ^ Notification type. If type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under notification; if user presses the second, all local data must be destroyed using Destroy method
+  | UpdateServiceNotification -- ^ A service notification from the server was received. Upon receiving this, the application must show a popup with the content of the notification
+    { __type  :: Maybe T.Text                        -- ^ Notification type. If the type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under the notification; if the user presses the second, all local data must be destroyed using the Destroy method
     , content :: Maybe MessageContent.MessageContent -- ^ Notification content
     }
   | UpdateNewOauthRequest -- ^ An OAuth authorization request was received
@@ -526,23 +531,23 @@ data Update
     , total_count     :: Maybe Int -- ^ Total number of files in the file download list
     , downloaded_size :: Maybe Int -- ^ Total downloaded size of files in the file download list, in bytes
     }
-  | UpdateFileAddedToDownloads -- ^ A file was added to the file download list. This update is sent only after file download list is loaded for the first time
+  | UpdateFileAddedToDownloads -- ^ A file was added to the file download list. This update is sent only after the file download list is loaded for the first time
     { file_download :: Maybe FileDownload.FileDownload                 -- ^ The added file download
-    , counts        :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ New number of being downloaded and recently downloaded files found
+    , counts        :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ New number of files being downloaded and recently downloaded files found
     }
-  | UpdateFileDownload -- ^ A file download was changed. This update is sent only after file download list is loaded for the first time
+  | UpdateFileDownload -- ^ A file download was changed. This update is sent only after the file download list is loaded for the first time
     { file_id       :: Maybe Int                                       -- ^ File identifier
     , complete_date :: Maybe Int                                       -- ^ Point in time (Unix timestamp) when the file downloading was completed; 0 if the file downloading isn't completed
     , is_paused     :: Maybe Bool                                      -- ^ True, if downloading of the file is paused
-    , counts        :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ New number of being downloaded and recently downloaded files found
+    , counts        :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ New number of files being downloaded and recently downloaded files found
     }
-  | UpdateFileRemovedFromDownloads -- ^ A file was removed from the file download list. This update is sent only after file download list is loaded for the first time
+  | UpdateFileRemovedFromDownloads -- ^ A file was removed from the file download list. This update is sent only after the file download list is loaded for the first time
     { file_id :: Maybe Int                                       -- ^ File identifier
-    , counts  :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ New number of being downloaded and recently downloaded files found
+    , counts  :: Maybe DownloadedFileCounts.DownloadedFileCounts -- ^ New number of files being downloaded and recently downloaded files found
     }
   | UpdateApplicationVerificationRequired -- ^ A request can't be completed unless application verification is performed; for official mobile applications only. The method setApplicationVerificationToken must be called once the verification is completed or failed
     { verification_id      :: Maybe Int    -- ^ Unique identifier for the verification process
-    , nonce                :: Maybe T.Text -- ^ Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android, or a unique string to compare with verify_nonce field from a push notification for iOS
+    , nonce                :: Maybe T.Text -- ^ Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android, or a unique string to compare with the verify_nonce field from a push notification for iOS
     , cloud_project_number :: Maybe Int    -- ^ Cloud project number to pass to the Play Integrity API on Android
     }
   | UpdateApplicationRecaptchaVerificationRequired -- ^ A request can't be completed unless reCAPTCHA verification is performed; for official mobile applications only. The method setApplicationVerificationToken must be called once the verification is completed or failed
@@ -550,7 +555,7 @@ data Update
     , _action          :: Maybe T.Text -- ^ The action for the check
     , recaptcha_key_id :: Maybe T.Text -- ^ Identifier of the reCAPTCHA key
     }
-  | UpdateCall -- ^ New call was created or information about a call was updated
+  | UpdateCall -- ^ A new call was created or information about a call was updated
     { call :: Maybe Call.Call -- ^ New data about a call
     }
   | UpdateGroupCall -- ^ Information about a group call was updated
@@ -560,13 +565,13 @@ data Update
     { group_call_id :: Maybe Int                                       -- ^ Identifier of the group call
     , participant   :: Maybe GroupCallParticipant.GroupCallParticipant -- ^ New data about the participant
     }
-  | UpdateGroupCallParticipants -- ^ The list of group call participants that can send and receive encrypted call data has changed; for group calls not bound to a chat only
+  | UpdateGroupCallParticipants -- ^ The list of group call participants who can send and receive encrypted call data has changed; for group calls not bound to a chat only
     { group_call_id        :: Maybe Int   -- ^ Identifier of the group call
     , participant_user_ids :: Maybe [Int] -- ^ New list of group call participant user identifiers. The identifiers may be invalid or the corresponding users may be unknown. The participants must be shown in the list of group call participants even if there is no information about them
     }
   | UpdateGroupCallVerificationState -- ^ The verification state of an encrypted group call has changed; for group calls not bound to a chat only
     { group_call_id :: Maybe Int      -- ^ Identifier of the group call
-    , generation    :: Maybe Int      -- ^ The call state generation to which the emoji corresponds. If generation is different for two users, then their emoji may be also different
+    , generation    :: Maybe Int      -- ^ The call state generation to which the emoji corresponds. If the generation is different for two users, then their emoji may also be different
     , emojis        :: Maybe [T.Text] -- ^ Group call state fingerprint represented as 4 emoji; may be empty if the state isn't verified yet
     }
   | UpdateNewGroupCallMessage -- ^ A new message was received in a group call
@@ -587,7 +592,7 @@ data Update
     { group_call_id :: Maybe Int   -- ^ Identifier of the group call
     , _message_ids  :: Maybe [Int] -- ^ Identifiers of the deleted messages
     }
-  | UpdateLiveStoryTopDonors -- ^ The list of top donors in live story group call has changed
+  | UpdateLiveStoryTopDonors -- ^ The list of top donors in the live story group call has changed
     { group_call_id :: Maybe Int                             -- ^ Identifier of the group call
     , donors        :: Maybe LiveStoryDonors.LiveStoryDonors -- ^ New list of live story donors
     }
@@ -595,7 +600,7 @@ data Update
     { call_id :: Maybe Int           -- ^ The call identifier
     , _data   :: Maybe BS.ByteString -- ^ The data
     }
-  | UpdateGiftAuctionState -- ^ State of a gift auction was updated
+  | UpdateGiftAuctionState -- ^ The state of a gift auction was updated
     { state :: Maybe GiftAuctionState.GiftAuctionState -- ^ New state of the auction
     }
   | UpdateActiveGiftAuctions -- ^ The list of auctions in which the current user participates has changed
@@ -605,13 +610,13 @@ data Update
     { setting :: Maybe UserPrivacySetting.UserPrivacySetting           -- ^ The privacy setting
     , rules   :: Maybe UserPrivacySettingRules.UserPrivacySettingRules -- ^ New privacy rules
     }
-  | UpdateUnreadMessageCount -- ^ Number of unread messages in a chat list has changed. This update is sent only if the message database is used
-    { chat_list            :: Maybe ChatList.ChatList -- ^ The chat list with changed number of unread messages
+  | UpdateUnreadMessageCount -- ^ The number of unread messages in a chat list has changed. This update is sent only if the message database is used
+    { chat_list            :: Maybe ChatList.ChatList -- ^ The chat list with a changed number of unread messages
     , unread_count         :: Maybe Int               -- ^ Total number of unread messages
     , unread_unmuted_count :: Maybe Int               -- ^ Total number of unread messages in unmuted chats
     }
-  | UpdateUnreadChatCount -- ^ Number of unread chats, i.e. with unread messages or marked as unread, has changed. This update is sent only if the message database is used
-    { chat_list                      :: Maybe ChatList.ChatList -- ^ The chat list with changed number of unread messages
+  | UpdateUnreadChatCount -- ^ The number of unread chats, i.e., with unread messages or marked as unread, has changed. This update is sent only if the message database is used
+    { chat_list                      :: Maybe ChatList.ChatList -- ^ The chat list with a changed number of unread messages
     , total_count                    :: Maybe Int               -- ^ Approximate total number of chats in the chat list
     , unread_count                   :: Maybe Int               -- ^ Total number of unread chats
     , unread_unmuted_count           :: Maybe Int               -- ^ Total number of unread unmuted chats
@@ -635,25 +640,25 @@ data Update
     , old_story_id :: Maybe Int         -- ^ The previous temporary story identifier
     }
   | UpdateStoryPostFailed -- ^ A story failed to post. If the story posting is canceled, then updateStoryDeleted will be received instead of this update
-    { story      :: Maybe Story.Story                           -- ^ The failed to post story
+    { story      :: Maybe Story.Story                           -- ^ The story that failed to post
     , _error     :: Maybe Error.Error                           -- ^ The cause of the story posting failure
     , error_type :: Maybe CanPostStoryResult.CanPostStoryResult -- ^ Type of the error; may be null if unknown
     }
   | UpdateChatActiveStories -- ^ The list of active stories posted by a specific chat has changed
     { active_stories :: Maybe ChatActiveStories.ChatActiveStories -- ^ The new list of active stories
     }
-  | UpdateStoryListChatCount -- ^ Number of chats in a story list has changed
+  | UpdateStoryListChatCount -- ^ The number of chats in a story list has changed
     { story_list :: Maybe StoryList.StoryList -- ^ The story list
     , chat_count :: Maybe Int                 -- ^ Approximate total number of chats with active stories in the list
     }
   | UpdateStoryStealthMode -- ^ Story stealth mode settings have changed
-    { active_until_date   :: Maybe Int -- ^ Point in time (Unix timestamp) until stealth mode is active; 0 if it is disabled
+    { active_until_date   :: Maybe Int -- ^ Point in time (Unix timestamp) until which stealth mode is active; 0 if it is disabled
     , cooldown_until_date :: Maybe Int -- ^ Point in time (Unix timestamp) when stealth mode can be enabled again; 0 if there is no active cooldown
     }
-  | UpdateAllowedBotUsernamePremiumSuffixes -- ^ Lists of suffixes allowed in secondary bot usernames, which can be added additionally to the main username if the bot's owner has a Telegram Premium subscription
+  | UpdateAllowedBotUsernamePremiumSuffixes -- ^ Lists of suffixes allowed in secondary bot usernames, which can be added in addition to the main username if the bot's owner has a Telegram Premium subscription
     { suffixes :: Maybe [T.Text] -- ^ The list of allowed suffixes
     }
-  | UpdateTrustedMiniAppBots -- ^ Lists of bots which Mini Apps must be allowed to read text from clipboard and must be opened without a warning
+  | UpdateTrustedMiniAppBots -- ^ Lists of bots whose Mini Apps must be allowed to read text from the clipboard and must be opened without a warning
     { bot_user_ids :: Maybe [Int] -- ^ List of user identifiers of the bots; the corresponding users may not be sent using updateUser updates and may not be accessible
     }
   | UpdateOption -- ^ An option changed its value
@@ -685,7 +690,7 @@ data Update
     { notification_sound_ids :: Maybe [Int] -- ^ The new list of identifiers of saved notification sounds
     }
   | UpdateDefaultBackground -- ^ The default background has changed
-    { for_dark_theme :: Maybe Bool                  -- ^ True, if default background for dark theme has changed
+    { for_dark_theme :: Maybe Bool                  -- ^ True, if the default background for a dark theme has changed
     , _background    :: Maybe Background.Background -- ^ The new default background; may be null
     }
   | UpdateEmojiChatThemes -- ^ The list of available emoji chat themes has changed
@@ -737,11 +742,11 @@ data Update
     { session                   :: Maybe UnconfirmedSession.UnconfirmedSession -- ^ The unconfirmed session; may be null if none
     , unconfirmed_session_count :: Maybe Int                                   -- ^ The total number of unconfirmed sessions
     }
-  | UpdateAttachmentMenuBots -- ^ The list of bots added to attachment or side menu has changed
-    { bots :: Maybe [AttachmentMenuBot.AttachmentMenuBot] -- ^ The new list of bots. The bots must not be shown on scheduled messages screen
+  | UpdateAttachmentMenuBots -- ^ The list of bots added to the attachment or side menu has changed
+    { bots :: Maybe [AttachmentMenuBot.AttachmentMenuBot] -- ^ The new list of bots. The bots must not be shown on the scheduled messages screen
     }
   | UpdateWebAppMessageSent -- ^ A message was sent by an opened Web App, so the Web App needs to be closed
-    { web_app_launch_id :: Maybe Int -- ^ Identifier of Web App launch
+    { web_app_launch_id :: Maybe Int -- ^ Identifier of the Web App launch
     }
   | UpdateActiveEmojiReactions -- ^ The list of active emoji reactions has changed
     { emojis :: Maybe [T.Text] -- ^ The new list of active emoji reactions
@@ -757,17 +762,17 @@ data Update
     { ___type :: Maybe PaidReactionType.PaidReactionType -- ^ The new type of the default paid reaction
     }
   | UpdateSavedMessagesTags -- ^ Tags used in Saved Messages or a Saved Messages topic have changed
-    { saved_messages_topic_id :: Maybe Int                                 -- ^ Identifier of Saved Messages topic which tags were changed; 0 if tags for the whole chat have changed
+    { saved_messages_topic_id :: Maybe Int                                 -- ^ Identifier of the Saved Messages topic whose tags were changed; 0 if tags for the whole chat have changed
     , tags                    :: Maybe SavedMessagesTags.SavedMessagesTags -- ^ The new tags
     }
-  | UpdateActiveLiveLocationMessages -- ^ The list of messages with active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used
+  | UpdateActiveLiveLocationMessages -- ^ The list of messages with an active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used
     { __messages :: Maybe [Message.Message] -- ^ The list of messages with active live locations
     }
   | UpdateOwnedStarCount -- ^ The number of Telegram Stars owned by the current user has changed
     { star_amount :: Maybe StarAmount.StarAmount -- ^ The new amount of owned Telegram Stars
     }
   | UpdateOwnedGramCount -- ^ The number of TON Grams owned by the current user has changed
-    { gram_amount :: Maybe Int -- ^ The new amount of owned Grams; in the smallest units of the cryptocurrency
+    { gram_amount :: Maybe Int -- ^ The new owned amount, in the smallest units of TON Grams
     }
   | UpdateTonWalletState -- ^ The state of the TON wallet of the current user has changed
     { __state :: Maybe TonWalletState.TonWalletState -- ^ The new state of the wallet
@@ -775,27 +780,27 @@ data Update
   | UpdateTonWalletGaslessTransfersInfo -- ^ The information about gasless transfers has changed
     { _info :: Maybe TonWalletGaslessTransfersInfo.TonWalletGaslessTransfersInfo -- ^ The new information about gasless transfers
     }
-  | UpdateTonWalletTonConnectSession -- ^ A session of a TON Connect has changed
+  | UpdateTonWalletTonConnectSession -- ^ A TON Connect session has changed
     { _session :: Maybe TonConnectSession.TonConnectSession -- ^ The new state of the session
     }
   | UpdateTonWalletTonConnectSessionDisconnectRequired -- ^ TON Connect sessions must be disconnected in a regular way
     { session_ids :: Maybe [Int] -- ^ Identifiers of the sessions
     }
-  | UpdateChatRevenueAmount -- ^ The revenue earned from sponsored messages in a chat has changed. If chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions
+  | UpdateChatRevenueAmount -- ^ The revenue earned from sponsored messages in a chat has changed. If the chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions
     { chat_id        :: Maybe Int                                 -- ^ Identifier of the chat
     , revenue_amount :: Maybe ChatRevenueAmount.ChatRevenueAmount -- ^ New amount of earned revenue
     }
-  | UpdateStarRevenueStatus -- ^ The Telegram Star revenue earned by a user or a chat has changed. If Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions
+  | UpdateStarRevenueStatus -- ^ The Telegram Star revenue earned by a user or a chat has changed. If the Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions
     { owner_id :: Maybe MessageSender.MessageSender         -- ^ Identifier of the owner of the Telegram Stars
     , _status  :: Maybe StarRevenueStatus.StarRevenueStatus -- ^ New Telegram Star revenue status
     }
-  | UpdateGramRevenueStatus -- ^ The TON Gram revenue earned by the current user has changed. If Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions
+  | UpdateGramRevenueStatus -- ^ The TON Gram revenue earned by the current user has changed. If the Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions
     { __status :: Maybe GramRevenueStatus.GramRevenueStatus -- ^ New Gram revenue status
     }
-  | UpdateSpeechRecognitionTrial -- ^ The parameters of speech recognition without Telegram Premium subscription have changed
-    { max_media_duration :: Maybe Int -- ^ The maximum allowed duration of media for speech recognition without Telegram Premium subscription, in seconds
+  | UpdateSpeechRecognitionTrial -- ^ The parameters of speech recognition without a Telegram Premium subscription have changed
+    { max_media_duration :: Maybe Int -- ^ The maximum allowed duration of media for speech recognition without a Telegram Premium subscription, in seconds
     , weekly_count       :: Maybe Int -- ^ The total number of allowed speech recognitions per week; 0 if none
-    , left_count         :: Maybe Int -- ^ Number of left speech recognition attempts this week
+    , left_count         :: Maybe Int -- ^ Number of remaining speech recognition attempts this week
     , next_reset_date    :: Maybe Int -- ^ Point in time (Unix timestamp) when the weekly number of tries will reset; 0 if unknown
     }
   | UpdateSpeechRecognitionInFile -- ^ Speech in an audio file was partially recognized. The final result will be returned by the corresponding recognizeSpeechInFile request
@@ -816,26 +821,26 @@ data Update
     , message_id :: Maybe Int             -- ^ Message identifier
     , sticker    :: Maybe Sticker.Sticker -- ^ The animated sticker to be played
     }
-  | UpdateAnimationSearchParameters -- ^ The parameters of animation search through getOption("animation_search_bot_username") bot have changed
+  | UpdateAnimationSearchParameters -- ^ The parameters of animation search through the getOption("animation_search_bot_username") bot have changed
     { provider :: Maybe T.Text   -- ^ Name of the animation search provider
     , emojis   :: Maybe [T.Text] -- ^ The new list of emojis suggested for searching
     }
   | UpdateTextCompositionStyles -- ^ The styles supported for text composition have changed
     { styles :: Maybe [TextCompositionStyle.TextCompositionStyle] -- ^ The new list of supported styles
     }
-  | UpdateSuggestedActions -- ^ The list of suggested to the user actions has changed
+  | UpdateSuggestedActions -- ^ The list of actions suggested to the user has changed
     { added_actions   :: Maybe [SuggestedAction.SuggestedAction] -- ^ Added suggested actions
     , removed_actions :: Maybe [SuggestedAction.SuggestedAction] -- ^ Removed suggested actions
     }
-  | UpdateSpeedLimitNotification -- ^ Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium. The notification can be postponed until a file being downloaded or uploaded is visible to the user. Use getOption("premium_download_speedup") or getOption("premium_upload_speedup") to get expected speedup after subscription to Telegram Premium
+  | UpdateSpeedLimitNotification -- ^ Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium. The notification can be postponed until a file being downloaded or uploaded is visible to the user. Use getOption("premium_download_speedup") or getOption("premium_upload_speedup") to get the expected speedup after subscription to Telegram Premium
     { is_upload :: Maybe Bool -- ^ True, if upload speed was limited; false, if download speed was limited
     }
-  | UpdateContactCloseBirthdays -- ^ The list of contacts that had birthdays recently or will have birthday soon has changed
-    { close_birthday_users :: Maybe [CloseBirthdayUser.CloseBirthdayUser] -- ^ List of contact users with close birthday
+  | UpdateContactCloseBirthdays -- ^ The list of contacts who had birthdays recently or will have a birthday soon has changed
+    { close_birthday_users :: Maybe [CloseBirthdayUser.CloseBirthdayUser] -- ^ List of contact users with close birthdays
     }
   | UpdateAutosaveSettings -- ^ Autosave settings for some type of chats were updated
     { _scope    :: Maybe AutosaveSettingsScope.AutosaveSettingsScope -- ^ Type of chats for which autosave settings were updated
-    , _settings :: Maybe ScopeAutosaveSettings.ScopeAutosaveSettings -- ^ The new autosave settings; may be null if the settings are reset to default
+    , _settings :: Maybe ScopeAutosaveSettings.ScopeAutosaveSettings -- ^ The new autosave settings; may be null if the settings are reset to the default
     }
   | UpdateBusinessConnection -- ^ A business connection has changed; for bots only
     { connection :: Maybe BusinessConnection.BusinessConnection -- ^ New data about the connection
@@ -927,7 +932,7 @@ data Update
     , widget_id      :: Maybe Int                             -- ^ Identifier of the shared widget from which the query originated
     , wallet_card    :: Maybe TonWalletCard.TonWalletCard     -- ^ TON wallet card of the user who sent the query; may be null if none
     }
-  | UpdateNewShippingQuery -- ^ A new incoming shipping query; for bots only. Only for invoices with flexible price
+  | UpdateNewShippingQuery -- ^ A new incoming shipping query; for bots only. Only for invoices with a flexible price
     { _id              :: Maybe Int             -- ^ Unique query identifier
     , sender_user_id   :: Maybe Int             -- ^ Identifier of the user who sent the query
     , invoice_payload  :: Maybe T.Text          -- ^ Invoice payload
@@ -950,7 +955,7 @@ data Update
     , __data  :: Maybe T.Text -- ^ JSON-serialized query data
     , timeout :: Maybe Int    -- ^ Query timeout
     }
-  | UpdateUserSubscription -- ^ Subscription of a user to the bot was changed; for bots only
+  | UpdateUserSubscription -- ^ The subscription of a user to the bot was changed; for bots only
     { user_id           :: Maybe Int    -- ^ Identifier of the user
     , _payload          :: Maybe T.Text -- ^ Bot-specified subscription invoice payload
     , is_canceled       :: Maybe Bool   -- ^ True, if the subscription was canceled
@@ -963,8 +968,8 @@ data Update
   | UpdatePollAnswer -- ^ A user changed the answer to a poll; for bots only
     { poll_id          :: Maybe Int                         -- ^ Unique poll identifier
     , voter_id         :: Maybe MessageSender.MessageSender -- ^ Identifier of the message sender that changed the answer to the poll
-    , option_ids       :: Maybe [T.Text]                    -- ^ Unique identifiers of answer options, that were chosen by the user
-    , option_positions :: Maybe [Int]                       -- ^ 0-based identifiers of answer options, that were chosen by the user
+    , option_ids       :: Maybe [T.Text]                    -- ^ Unique identifiers of answer options that were chosen by the user
+    , option_positions :: Maybe [Int]                       -- ^ 0-based identifiers of answer options that were chosen by the user
     }
   | UpdateManagedBot -- ^ A bot that can be managed by the current bot was created or updated; for bots only
     { user_id     :: Maybe Int -- ^ Identifier of the user who created the bot
@@ -972,9 +977,9 @@ data Update
     }
   | UpdateChatMember -- ^ User rights changed in a chat; for bots only
     { chat_id                     :: Maybe Int                           -- ^ Chat identifier
-    , actor_user_id               :: Maybe Int                           -- ^ Identifier of the user, changing the rights
+    , actor_user_id               :: Maybe Int                           -- ^ Identifier of the user changing the rights
     , date                        :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the user rights were changed
-    , invite_link                 :: Maybe ChatInviteLink.ChatInviteLink -- ^ If user has joined the chat using an invite link, the invite link; may be null
+    , invite_link                 :: Maybe ChatInviteLink.ChatInviteLink -- ^ If the user has joined the chat using an invite link, the invite link; may be null
     , via_join_request            :: Maybe Bool                          -- ^ True, if the user has joined the chat after sending a join request and being approved by an administrator
     , via_chat_folder_invite_link :: Maybe Bool                          -- ^ True, if the user has joined the chat using an invite link for a chat folder
     , old_chat_member             :: Maybe ChatMember.ChatMember         -- ^ Previous chat member
@@ -984,14 +989,14 @@ data Update
     { chat_id      :: Maybe Int                             -- ^ Chat identifier
     , request      :: Maybe ChatJoinRequest.ChatJoinRequest -- ^ Join request
     , user_chat_id :: Maybe Int                             -- ^ Chat identifier of the private chat with the user
-    , invite_link  :: Maybe ChatInviteLink.ChatInviteLink   -- ^ The invite link, which was used to send join request; may be null
+    , invite_link  :: Maybe ChatInviteLink.ChatInviteLink   -- ^ The invite link that was used to send the join request; may be null
     , query_id     :: Maybe Int                             -- ^ Identifier of the join request query, which can be used in answerChatJoinRequestQuery; 0 if none
     }
   | UpdateChatBoost -- ^ A chat boost has changed; for bots only
     { chat_id :: Maybe Int                 -- ^ Chat identifier
     , boost   :: Maybe ChatBoost.ChatBoost -- ^ New information about the boost
     }
-  | UpdateMessageReaction -- ^ User changed its reactions on a message with public reactions; for bots only
+  | UpdateMessageReaction -- ^ A user changed their reactions on a message with public reactions; for bots only
     { chat_id            :: Maybe Int                         -- ^ Chat identifier
     , message_id         :: Maybe Int                         -- ^ Message identifier
     , actor_id           :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or chat that changed reactions
@@ -1344,6 +1349,15 @@ instance I.ShortShow Update where
         [ "chat_id"       `I.p` chat_id_
         , "draft_message" `I.p` draft_message_
         , "positions"     `I.p` positions_
+        ]
+  shortShow UpdateChatTextCompositionParameters
+    { chat_id                     = chat_id_
+    , text_composition_parameters = text_composition_parameters_
+    }
+      = "UpdateChatTextCompositionParameters"
+        ++ I.cc
+        [ "chat_id"                     `I.p` chat_id_
+        , "text_composition_parameters" `I.p` text_composition_parameters_
         ]
   shortShow UpdateChatEmojiStatus
     { chat_id      = chat_id_
@@ -3016,6 +3030,7 @@ instance AT.FromJSON Update where
       "updateChatBusinessBotManageBar"                     -> parseUpdateChatBusinessBotManageBar v
       "updateChatAvailableReactions"                       -> parseUpdateChatAvailableReactions v
       "updateChatDraftMessage"                             -> parseUpdateChatDraftMessage v
+      "updateChatTextCompositionParameters"                -> parseUpdateChatTextCompositionParameters v
       "updateChatEmojiStatus"                              -> parseUpdateChatEmojiStatus v
       "updateChatMessageSender"                            -> parseUpdateChatMessageSender v
       "updateChatMessageAutoDeleteTime"                    -> parseUpdateChatMessageAutoDeleteTime v
@@ -3486,6 +3501,14 @@ instance AT.FromJSON Update where
           { chat_id       = chat_id_
           , draft_message = draft_message_
           , positions     = positions_
+          }
+      parseUpdateChatTextCompositionParameters :: A.Value -> AT.Parser Update
+      parseUpdateChatTextCompositionParameters = A.withObject "UpdateChatTextCompositionParameters" $ \o -> do
+        chat_id_                     <- o A..:?  "chat_id"
+        text_composition_parameters_ <- o A..:?  "text_composition_parameters"
+        pure $ UpdateChatTextCompositionParameters
+          { chat_id                     = chat_id_
+          , text_composition_parameters = text_composition_parameters_
           }
       parseUpdateChatEmojiStatus :: A.Value -> AT.Parser Update
       parseUpdateChatEmojiStatus = A.withObject "UpdateChatEmojiStatus" $ \o -> do

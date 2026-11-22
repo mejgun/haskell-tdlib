@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data ReadAllForumTopicPollVotes
   = ReadAllForumTopicPollVotes
     { chat_id        :: Maybe Int -- ^ Chat identifier
-    , forum_topic_id :: Maybe Int -- ^ Forum topic identifier in which poll votes are marked as read
+    , forum_topic_id :: Maybe Int -- ^ Identifier of the forum topic in which poll votes are marked as read
     }
   deriving (Eq, Show)
 

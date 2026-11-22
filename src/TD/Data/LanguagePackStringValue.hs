@@ -11,7 +11,7 @@ data LanguagePackStringValue
   = LanguagePackStringValueOrdinary -- ^ An ordinary language pack string
     { value :: Maybe T.Text -- ^ String value
     }
-  | LanguagePackStringValuePluralized -- ^ A language pack string which has different forms based on the number of some object it mentions. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information
+  | LanguagePackStringValuePluralized -- ^ A language pack string that has different forms based on the number of some object it mentions. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information
     { zero_value  :: Maybe T.Text -- ^ Value for zero objects
     , one_value   :: Maybe T.Text -- ^ Value for one object
     , two_value   :: Maybe T.Text -- ^ Value for two objects
@@ -19,7 +19,7 @@ data LanguagePackStringValue
     , many_value  :: Maybe T.Text -- ^ Value for many objects
     , other_value :: Maybe T.Text -- ^ Default value
     }
-  | LanguagePackStringValueDeleted -- ^ A deleted language pack string, the value must be taken from the built-in English language pack
+  | LanguagePackStringValueDeleted -- ^ A deleted language pack string; the value must be taken from the built-in English language pack
   deriving (Eq, Show)
 
 instance I.ShortShow LanguagePackStringValue where

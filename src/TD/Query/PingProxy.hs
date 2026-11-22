@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.Proxy as Proxy
 
--- | Computes time needed to receive a response from a Telegram server through a proxy. Can be called before authorization. Returns 'TD.Data.Seconds.Seconds'
+-- | Computes the time needed to receive a response from a Telegram server through a proxy. Can be called before authorization. Returns 'TD.Data.Seconds.Seconds'
 data PingProxy
   = PingProxy
     { proxy :: Maybe Proxy.Proxy -- ^ The proxy to test; pass null to ping a Telegram server without a proxy

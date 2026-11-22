@@ -23,7 +23,7 @@ data Session
     , device_model            :: Maybe T.Text                              -- ^ Model of the device the application has been run or is running on, as provided by the application
     , platform                :: Maybe T.Text                              -- ^ Operating system the application has been run or is running on, as provided by the application
     , system_version          :: Maybe T.Text                              -- ^ Version of the operating system the application has been run or is running on, as provided by the application
-    , log_in_date             :: Maybe Int                                 -- ^ Point in time (Unix timestamp) when the user has logged in
+    , log_in_date             :: Maybe Int                                 -- ^ Point in time (Unix timestamp) when the user logged in
     , last_active_date        :: Maybe Int                                 -- ^ Point in time (Unix timestamp) when the session was last used
     , ip_address              :: Maybe T.Text                              -- ^ IP address from which the session was created, in human-readable format
     , location                :: Maybe T.Text                              -- ^ A human-readable description of the location from which the session was created, based on the IP address

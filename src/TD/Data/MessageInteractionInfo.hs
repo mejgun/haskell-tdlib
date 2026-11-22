@@ -11,7 +11,7 @@ data MessageInteractionInfo
   = MessageInteractionInfo -- ^ Contains information about interactions with a message
     { view_count    :: Maybe Int                               -- ^ Number of times the message was viewed
     , forward_count :: Maybe Int                               -- ^ Number of times the message was forwarded
-    , reply_info    :: Maybe MessageReplyInfo.MessageReplyInfo -- ^ Information about direct or indirect replies to the message; may be null. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages, which are not replies itself
+    , reply_info    :: Maybe MessageReplyInfo.MessageReplyInfo -- ^ Information about direct or indirect replies to the message; may be null. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages that are not replies themselves
     , reactions     :: Maybe MessageReactions.MessageReactions -- ^ The list of reactions or tags added to the message; may be null
     }
   deriving (Eq, Show)

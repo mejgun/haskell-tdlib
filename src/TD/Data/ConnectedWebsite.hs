@@ -7,14 +7,14 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
 data ConnectedWebsite
-  = ConnectedWebsite -- ^ Contains information about one website the current user is logged in with Telegram
+  = ConnectedWebsite -- ^ Contains information about one website the current user is logged in to with Telegram
     { _id              :: Maybe Int    -- ^ Website identifier
     , domain_name      :: Maybe T.Text -- ^ The domain name of the website
     , bot_user_id      :: Maybe Int    -- ^ User identifier of a bot linked with the website
     , browser          :: Maybe T.Text -- ^ The version of a browser used to log in
     , platform         :: Maybe T.Text -- ^ Operating system the browser is running on
     , log_in_date      :: Maybe Int    -- ^ Point in time (Unix timestamp) when the user was logged in
-    , last_active_date :: Maybe Int    -- ^ Point in time (Unix timestamp) when obtained authorization was last used
+    , last_active_date :: Maybe Int    -- ^ Point in time (Unix timestamp) when the obtained authorization was last used
     , ip_address       :: Maybe T.Text -- ^ IP address from which the user was logged in, in human-readable format
     , location         :: Maybe T.Text -- ^ Human-readable description of a country and a region from which the user was logged in, based on the IP address
     }

@@ -15,7 +15,7 @@ data EditInlineMessageText
   = EditInlineMessageText
     { inline_message_id     :: Maybe T.Text                                  -- ^ Inline message identifier
     , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ The new message reply markup; pass null if none
-    , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ New text content of the message. Must be of type inputMessageText or inputMessageRichMessage; file upload isn't supported
+    , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage; file upload isn't supported
     }
   deriving (Eq, Show)
 

@@ -14,7 +14,7 @@ import qualified TD.Data.InputSticker as InputSticker
 import qualified TD.Data.Venue as Venue
 import qualified TD.Data.InputVideo as InputVideo
 
--- | The content of a poll media to send
+-- | The content of poll media to send
 data InputPollMedia
   = InputPollMediaAnimation -- ^ An animation
     { animation :: Maybe InputAnimation.InputAnimation -- ^ The animation to be sent

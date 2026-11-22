@@ -12,10 +12,10 @@ data ProxyType
     { username :: Maybe T.Text -- ^ Username for logging in; may be empty
     , password :: Maybe T.Text -- ^ Password for logging in; may be empty
     }
-  | ProxyTypeHttp -- ^ A HTTP transparent proxy server
+  | ProxyTypeHttp -- ^ An HTTP transparent proxy server
     { username  :: Maybe T.Text -- ^ Username for logging in; may be empty
     , password  :: Maybe T.Text -- ^ Password for logging in; may be empty
-    , http_only :: Maybe Bool   -- ^ Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via HTTP CONNECT method
+    , http_only :: Maybe Bool   -- ^ Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via the HTTP CONNECT method
     }
   | ProxyTypeMtproto -- ^ An MTProto proxy server
     { secret :: Maybe T.Text -- ^ The proxy's secret in hexadecimal encoding

@@ -12,7 +12,7 @@ data Usernames
     , disabled_usernames    :: Maybe [T.Text] -- ^ List of currently disabled usernames; the username can be activated with toggleUsernameIsActive, toggleBotUsernameIsActive, or toggleSupergroupUsernameIsActive
     , editable_username     :: Maybe T.Text   -- ^ Active or disabled username, which may be changed with setUsername or setSupergroupUsername
     , collectible_usernames :: Maybe [T.Text] -- ^ Collectible usernames that were purchased at https://fragment.com and can be passed to getCollectibleItemInfo for more details
-    , secondary_username    :: Maybe T.Text   -- ^ Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive; use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then Telegram Premium subscription is required to re-enable it
+    , secondary_username    :: Maybe T.Text   -- ^ Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive; use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it
     }
   deriving (Eq, Show)
 

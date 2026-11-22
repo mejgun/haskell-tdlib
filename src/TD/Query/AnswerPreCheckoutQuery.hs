@@ -12,7 +12,7 @@ import qualified Data.Text as T
 data AnswerPreCheckoutQuery
   = AnswerPreCheckoutQuery
     { pre_checkout_query_id :: Maybe Int    -- ^ Identifier of the pre-checkout query
-    , error_message         :: Maybe T.Text -- ^ An error message, empty on success
+    , error_message         :: Maybe T.Text -- ^ An error message; empty on success
     }
   deriving (Eq, Show)
 

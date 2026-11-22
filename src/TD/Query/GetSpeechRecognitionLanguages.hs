@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns 1-3 most probable languages of speech in voice notes. Returns 'TD.Data.SpeechRecognitionLanguages.SpeechRecognitionLanguages'
+-- | Returns the 1-3 most probable languages of speech in voice notes. Returns 'TD.Data.SpeechRecognitionLanguages.SpeechRecognitionLanguages'
 data GetSpeechRecognitionLanguages
   = GetSpeechRecognitionLanguages
     { chat_id :: Maybe Int -- ^ Identifier of the chat; pass 0 if none

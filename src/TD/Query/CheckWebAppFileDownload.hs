@@ -8,10 +8,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Checks whether a file can be downloaded and saved locally by Web App request. Returns 'TD.Data.Ok.Ok'
+-- | Checks whether a file can be downloaded and saved locally by a Web App request. Returns 'TD.Data.Ok.Ok'
 data CheckWebAppFileDownload
   = CheckWebAppFileDownload
-    { bot_user_id :: Maybe Int    -- ^ Identifier of the bot, providing the Web App
+    { bot_user_id :: Maybe Int    -- ^ Identifier of the bot providing the Web App
     , file_name   :: Maybe T.Text -- ^ Name of the file
     , url         :: Maybe T.Text -- ^ URL of the file
     }

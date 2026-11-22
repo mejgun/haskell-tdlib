@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 -- | Deletes all messages in a Saved Messages topic. Returns 'TD.Data.Ok.Ok'
 data DeleteSavedMessagesTopicHistory
   = DeleteSavedMessagesTopicHistory
-    { saved_messages_topic_id :: Maybe Int -- ^ Identifier of Saved Messages topic which messages will be deleted
+    { saved_messages_topic_id :: Maybe Int -- ^ Identifier of the Saved Messages topic whose messages will be deleted
     }
   deriving (Eq, Show)
 

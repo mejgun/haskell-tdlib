@@ -13,7 +13,7 @@ data RegisterUser
   = RegisterUser
     { first_name           :: Maybe T.Text -- ^ The first name of the user; 1-64 characters
     , last_name            :: Maybe T.Text -- ^ The last name of the user; 0-64 characters
-    , disable_notification :: Maybe Bool   -- ^ Pass true to disable notification about the current user joining Telegram for other users that added them to contact list
+    , disable_notification :: Maybe Bool   -- ^ Pass true to disable notification about the current user joining Telegram for other users who added them to the contact list
     }
   deriving (Eq, Show)
 

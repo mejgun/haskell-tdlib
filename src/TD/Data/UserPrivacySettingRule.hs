@@ -10,21 +10,21 @@ data UserPrivacySettingRule
   = UserPrivacySettingRuleAllowAll -- ^ A rule to allow all users to do something
   | UserPrivacySettingRuleAllowContacts -- ^ A rule to allow all contacts of the user to do something
   | UserPrivacySettingRuleAllowBots -- ^ A rule to allow all bots to do something
-  | UserPrivacySettingRuleAllowPremiumUsers -- ^ A rule to allow all Premium Users to do something; currently, allowed only for userPrivacySettingAllowChatInvites
+  | UserPrivacySettingRuleAllowPremiumUsers -- ^ A rule to allow all Premium users to do something; currently, allowed only for userPrivacySettingAllowChatInvites
   | UserPrivacySettingRuleAllowUsers -- ^ A rule to allow certain specified users to do something
-    { user_ids :: Maybe [Int] -- ^ The user identifiers, total number of users in all rules must not exceed 1000
+    { user_ids :: Maybe [Int] -- ^ The user identifiers; the total number of users in all rules must not exceed 1000
     }
   | UserPrivacySettingRuleAllowChatMembers -- ^ A rule to allow all members of certain specified basic groups and supergroups to do something
-    { chat_ids :: Maybe [Int] -- ^ The chat identifiers, total number of chats in all rules must not exceed 20
+    { chat_ids :: Maybe [Int] -- ^ The chat identifiers; the total number of chats in all rules must not exceed 20
     }
   | UserPrivacySettingRuleRestrictAll -- ^ A rule to restrict all users from doing something
   | UserPrivacySettingRuleRestrictContacts -- ^ A rule to restrict all contacts of the user from doing something
   | UserPrivacySettingRuleRestrictBots -- ^ A rule to restrict all bots from doing something
   | UserPrivacySettingRuleRestrictUsers -- ^ A rule to restrict all specified users from doing something
-    { user_ids :: Maybe [Int] -- ^ The user identifiers, total number of users in all rules must not exceed 1000
+    { user_ids :: Maybe [Int] -- ^ The user identifiers; the total number of users in all rules must not exceed 1000
     }
   | UserPrivacySettingRuleRestrictChatMembers -- ^ A rule to restrict all members of specified basic groups and supergroups from doing something
-    { chat_ids :: Maybe [Int] -- ^ The chat identifiers, total number of chats in all rules must not exceed 20
+    { chat_ids :: Maybe [Int] -- ^ The chat identifiers; the total number of chats in all rules must not exceed 20
     }
   deriving (Eq, Show)
 

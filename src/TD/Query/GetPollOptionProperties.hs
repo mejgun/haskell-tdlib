@@ -13,7 +13,7 @@ data GetPollOptionProperties
   = GetPollOptionProperties
     { chat_id        :: Maybe Int    -- ^ Chat identifier
     , message_id     :: Maybe Int    -- ^ Identifier of the message
-    , poll_option_id :: Maybe T.Text -- ^ Unique identifier of the answer option, which properties will be returned
+    , poll_option_id :: Maybe T.Text -- ^ Unique identifier of the answer option whose properties will be returned
     }
   deriving (Eq, Show)
 

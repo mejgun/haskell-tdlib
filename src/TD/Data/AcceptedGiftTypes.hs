@@ -13,7 +13,7 @@ data AcceptedGiftTypes
     , limited_gifts        :: Maybe Bool -- ^ True, if limited regular gifts are accepted
     , upgraded_gifts       :: Maybe Bool -- ^ True, if upgraded gifts and regular gifts that can be upgraded for free are accepted
     , gifts_from_channels  :: Maybe Bool -- ^ True, if gifts from channels are accepted subject to other restrictions
-    , premium_subscription :: Maybe Bool -- ^ True, if Telegram Premium subscription is accepted
+    , premium_subscription :: Maybe Bool -- ^ True, if a Telegram Premium subscription is accepted
     }
   deriving (Eq, Show)
 

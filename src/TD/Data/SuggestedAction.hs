@@ -9,37 +9,37 @@ import qualified TD.Data.FormattedText as FormattedText
 
 -- | Describes an action suggested to the current user
 data SuggestedAction
-  = SuggestedActionEnableArchiveAndMuteNewChats -- ^ Suggests the user to enable archive_and_mute_new_chats_from_unknown_users setting in archiveChatListSettings
-  | SuggestedActionCheckPassword -- ^ Suggests the user to check whether they still remember their 2-step verification password
-  | SuggestedActionCheckPhoneNumber -- ^ Suggests the user to check whether authorization phone number is correct and change the phone number if it is inaccessible
-  | SuggestedActionViewChecksHint -- ^ Suggests the user to view a hint about the meaning of one and two check marks on sent messages
-  | SuggestedActionViewFirstTonWalletTransferHint -- ^ Suggests the user to view a hint about receiving of the first TON wallet transfer
-  | SuggestedActionConvertToBroadcastGroup -- ^ Suggests the user to convert specified supergroup to a broadcast group
+  = SuggestedActionEnableArchiveAndMuteNewChats -- ^ Suggests that the user enable the archive_and_mute_new_chats_from_unknown_users setting in archiveChatListSettings
+  | SuggestedActionCheckPassword -- ^ Suggests that the user check whether they still remember their 2-step verification password
+  | SuggestedActionCheckPhoneNumber -- ^ Suggests that the user check whether the authorization phone number is correct and change the phone number if it is inaccessible
+  | SuggestedActionViewChecksHint -- ^ Suggests that the user view a hint about the meaning of one and two check marks on sent messages
+  | SuggestedActionViewFirstTonWalletTransferHint -- ^ Suggests that the user view a hint about receiving the first TON wallet transfer
+  | SuggestedActionConvertToBroadcastGroup -- ^ Suggests that the user convert the specified supergroup to a broadcast group
     { supergroup_id :: Maybe Int -- ^ Supergroup identifier
     }
-  | SuggestedActionSetPassword -- ^ Suggests the user to set a 2-step verification password to be able to log in again
-    { authorization_delay :: Maybe Int -- ^ The number of days to pass between consecutive authorizations if the user declines to set password; if 0, then the user is advised to set the password for security reasons
+  | SuggestedActionSetPassword -- ^ Suggests that the user set a 2-step verification password to be able to log in again
+    { authorization_delay :: Maybe Int -- ^ The number of days to pass between consecutive authorizations if the user declines to set a password; if 0, then the user is advised to set the password for security reasons
     }
-  | SuggestedActionUpgradePremium -- ^ Suggests the user to upgrade the Premium subscription from monthly payments to annual payments
-  | SuggestedActionRestorePremium -- ^ Suggests the user to restore a recently expired Premium subscription
-  | SuggestedActionSubscribeToAnnualPremium -- ^ Suggests the user to subscribe to the Premium subscription with annual payments
-  | SuggestedActionGiftPremiumForChristmas -- ^ Suggests the user to gift Telegram Premium to friends for Christmas
-  | SuggestedActionSetBirthdate -- ^ Suggests the user to set birthdate
-  | SuggestedActionSetProfilePhoto -- ^ Suggests the user to set profile photo
-  | SuggestedActionExtendPremium -- ^ Suggests the user to extend their expiring Telegram Premium subscription
-    { manage_premium_subscription_url :: Maybe T.Text -- ^ A URL for managing Telegram Premium subscription
+  | SuggestedActionUpgradePremium -- ^ Suggests that the user upgrade the Premium subscription from monthly payments to annual payments
+  | SuggestedActionRestorePremium -- ^ Suggests that the user restore a recently expired Premium subscription
+  | SuggestedActionSubscribeToAnnualPremium -- ^ Suggests that the user subscribe to the Premium subscription with annual payments
+  | SuggestedActionGiftPremiumForChristmas -- ^ Suggests that the user gift Telegram Premium to friends for Christmas
+  | SuggestedActionSetBirthdate -- ^ Suggests that the user set their birthdate
+  | SuggestedActionSetProfilePhoto -- ^ Suggests that the user set a profile photo
+  | SuggestedActionExtendPremium -- ^ Suggests that the user extend their expiring Telegram Premium subscription
+    { manage_premium_subscription_url :: Maybe T.Text -- ^ A URL for managing the Telegram Premium subscription
     }
-  | SuggestedActionExtendStarSubscriptions -- ^ Suggests the user to extend their expiring Telegram Star subscriptions. Call getStarSubscriptions with only_expiring == true to get the number of expiring subscriptions and the number of required to buy Telegram Stars
+  | SuggestedActionExtendStarSubscriptions -- ^ Suggests that the user extend their expiring Telegram Star subscriptions. Call getStarSubscriptions with only_expiring == true to get the number of expiring subscriptions and the number of Telegram Stars that must be bought
   | SuggestedActionCustom -- ^ A custom suggestion to be shown at the top of the chat list
     { name        :: Maybe T.Text                      -- ^ Unique name of the suggestion
     , title       :: Maybe FormattedText.FormattedText -- ^ Title of the suggestion
     , description :: Maybe FormattedText.FormattedText -- ^ Description of the suggestion
     , url         :: Maybe T.Text                      -- ^ The link to open when the suggestion is clicked
     }
-  | SuggestedActionSetLoginEmailAddress -- ^ Suggests the user to add login email address. Call isLoginEmailAddressRequired, and then setLoginEmailAddress or checkLoginEmailAddressCode to change the login email address
+  | SuggestedActionSetLoginEmailAddress -- ^ Suggests that the user add a login email address. Call isLoginEmailAddressRequired, and then setLoginEmailAddress or checkLoginEmailAddressCode to change the login email address
     { can_be_hidden :: Maybe Bool -- ^ True, if the suggested action can be hidden using hideSuggestedAction. Otherwise, the user must not be able to use the application without setting up the email address
     }
-  | SuggestedActionAddLoginPasskey -- ^ Suggests the user to add a passkey for login using addLoginPasskey
+  | SuggestedActionAddLoginPasskey -- ^ Suggests that the user add a passkey for login using addLoginPasskey
   deriving (Eq, Show)
 
 instance I.ShortShow SuggestedAction where

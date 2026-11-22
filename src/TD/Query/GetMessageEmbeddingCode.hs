@@ -7,12 +7,12 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns an HTML code for embedding the message. Available only if messageProperties.can_get_embedding_code. Returns 'TD.Data.Text.Text'
+-- | Returns HTML code for embedding the message. Available only if messageProperties.can_get_embedding_code. Returns 'TD.Data.Text.Text'
 data GetMessageEmbeddingCode
   = GetMessageEmbeddingCode
     { chat_id    :: Maybe Int  -- ^ Identifier of the chat to which the message belongs
     , message_id :: Maybe Int  -- ^ Identifier of the message
-    , for_album  :: Maybe Bool -- ^ Pass true to return an HTML code for embedding of the whole media album
+    , for_album  :: Maybe Bool -- ^ Pass true to return HTML code for embedding the whole media album
     }
   deriving (Eq, Show)
 

@@ -9,7 +9,7 @@ import qualified TD.Data.StarSubscriptionPricing as StarSubscriptionPricing
 import qualified TD.Data.StarSubscriptionType as StarSubscriptionType
 
 data StarSubscription
-  = StarSubscription -- ^ Contains information about subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars
+  = StarSubscription -- ^ Contains information about a subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars
     { _id             :: Maybe T.Text                                          -- ^ Unique identifier of the subscription
     , chat_id         :: Maybe Int                                             -- ^ Identifier of the chat that is subscribed
     , expiration_date :: Maybe Int                                             -- ^ Point in time (Unix timestamp) when the subscription will expire or expired

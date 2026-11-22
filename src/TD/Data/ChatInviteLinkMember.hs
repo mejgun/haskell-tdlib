@@ -8,11 +8,11 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data ChatInviteLinkMember
-  = ChatInviteLinkMember -- ^ Describes a chat member joined a chat via an invite link
+  = ChatInviteLinkMember -- ^ Describes a chat member who joined a chat via an invite link
     { user_id                     :: Maybe Int  -- ^ User identifier
     , joined_chat_date            :: Maybe Int  -- ^ Point in time (Unix timestamp) when the user joined the chat
     , via_chat_folder_invite_link :: Maybe Bool -- ^ True, if the user has joined the chat using an invite link for a chat folder
-    , approver_user_id            :: Maybe Int  -- ^ User identifier of the chat administrator, approved user join request
+    , approver_user_id            :: Maybe Int  -- ^ User identifier of the chat administrator who approved the user join request
     }
   deriving (Eq, Show)
 

@@ -7,9 +7,9 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StoryOrigin as StoryOrigin
 
 data StoryRepostInfo
-  = StoryRepostInfo -- ^ Contains information about original story that was reposted
+  = StoryRepostInfo -- ^ Contains information about the original story that was reposted
     { origin              :: Maybe StoryOrigin.StoryOrigin -- ^ Origin of the story that was reposted
-    , is_content_modified :: Maybe Bool                    -- ^ True, if story content was modified during reposting; otherwise, story wasn't modified
+    , is_content_modified :: Maybe Bool                    -- ^ True, if the story content was modified during reposting; otherwise, the story wasn't modified
     }
   deriving (Eq, Show)
 

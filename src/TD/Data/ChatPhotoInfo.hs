@@ -14,8 +14,8 @@ data ChatPhotoInfo
     { small         :: Maybe File.File                   -- ^ A small (160x160) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed
     , big           :: Maybe File.File                   -- ^ A big (640x640) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed
     , minithumbnail :: Maybe Minithumbnail.Minithumbnail -- ^ Chat photo minithumbnail; may be null
-    , has_animation :: Maybe Bool                        -- ^ True, if the photo has animated variant
-    , is_personal   :: Maybe Bool                        -- ^ True, if the photo is visible only for the current user
+    , has_animation :: Maybe Bool                        -- ^ True, if the photo has an animated variant
+    , is_personal   :: Maybe Bool                        -- ^ True, if the photo is visible only to the current user
     }
   deriving (Eq, Show)
 

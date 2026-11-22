@@ -23,7 +23,7 @@ import qualified TD.Data.PageBlockHorizontalAlignment as PageBlockHorizontalAlig
 data InputPageBlock
   = InputPageBlockSectionHeading -- ^ A section heading
     { text :: Maybe RichText.RichText -- ^ Text of the section heading
-    , size :: Maybe Int               -- ^ Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+    , size :: Maybe Int               -- ^ Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest
     }
   | InputPageBlockParagraph -- ^ A text paragraph
     { text :: Maybe RichText.RichText -- ^ Paragraph text
@@ -53,7 +53,7 @@ data InputPageBlock
     , credit :: Maybe RichText.RichText -- ^ Quote credit; pass null if none
     }
   | InputPageBlockExpandableBlockQuote -- ^ An expandable block quote
-    { text   :: Maybe RichText.RichText -- ^ Quote text
+    { blocks :: Maybe [InputPageBlock]  -- ^ Quote blocks
     , credit :: Maybe RichText.RichText -- ^ Quote credit; pass null if none
     }
   | InputPageBlockPullQuote -- ^ A pull quote
@@ -193,12 +193,12 @@ instance I.ShortShow InputPageBlock where
         , "credit" `I.p` credit_
         ]
   shortShow InputPageBlockExpandableBlockQuote
-    { text   = text_
+    { blocks = blocks_
     , credit = credit_
     }
       = "InputPageBlockExpandableBlockQuote"
         ++ I.cc
-        [ "text"   `I.p` text_
+        [ "blocks" `I.p` blocks_
         , "credit" `I.p` credit_
         ]
   shortShow InputPageBlockPullQuote
@@ -433,10 +433,10 @@ instance AT.FromJSON InputPageBlock where
           }
       parseInputPageBlockExpandableBlockQuote :: A.Value -> AT.Parser InputPageBlock
       parseInputPageBlockExpandableBlockQuote = A.withObject "InputPageBlockExpandableBlockQuote" $ \o -> do
-        text_   <- o A..:?  "text"
+        blocks_ <- o A..:?  "blocks"
         credit_ <- o A..:?  "credit"
         pure $ InputPageBlockExpandableBlockQuote
-          { text   = text_
+          { blocks = blocks_
           , credit = credit_
           }
       parseInputPageBlockPullQuote :: A.Value -> AT.Parser InputPageBlock
@@ -640,12 +640,12 @@ instance AT.ToJSON InputPageBlock where
         , "credit" A..= credit_
         ]
   toJSON InputPageBlockExpandableBlockQuote
-    { text   = text_
+    { blocks = blocks_
     , credit = credit_
     }
       = A.object
         [ "@type"  A..= AT.String "inputPageBlockExpandableBlockQuote"
-        , "text"   A..= text_
+        , "blocks" A..= blocks_
         , "credit" A..= credit_
         ]
   toJSON InputPageBlockPullQuote

@@ -14,7 +14,7 @@ data ConnectedAffiliateProgram
     , parameters         :: Maybe AffiliateProgramParameters.AffiliateProgramParameters -- ^ The parameters of the affiliate program
     , connection_date    :: Maybe Int                                                   -- ^ Point in time (Unix timestamp) when the affiliate program was connected
     , is_disconnected    :: Maybe Bool                                                  -- ^ True, if the program was canceled by the bot, or disconnected by the chat owner and isn't available anymore
-    , user_count         :: Maybe Int                                                   -- ^ The number of users that used the affiliate program
+    , user_count         :: Maybe Int                                                   -- ^ The number of users who used the affiliate program
     , revenue_star_count :: Maybe Int                                                   -- ^ The number of Telegram Stars that were earned by the affiliate program
     }
   deriving (Eq, Show)

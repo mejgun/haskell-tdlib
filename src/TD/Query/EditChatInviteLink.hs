@@ -8,14 +8,14 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels. If the link creates a subscription, then expiration_date, member_limit and creates_join_request must not be used. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links. Returns 'TD.Data.ChatInviteLink.ChatInviteLink'
+-- | Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels. If the link creates a subscription, then expiration_date, member_limit, and creates_join_request must not be used. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links. Returns 'TD.Data.ChatInviteLink.ChatInviteLink'
 data EditChatInviteLink
   = EditChatInviteLink
     { chat_id              :: Maybe Int    -- ^ Chat identifier
     , invite_link          :: Maybe T.Text -- ^ Invite link to be edited
     , name                 :: Maybe T.Text -- ^ Invite link name; 0-32 characters
     , expiration_date      :: Maybe Int    -- ^ Point in time (Unix timestamp) when the link will expire; pass 0 if never
-    , member_limit         :: Maybe Int    -- ^ The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited
+    , member_limit         :: Maybe Int    -- ^ The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited
     , creates_join_request :: Maybe Bool   -- ^ Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, member_limit must be 0
     }
   deriving (Eq, Show)

@@ -11,7 +11,7 @@ data MessageReactions
   = MessageReactions -- ^ Contains a list of reactions added to a message
     { reactions               :: Maybe [MessageReaction.MessageReaction] -- ^ List of added reactions
     , are_tags                :: Maybe Bool                              -- ^ True, if the reactions are tags and Telegram Premium users can filter messages by them
-    , paid_reactors           :: Maybe [PaidReactor.PaidReactor]         -- ^ Information about top users that added the paid reaction
+    , paid_reactors           :: Maybe [PaidReactor.PaidReactor]         -- ^ Information about top users who added the paid reaction
     , can_get_added_reactions :: Maybe Bool                              -- ^ True, if the list of added reactions is available using getMessageAddedReactions
     }
   deriving (Eq, Show)

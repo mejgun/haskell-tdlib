@@ -10,9 +10,9 @@ import qualified TD.Lib.Internal as I
 -- | Toggles whether all users directly joining the supergroup need to be approved by supergroup administrators; requires can_restrict_members administrator right. Returns 'TD.Data.Ok.Ok'
 data ToggleSupergroupJoinByRequest
   = ToggleSupergroupJoinByRequest
-    { supergroup_id         :: Maybe Int  -- ^ Identifier of the supergroup that isn't a broadcast group and isn't a channel direct message group
+    { supergroup_id         :: Maybe Int  -- ^ Identifier of the supergroup that isn't a broadcast group and isn't a channel direct messages group
     , join_by_request       :: Maybe Bool -- ^ New value of join_by_request
-    , guard_bot_user_id     :: Maybe Int  -- ^ Identifier of the bot which will be the guard bot in the group; pass 0 if none; ignored if join_by_request == false. The bot must have administrator privileges and can_invite_users right in the supergroup chat, and must have userTypeBot.is_guard == true
+    , guard_bot_user_id     :: Maybe Int  -- ^ Identifier of the bot that will be the guard bot in the group; pass 0 if none; ignored if join_by_request == false. The bot must have administrator privileges and can_invite_users right in the supergroup chat, and must have userTypeBot.is_guard == true
     , apply_to_invite_links :: Maybe Bool -- ^ Pass true to apply the change to the existing invite links, including primary links
     }
   deriving (Eq, Show)

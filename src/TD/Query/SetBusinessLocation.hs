@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.BusinessLocation as BusinessLocation
 
--- | Changes the business location of the current user. Requires Telegram Business subscription. Returns 'TD.Data.Ok.Ok'
+-- | Changes the business location of the current user. Requires a Telegram Business subscription. Returns 'TD.Data.Ok.Ok'
 data SetBusinessLocation
   = SetBusinessLocation
     { location :: Maybe BusinessLocation.BusinessLocation -- ^ The new location of the business; pass null to remove the location

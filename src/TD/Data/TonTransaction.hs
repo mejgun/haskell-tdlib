@@ -10,7 +10,7 @@ import qualified TD.Data.TonTransactionType as TonTransactionType
 data TonTransaction
   = TonTransaction -- ^ Represents a transaction changing the amount of owned TON Grams
     { _id         :: Maybe T.Text                                -- ^ Unique identifier of the transaction
-    , gram_amount :: Maybe Int                                   -- ^ The amount of added owned Grams, in the smallest units of the cryptocurrency; negative for outgoing transactions
+    , gram_amount :: Maybe Int                                   -- ^ The added amount, in the smallest units of TON Grams; negative for outgoing transactions
     , is_refund   :: Maybe Bool                                  -- ^ True, if the transaction is a refund of a previous transaction
     , date        :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the transaction was completed
     , _type       :: Maybe TonTransactionType.TonTransactionType -- ^ Type of the transaction

@@ -12,7 +12,7 @@ import qualified TD.Data.ChatPhotoSticker as ChatPhotoSticker
 data ChatPhoto
   = ChatPhoto -- ^ Describes a chat or user profile photo
     { _id             :: Maybe Int                                 -- ^ Unique photo identifier
-    , added_date      :: Maybe Int                                 -- ^ Point in time (Unix timestamp) when the photo has been added
+    , added_date      :: Maybe Int                                 -- ^ Point in time (Unix timestamp) when the photo was added
     , minithumbnail   :: Maybe Minithumbnail.Minithumbnail         -- ^ Photo minithumbnail; may be null
     , sizes           :: Maybe [PhotoSize.PhotoSize]               -- ^ Available variants of the photo in JPEG format, in different sizes
     , animation       :: Maybe AnimatedChatPhoto.AnimatedChatPhoto -- ^ A big (up to 1280x1280) animated variant of the photo in MPEG4 format; may be null

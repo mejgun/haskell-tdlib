@@ -15,9 +15,9 @@ data InputChatPhoto
   | InputChatPhotoStatic -- ^ A static photo in JPEG format
     { photo :: Maybe InputFile.InputFile -- ^ Photo to be set as profile photo. Only inputFileLocal and inputFileGenerated are allowed
     }
-  | InputChatPhotoAnimation -- ^ An animation in MPEG4 format; must be square, at most 10 seconds long, have width between 160 and 1280 and be at most 2MB in size
+  | InputChatPhotoAnimation -- ^ An animation in MPEG4 format; must be square, at most 10 seconds long, have a width between 160 and 1280 and be at most 2 MB in size
     { animation            :: Maybe InputFile.InputFile -- ^ Animation to be set as profile photo. Only inputFileLocal and inputFileGenerated are allowed
-    , main_frame_timestamp :: Maybe Double              -- ^ Timestamp of the frame, which will be used as static chat photo
+    , main_frame_timestamp :: Maybe Double              -- ^ Timestamp of the frame that will be used as a static chat photo
     }
   | InputChatPhotoSticker -- ^ A sticker on a custom background
     { sticker :: Maybe ChatPhotoSticker.ChatPhotoSticker -- ^ Information about the sticker

@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
 data GiftAuction
-  = GiftAuction -- ^ Describes an auction on which a gift can be purchased
+  = GiftAuction -- ^ Describes an auction at which a gift can be purchased
     { _id             :: Maybe T.Text -- ^ Identifier of the auction
     , gifts_per_round :: Maybe Int    -- ^ Number of gifts distributed in each round
     , start_date      :: Maybe Int    -- ^ Point in time (Unix timestamp) when the auction will start

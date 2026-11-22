@@ -13,7 +13,7 @@ data SearchPublicStoriesByTag
   = SearchPublicStoriesByTag
     { story_poster_chat_id :: Maybe Int    -- ^ Identifier of the chat that posted the stories to search for; pass 0 to search stories in all chats
     , tag                  :: Maybe T.Text -- ^ Hashtag or cashtag to search for
-    , offset               :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset               :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit                :: Maybe Int    -- ^ The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
     }
   deriving (Eq, Show)

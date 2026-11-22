@@ -7,10 +7,10 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StarSubscriptionPricing as StarSubscriptionPricing
 
 data ChatInviteLinkSubscriptionInfo
-  = ChatInviteLinkSubscriptionInfo -- ^ Contains information about subscription plan that must be paid by the user to use a chat invite link
-    { pricing   :: Maybe StarSubscriptionPricing.StarSubscriptionPricing -- ^ Information about subscription plan that must be paid by the user to use the link
+  = ChatInviteLinkSubscriptionInfo -- ^ Contains information about the subscription plan that must be paid for by the user to use a chat invite link
+    { pricing   :: Maybe StarSubscriptionPricing.StarSubscriptionPricing -- ^ Information about the subscription plan that must be paid for by the user to use the link
     , can_reuse :: Maybe Bool                                            -- ^ True, if the user has already paid for the subscription and can use joinChatByInviteLink to join the subscribed chat again
-    , form_id   :: Maybe Int                                             -- ^ Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid
+    , form_id   :: Maybe Int                                             -- ^ Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid for
     }
   deriving (Eq, Show)
 

@@ -10,7 +10,7 @@ import qualified Data.ByteString as BS
 data UserTonWalletAddress
   = UserTonWalletAddress -- ^ Contains TON wallet address of a user
     { user_id        :: Maybe Int           -- ^ Identifier of the user; 0 if unknown
-    , wallet_address :: Maybe T.Text        -- ^ Address of the user's wallet in the TON blockchain
+    , wallet_address :: Maybe T.Text        -- ^ Address of the user's wallet on the TON blockchain
     , public_key     :: Maybe BS.ByteString -- ^ Public key of the user
     }
   deriving (Eq, Show)

@@ -14,7 +14,7 @@ data SearchFileDownloads
     { query          :: Maybe T.Text -- ^ Query to search for; may be empty to return all downloaded files
     , only_active    :: Maybe Bool   -- ^ Pass true to search only for active downloads, including paused
     , only_completed :: Maybe Bool   -- ^ Pass true to search only for completed downloads
-    , offset         :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset         :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit          :: Maybe Int    -- ^ The maximum number of files to be returned
     }
   deriving (Eq, Show)

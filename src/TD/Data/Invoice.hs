@@ -13,11 +13,11 @@ data Invoice
   = Invoice -- ^ Product invoice
     { currency                               :: Maybe T.Text                              -- ^ ISO 4217 currency code
     , price_parts                            :: Maybe [LabeledPricePart.LabeledPricePart] -- ^ A list of objects used to calculate the total price of the product
-    , subscription_period                    :: Maybe Int                                 -- ^ The number of seconds between consecutive Telegram Star debiting for subscription invoices; 0 if the invoice doesn't create subscription
+    , subscription_period                    :: Maybe Int                                 -- ^ The number of seconds between consecutive Telegram Star debits for subscription invoices; 0 if the invoice doesn't create a subscription
     , max_tip_amount                         :: Maybe Int                                 -- ^ The maximum allowed amount of tip in the smallest units of the currency
     , suggested_tip_amounts                  :: Maybe [Int]                               -- ^ Suggested amounts of tip in the smallest units of the currency
-    , recurring_payment_terms_of_service_url :: Maybe T.Text                              -- ^ An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before allowed to pay
-    , terms_of_service_url                   :: Maybe T.Text                              -- ^ An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before allowed to pay
+    , recurring_payment_terms_of_service_url :: Maybe T.Text                              -- ^ An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before being allowed to pay
+    , terms_of_service_url                   :: Maybe T.Text                              -- ^ An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before being allowed to pay
     , is_test                                :: Maybe Bool                                -- ^ True, if the payment is a test payment
     , need_name                              :: Maybe Bool                                -- ^ True, if the user's name is needed for payment
     , need_phone_number                      :: Maybe Bool                                -- ^ True, if the user's phone number is needed for payment

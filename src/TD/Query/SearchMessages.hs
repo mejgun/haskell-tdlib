@@ -16,10 +16,10 @@ data SearchMessages
   = SearchMessages
     { chat_list        :: Maybe ChatList.ChatList                                         -- ^ Chat list in which to search messages; pass null to search in all chats regardless of their chat list. Only Main and Archive chat lists are supported
     , query            :: Maybe T.Text                                                    -- ^ Query to search for
-    , offset           :: Maybe T.Text                                                    -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset           :: Maybe T.Text                                                    -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit            :: Maybe Int                                                       -- ^ The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
     , _filter          :: Maybe SearchMessagesFilter.SearchMessagesFilter                 -- ^ Additional filter for messages to search; pass null to search for all messages. Filters searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote, searchMessagesFilterFailedToSend, and searchMessagesFilterPinned are unsupported in this function
-    , chat_type_filter :: Maybe SearchMessagesChatTypeFilter.SearchMessagesChatTypeFilter -- ^ Additional filter for type of the chat of the searched messages; pass null to search for messages in all chats
+    , chat_type_filter :: Maybe SearchMessagesChatTypeFilter.SearchMessagesChatTypeFilter -- ^ Additional filter for the type of the chat of the searched messages; pass null to search for messages in all chats
     , min_date         :: Maybe Int                                                       -- ^ If not 0, the minimum date of the messages to return
     , max_date         :: Maybe Int                                                       -- ^ If not 0, the maximum date of the messages to return
     }

@@ -14,7 +14,7 @@ data RemoveGiftCollectionGifts
   = RemoveGiftCollectionGifts
     { owner_id          :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel chat that owns the collection
     , collection_id     :: Maybe Int                         -- ^ Identifier of the gift collection
-    , received_gift_ids :: Maybe [T.Text]                    -- ^ Identifier of the gifts to remove from the collection
+    , received_gift_ids :: Maybe [T.Text]                    -- ^ Identifiers of the gifts to remove from the collection
     }
   deriving (Eq, Show)
 

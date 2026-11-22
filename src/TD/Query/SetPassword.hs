@@ -14,7 +14,7 @@ data SetPassword
     { old_password               :: Maybe T.Text -- ^ Previous 2-step verification password of the user
     , new_password               :: Maybe T.Text -- ^ New 2-step verification password of the user; may be empty to remove the password
     , new_hint                   :: Maybe T.Text -- ^ New password hint; may be empty
-    , set_recovery_email_address :: Maybe Bool   -- ^ Pass true to change also the recovery email address
+    , set_recovery_email_address :: Maybe Bool   -- ^ Pass true to also change the recovery email address
     , new_recovery_email_address :: Maybe T.Text -- ^ New recovery email address; may be empty
     }
   deriving (Eq, Show)

@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.Message as Message
 
 data FileDownload
-  = FileDownload -- ^ Describes a file added to file download list
+  = FileDownload -- ^ Describes a file added to the file download list
     { file_id       :: Maybe Int             -- ^ File identifier
     , message       :: Maybe Message.Message -- ^ The message with the file
     , add_date      :: Maybe Int             -- ^ Point in time (Unix timestamp) when the file was added to the download list

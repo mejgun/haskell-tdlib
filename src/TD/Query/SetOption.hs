@@ -13,7 +13,7 @@ import qualified TD.Data.OptionValue as OptionValue
 data SetOption
   = SetOption
     { name  :: Maybe T.Text                  -- ^ The name of the option
-    , value :: Maybe OptionValue.OptionValue -- ^ The new value of the option; pass null to reset option value to a default value
+    , value :: Maybe OptionValue.OptionValue -- ^ The new value of the option; pass null to reset the option value to the default value
     }
   deriving (Eq, Show)
 

@@ -11,8 +11,8 @@ import qualified TD.Data.GiveawayParameters as GiveawayParameters
 -- | Describes a purpose of an in-store payment
 data StorePaymentPurpose
   = StorePaymentPurposePremiumSubscription -- ^ The user subscribing to Telegram Premium
-    { is_restore :: Maybe Bool -- ^ Pass true if this is a restore of a Telegram Premium purchase; only for App Store
-    , is_upgrade :: Maybe Bool -- ^ Pass true if this is an upgrade from a monthly subscription to early subscription; only for App Store
+    { is_restore :: Maybe Bool -- ^ Pass true if this is a restore of a Telegram Premium purchase; only for the App Store
+    , is_upgrade :: Maybe Bool -- ^ Pass true if this is an upgrade from a monthly subscription to a yearly subscription; only for the App Store
     }
   | StorePaymentPurposePremiumGift -- ^ The user gifting Telegram Premium to another user
     { currency :: Maybe T.Text                      -- ^ ISO 4217 currency code of the payment currency
@@ -21,7 +21,7 @@ data StorePaymentPurpose
     , text     :: Maybe FormattedText.FormattedText -- ^ Text to show along with the gift codes; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
     }
   | StorePaymentPurposePremiumGiftCodes -- ^ The user boosting a chat by creating Telegram Premium gift codes for other users
-    { boosted_chat_id :: Maybe Int                         -- ^ Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user
+    { boosted_chat_id :: Maybe Int                         -- ^ Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user
     , currency        :: Maybe T.Text                      -- ^ ISO 4217 currency code of the payment currency
     , amount          :: Maybe Int                         -- ^ Paid amount, in the smallest units of the currency
     , user_ids        :: Maybe [Int]                       -- ^ Identifiers of the users who can activate the gift codes
@@ -46,7 +46,7 @@ data StorePaymentPurpose
     , chat_id    :: Maybe Int    -- ^ Identifier of the chat that is supposed to receive the Telegram Stars; pass 0 if none
     }
   | StorePaymentPurposeGiftedStars -- ^ The user buying Telegram Stars for other users
-    { user_id    :: Maybe Int    -- ^ Identifier of the user to which Telegram Stars are gifted
+    { user_id    :: Maybe Int    -- ^ Identifier of the user to whom Telegram Stars are gifted
     , currency   :: Maybe T.Text -- ^ ISO 4217 currency code of the payment currency
     , amount     :: Maybe Int    -- ^ Paid amount, in the smallest units of the currency
     , star_count :: Maybe Int    -- ^ Number of bought Telegram Stars

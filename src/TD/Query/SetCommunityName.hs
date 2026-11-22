@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Changes name of the given community; requires can_change_info administrator right in the community. Returns 'TD.Data.Ok.Ok'
+-- | Changes the name of the given community; requires can_change_info administrator right in the community. Returns 'TD.Data.Ok.Ok'
 data SetCommunityName
   = SetCommunityName
     { community_id :: Maybe Int    -- ^ Identifier of the community

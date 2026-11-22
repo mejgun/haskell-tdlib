@@ -15,17 +15,17 @@ data PremiumFeature
   | PremiumFeatureUniqueReactions -- ^ Allowed to use more reactions
   | PremiumFeatureUniqueStickers -- ^ Allowed to use premium stickers with unique effects
   | PremiumFeatureCustomEmoji -- ^ Allowed to use custom emoji stickers in message texts and captions
-  | PremiumFeatureAdvancedChatManagement -- ^ Ability to change position of the main chat list, archive and mute all new chats from non-contacts, and completely disable notifications about the user's contacts joined Telegram
+  | PremiumFeatureAdvancedChatManagement -- ^ Ability to change the position of the main chat list, archive and mute all new chats from non-contacts, and completely disable notifications about the user's contacts joining Telegram
   | PremiumFeatureProfileBadge -- ^ A badge in the user's profile
   | PremiumFeatureEmojiStatus -- ^ The ability to show an emoji status along with the user's name
   | PremiumFeatureAnimatedProfilePhoto -- ^ Profile photo animation on message and chat screens
   | PremiumFeatureForumTopicIcon -- ^ The ability to set a custom emoji as a forum topic icon
   | PremiumFeatureAppIcons -- ^ Allowed to set premium application icons
-  | PremiumFeatureRealTimeChatTranslation -- ^ Allowed to translate chat messages real-time
+  | PremiumFeatureRealTimeChatTranslation -- ^ Allowed to translate chat messages in real time
   | PremiumFeatureUpgradedStories -- ^ Allowed to use many additional features for stories
   | PremiumFeatureChatBoost -- ^ The ability to boost chats
-  | PremiumFeatureAccentColor -- ^ The ability to choose accent color for replies and user profile
-  | PremiumFeatureBackgroundForBoth -- ^ The ability to set private chat background for both users
+  | PremiumFeatureAccentColor -- ^ The ability to choose an accent color for replies and the user profile
+  | PremiumFeatureBackgroundForBoth -- ^ The ability to set a private chat background for both users
   | PremiumFeatureSavedMessagesTags -- ^ The ability to use tags in Saved Messages
   | PremiumFeatureMessagePrivacy -- ^ The ability to disallow incoming voice and video note messages in private chats using setUserPrivacySettingRules with userPrivacySettingAllowPrivateVoiceAndVideoNoteMessages and to restrict incoming messages from non-contacts using setNewChatPrivacySettings
   | PremiumFeatureLastSeenTimes -- ^ The ability to view last seen and read times of other users even if they can't view last seen or read time for the current user

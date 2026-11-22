@@ -14,7 +14,7 @@ data AnswerShippingQuery
   = AnswerShippingQuery
     { shipping_query_id :: Maybe Int                             -- ^ Identifier of the shipping query
     , shipping_options  :: Maybe [ShippingOption.ShippingOption] -- ^ Available shipping options
-    , error_message     :: Maybe T.Text                          -- ^ An error message, empty on success
+    , error_message     :: Maybe T.Text                          -- ^ An error message; empty on success
     }
   deriving (Eq, Show)
 

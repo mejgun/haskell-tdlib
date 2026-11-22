@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Searches for call and group call messages. Returns the results in reverse chronological order (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib. Returns 'TD.Data.FoundMessages.FoundMessages'
 data SearchCallMessages
   = SearchCallMessages
-    { offset      :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    { offset      :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit       :: Maybe Int    -- ^ The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
     , only_missed :: Maybe Bool   -- ^ Pass true to search only for messages with missed/declined calls
     }

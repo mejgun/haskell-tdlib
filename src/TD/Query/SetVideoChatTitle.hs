@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Sets title of a video chat; requires groupCall.can_be_managed right. Returns 'TD.Data.Ok.Ok'
+-- | Sets the title of a video chat; requires groupCall.can_be_managed right. Returns 'TD.Data.Ok.Ok'
 data SetVideoChatTitle
   = SetVideoChatTitle
     { group_call_id :: Maybe Int    -- ^ Group call identifier

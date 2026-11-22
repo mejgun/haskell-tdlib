@@ -11,7 +11,7 @@ import qualified Data.Text as T
 data MessageLinkInfo
   = MessageLinkInfo -- ^ Contains information about a link to a message or a forum topic in a chat
     { is_public         :: Maybe Bool                      -- ^ True, if the link is a public link for a message or a forum topic in a chat
-    , chat_id           :: Maybe Int                       -- ^ If found, identifier of the chat to which the link points, 0 otherwise
+    , chat_id           :: Maybe Int                       -- ^ If found, the identifier of the chat to which the link points; 0 otherwise
     , topic_id          :: Maybe MessageTopic.MessageTopic -- ^ Identifier of the specific topic in which the message must be opened, or a topic to open if the message is missing; may be null if none
     , message           :: Maybe Message.Message           -- ^ If found, the linked message; may be null
     , media_timestamp   :: Maybe Int                       -- ^ Timestamp from which the video/audio/video note/voice note/story playing must start, in seconds; 0 if not specified. The media can be in the message content or in its link preview

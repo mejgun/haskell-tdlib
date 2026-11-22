@@ -7,8 +7,8 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StatisticalGraph as StatisticalGraph
 
 data PollVoteStatistics
-  = PollVoteStatistics -- ^ A detailed statistics about poll votes
-    { vote_graph :: Maybe StatisticalGraph.StatisticalGraph -- ^ A graph containing distribution of votes in the poll
+  = PollVoteStatistics -- ^ Detailed statistics about poll votes
+    { vote_graph :: Maybe StatisticalGraph.StatisticalGraph -- ^ A graph containing the distribution of votes in the poll
     }
   deriving (Eq, Show)
 

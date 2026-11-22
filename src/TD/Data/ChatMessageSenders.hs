@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ChatMessageSender as ChatMessageSender
 
 data ChatMessageSenders
-  = ChatMessageSenders -- ^ Represents a list of message senders, which can be used to send messages in a chat
+  = ChatMessageSenders -- ^ Represents a list of message senders that can be used to send messages in a chat
     { senders :: Maybe [ChatMessageSender.ChatMessageSender] -- ^ List of available message senders
     }
   deriving (Eq, Show)

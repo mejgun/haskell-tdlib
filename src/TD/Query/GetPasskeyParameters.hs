@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns parameters for creating of a new passkey as JSON-serialized string. Returns 'TD.Data.Text.Text'
+-- | Returns parameters for creating a new passkey as a JSON-serialized string. Returns 'TD.Data.Text.Text'
 data GetPasskeyParameters
   = GetPasskeyParameters
   deriving (Eq, Show)

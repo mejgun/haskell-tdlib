@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.InputBusinessChatLink as InputBusinessChatLink
 
--- | Edits a business chat link of the current account. Requires Telegram Business subscription. Returns the edited link. Returns 'TD.Data.BusinessChatLink.BusinessChatLink'
+-- | Edits a business chat link of the current account. Requires a Telegram Business subscription. Returns the edited link. Returns 'TD.Data.BusinessChatLink.BusinessChatLink'
 data EditBusinessChatLink
   = EditBusinessChatLink
     { link      :: Maybe T.Text                                      -- ^ The link to edit

@@ -11,7 +11,7 @@ import qualified TD.Data.ReportOption as ReportOption
 data ReportSponsoredResult
   = ReportSponsoredResultOk -- ^ The message was reported successfully
   | ReportSponsoredResultFailed -- ^ The sponsored message is too old or not found
-  | ReportSponsoredResultOptionRequired -- ^ The user must choose an option to report the message and repeat request with the chosen option
+  | ReportSponsoredResultOptionRequired -- ^ The user must choose an option to report the message and repeat the request with the chosen option
     { title   :: Maybe T.Text                      -- ^ Title for the option choice
     , options :: Maybe [ReportOption.ReportOption] -- ^ List of available options
     }

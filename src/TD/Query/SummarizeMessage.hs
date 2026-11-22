@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Summarizes content of the message with non-empty summary_language_code. Returns 'TD.Data.FormattedText.FormattedText'
+-- | Summarizes the content of the message with a non-empty summary_language_code. Returns 'TD.Data.FormattedText.FormattedText'
 data SummarizeMessage
   = SummarizeMessage
     { chat_id                    :: Maybe Int    -- ^ Identifier of the chat to which the message belongs

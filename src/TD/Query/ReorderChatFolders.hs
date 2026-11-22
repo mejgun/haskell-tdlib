@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data ReorderChatFolders
   = ReorderChatFolders
     { chat_folder_ids         :: Maybe [Int] -- ^ Identifiers of chat folders in the new correct order
-    , main_chat_list_position :: Maybe Int   -- ^ Position of the main chat list among chat folders, 0-based. Can be non-zero only for Premium users
+    , main_chat_list_position :: Maybe Int   -- ^ Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users
     }
   deriving (Eq, Show)
 

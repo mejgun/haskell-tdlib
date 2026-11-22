@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns the list of message sender identifiers, on whose behalf messages can be sent to a live story. Returns 'TD.Data.ChatMessageSenders.ChatMessageSenders'
+-- | Returns the list of message sender identifiers on whose behalf messages can be sent to a live story. Returns 'TD.Data.ChatMessageSenders.ChatMessageSenders'
 data GetLiveStoryAvailableMessageSenders
   = GetLiveStoryAvailableMessageSenders
     { group_call_id :: Maybe Int -- ^ Group call identifier

@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Changes order of story albums. If the albums are owned by a supergroup or a channel chat, then requires can_edit_stories administrator right in the chat. Returns 'TD.Data.Ok.Ok'
+-- | Changes the order of story albums. If the albums are owned by a supergroup or a channel chat, then requires can_edit_stories administrator right in the chat. Returns 'TD.Data.Ok.Ok'
 data ReorderStoryAlbums
   = ReorderStoryAlbums
     { chat_id         :: Maybe Int   -- ^ Identifier of the chat that owns the stories

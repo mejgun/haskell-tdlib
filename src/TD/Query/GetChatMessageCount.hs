@@ -9,11 +9,11 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.MessageTopic as MessageTopic
 import qualified TD.Data.SearchMessagesFilter as SearchMessagesFilter
 
--- | Returns approximate number of messages of the specified type in the chat or its topic. Returns 'TD.Data.Count.Count'
+-- | Returns the approximate number of messages of the specified type in the chat or its topic. Returns 'TD.Data.Count.Count'
 data GetChatMessageCount
   = GetChatMessageCount
     { chat_id      :: Maybe Int                                       -- ^ Identifier of the chat in which to count messages
-    , topic_id     :: Maybe MessageTopic.MessageTopic                 -- ^ Pass topic identifier to get number of messages only in specific topic; pass null to get number of messages in all topics; message threads aren't supported
+    , topic_id     :: Maybe MessageTopic.MessageTopic                 -- ^ Pass a topic identifier to get the number of messages only in a specific topic; pass null to get the number of messages in all topics; message threads aren't supported
     , _filter      :: Maybe SearchMessagesFilter.SearchMessagesFilter -- ^ Filter for message content; searchMessagesFilterEmpty is unsupported in this function
     , return_local :: Maybe Bool                                      -- ^ Pass true to get the number of messages without sending network requests, or -1 if the number of messages is unknown locally
     }

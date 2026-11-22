@@ -13,7 +13,7 @@ data GetMessagePublicForwards
   = GetMessagePublicForwards
     { chat_id    :: Maybe Int    -- ^ Chat identifier of the message
     , message_id :: Maybe Int    -- ^ Message identifier
-    , offset     :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset     :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit      :: Maybe Int    -- ^ The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
     }
   deriving (Eq, Show)

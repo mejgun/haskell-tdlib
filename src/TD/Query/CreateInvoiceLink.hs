@@ -12,7 +12,7 @@ import qualified TD.Data.InputMessageContent as InputMessageContent
 -- | Creates a link for the given invoice; for bots only. Returns 'TD.Data.HttpUrl.HttpUrl'
 data CreateInvoiceLink
   = CreateInvoiceLink
-    { business_connection_id :: Maybe T.Text                                  -- ^ Unique identifier of business connection on behalf of which to send the request
+    { business_connection_id :: Maybe T.Text                                  -- ^ Unique identifier of the business connection on behalf of which to send the request
     , invoice                :: Maybe InputMessageContent.InputMessageContent -- ^ Information about the invoice of the type inputMessageInvoice
     }
   deriving (Eq, Show)

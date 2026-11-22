@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Reads a message on behalf of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data ReadBusinessMessage
   = ReadBusinessMessage
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection through which the message was received
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection through which the message was received
     , chat_id                :: Maybe Int    -- ^ The chat the message belongs to
     , message_id             :: Maybe Int    -- ^ Identifier of the message
     }

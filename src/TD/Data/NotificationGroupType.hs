@@ -7,10 +7,10 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes the type of notifications in a notification group
 data NotificationGroupType
-  = NotificationGroupTypeMessages -- ^ A group containing notifications of type notificationTypeNewMessage and notificationTypeNewPushMessage with ordinary unread messages
-  | NotificationGroupTypeMentions -- ^ A group containing notifications of type notificationTypeNewMessage and notificationTypeNewPushMessage with unread mentions of the current user, replies to their messages, or a pinned message
-  | NotificationGroupTypeSecretChat -- ^ A group containing a notification of type notificationTypeNewSecretChat
-  | NotificationGroupTypeCalls -- ^ A group containing notifications of type notificationTypeNewCall
+  = NotificationGroupTypeMessages -- ^ A group containing notifications of the types notificationTypeNewMessage and notificationTypeNewPushMessage with ordinary unread messages
+  | NotificationGroupTypeMentions -- ^ A group containing notifications of the types notificationTypeNewMessage and notificationTypeNewPushMessage with unread mentions of the current user, replies to their messages, or a pinned message
+  | NotificationGroupTypeSecretChat -- ^ A group containing a notification of the type notificationTypeNewSecretChat
+  | NotificationGroupTypeCalls -- ^ A group containing notifications of the type notificationTypeNewCall
   deriving (Eq, Show)
 
 instance I.ShortShow NotificationGroupType where

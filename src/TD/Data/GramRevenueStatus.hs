@@ -7,9 +7,9 @@ import qualified TD.Lib.Internal as I
 
 data GramRevenueStatus
   = GramRevenueStatus -- ^ Contains information about TON Grams earned by the current user
-    { total_amount       :: Maybe Int  -- ^ Total Gram amount earned; in the smallest units of the cryptocurrency
-    , balance_amount     :: Maybe Int  -- ^ The Gram amount that isn't withdrawn yet; in the smallest units of the cryptocurrency
-    , available_amount   :: Maybe Int  -- ^ The Gram amount that is available for withdrawal; in the smallest units of the cryptocurrency
+    { total_amount       :: Maybe Int  -- ^ Total amount earned, in the smallest units of TON Grams
+    , balance_amount     :: Maybe Int  -- ^ The amount that isn't withdrawn yet, in the smallest units of TON Grams
+    , available_amount   :: Maybe Int  -- ^ The amount that is available for withdrawal, in the smallest units of TON Grams
     , withdrawal_enabled :: Maybe Bool -- ^ True, if Grams can be withdrawn
     }
   deriving (Eq, Show)

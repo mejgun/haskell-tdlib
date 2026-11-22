@@ -10,11 +10,11 @@ data ReportReason
   = ReportReasonSpam -- ^ The chat contains spam messages
   | ReportReasonViolence -- ^ The chat promotes violence
   | ReportReasonPornography -- ^ The chat contains pornographic messages
-  | ReportReasonChildAbuse -- ^ The chat has child abuse related content
+  | ReportReasonChildAbuse -- ^ The chat has content related to child abuse
   | ReportReasonCopyright -- ^ The chat contains copyrighted content
   | ReportReasonUnrelatedLocation -- ^ The location-based chat is unrelated to its stated location
   | ReportReasonFake -- ^ The chat represents a fake account
-  | ReportReasonIllegalDrugs -- ^ The chat has illegal drugs related content
+  | ReportReasonIllegalDrugs -- ^ The chat has content related to illegal drugs
   | ReportReasonPersonalDetails -- ^ The chat contains messages with personal details
   | ReportReasonCustom -- ^ A custom reason provided by the user
   deriving (Eq, Show)

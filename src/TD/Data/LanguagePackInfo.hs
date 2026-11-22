@@ -11,7 +11,7 @@ import qualified Data.Text as T
 data LanguagePackInfo
   = LanguagePackInfo -- ^ Contains information about a language pack
     { _id                     :: Maybe T.Text -- ^ Unique language pack identifier
-    , base_language_pack_id   :: Maybe T.Text -- ^ Identifier of a base language pack; may be empty. If a string is missed in the language pack, then it must be fetched from base language pack. Unsupported in custom language packs
+    , base_language_pack_id   :: Maybe T.Text -- ^ Identifier of a base language pack; may be empty. If a string is missing in the language pack, then it must be fetched from the base language pack. Unsupported in custom language packs
     , name                    :: Maybe T.Text -- ^ Language name
     , native_name             :: Maybe T.Text -- ^ Name of the language in that language
     , plural_code             :: Maybe T.Text -- ^ A language code to be used to apply plural forms. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information
@@ -22,7 +22,7 @@ data LanguagePackInfo
     , total_string_count      :: Maybe Int    -- ^ Total number of non-deleted strings from the language pack
     , translated_string_count :: Maybe Int    -- ^ Total number of translated strings from the language pack
     , local_string_count      :: Maybe Int    -- ^ Total number of non-deleted strings from the language pack available locally
-    , translation_url         :: Maybe T.Text -- ^ Link to language translation interface; empty for custom local language packs
+    , translation_url         :: Maybe T.Text -- ^ Link to the language translation interface; empty for custom local language packs
     }
   deriving (Eq, Show)
 

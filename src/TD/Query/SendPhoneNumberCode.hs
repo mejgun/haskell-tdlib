@@ -10,7 +10,7 @@ import qualified Data.Text as T
 import qualified TD.Data.PhoneNumberAuthenticationSettings as PhoneNumberAuthenticationSettings
 import qualified TD.Data.PhoneNumberCodeType as PhoneNumberCodeType
 
--- | Sends a code to the specified phone number. Aborts previous phone number verification if there was one. On success, returns information about the sent code. Returns 'TD.Data.AuthenticationCodeInfo.AuthenticationCodeInfo'
+-- | Sends a code to the specified phone number. Aborts the previous phone number verification if there was one. On success, returns information about the sent code. Returns 'TD.Data.AuthenticationCodeInfo.AuthenticationCodeInfo'
 data SendPhoneNumberCode
   = SendPhoneNumberCode
     { phone_number :: Maybe T.Text                                                              -- ^ The phone number, in international format

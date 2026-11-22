@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StoreTransaction as StoreTransaction
 import qualified TD.Data.StorePaymentPurpose as StorePaymentPurpose
 
--- | Informs server about an in-store purchase. For official applications only. Returns 'TD.Data.Ok.Ok'
+-- | Informs the server about an in-store purchase. For official applications only. Returns 'TD.Data.Ok.Ok'
 data AssignStoreTransaction
   = AssignStoreTransaction
     { transaction :: Maybe StoreTransaction.StoreTransaction       -- ^ Information about the transaction

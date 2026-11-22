@@ -14,9 +14,9 @@ import qualified TD.Data.InputMessageContent as InputMessageContent
 -- | Sends a message on behalf of a business account; for bots only. Returns the message after it was sent. Returns 'TD.Data.BusinessMessage.BusinessMessage'
 data SendBusinessMessage
   = SendBusinessMessage
-    { business_connection_id :: Maybe T.Text                                  -- ^ Unique identifier of business connection on behalf of which to send the request
+    { business_connection_id :: Maybe T.Text                                  -- ^ Unique identifier of the business connection on behalf of which to send the request
     , chat_id                :: Maybe Int                                     -- ^ Target chat
-    , reply_to               :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message to be replied; pass null if none
+    , reply_to               :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message to be replied to; pass null if none
     , disable_notification   :: Maybe Bool                                    -- ^ Pass true to disable notification for the message
     , protect_content        :: Maybe Bool                                    -- ^ Pass true if the content of the message must be protected from forwarding and saving
     , effect_id              :: Maybe Int                                     -- ^ Identifier of the effect to apply to the message

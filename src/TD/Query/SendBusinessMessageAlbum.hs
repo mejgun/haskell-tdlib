@@ -10,12 +10,12 @@ import qualified Data.Text as T
 import qualified TD.Data.InputMessageReplyTo as InputMessageReplyTo
 import qualified TD.Data.InputMessageContent as InputMessageContent
 
--- | Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only. Currently, only audio, document, photo and video messages can be grouped into an album. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages. Returns 'TD.Data.BusinessMessages.BusinessMessages'
+-- | Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only. Currently, only audio, document, photo, and video messages can be grouped into an album. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages. Returns 'TD.Data.BusinessMessages.BusinessMessages'
 data SendBusinessMessageAlbum
   = SendBusinessMessageAlbum
-    { business_connection_id :: Maybe T.Text                                    -- ^ Unique identifier of business connection on behalf of which to send the request
+    { business_connection_id :: Maybe T.Text                                    -- ^ Unique identifier of the business connection on behalf of which to send the request
     , chat_id                :: Maybe Int                                       -- ^ Target chat
-    , reply_to               :: Maybe InputMessageReplyTo.InputMessageReplyTo   -- ^ Information about the message to be replied; pass null if none
+    , reply_to               :: Maybe InputMessageReplyTo.InputMessageReplyTo   -- ^ Information about the message to be replied to; pass null if none
     , disable_notification   :: Maybe Bool                                      -- ^ Pass true to disable notification for the message
     , protect_content        :: Maybe Bool                                      -- ^ Pass true if the content of the message must be protected from forwarding and saving
     , effect_id              :: Maybe Int                                       -- ^ Identifier of the effect to apply to the message

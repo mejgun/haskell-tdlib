@@ -8,8 +8,8 @@ import qualified Data.Text as T
 
 data TonWalletGaslessTransfersInfo
   = TonWalletGaslessTransfersInfo -- ^ Represents state of gasless transfers for the current user
-    { left_count      :: Maybe Int    -- ^ Number of left gasless transfers. The daily available number of gasless transfers is available as getOption("ton_wallet_gasless_transfer_daily_count_max")
-    , reset_date      :: Maybe Int    -- ^ Point in time (Unix timestamp) when the number of left transfers will be reset; 0 if never
+    { left_count      :: Maybe Int    -- ^ Number of remaining gasless transfers. The daily available number of gasless transfers is available as getOption("ton_wallet_gasless_transfer_daily_count_max")
+    , reset_date      :: Maybe Int    -- ^ Point in time (Unix timestamp) when the number of remaining transfers will be reset; 0 if never
     , relayer_address :: Maybe T.Text -- ^ Address of the relayer for gasless transfers; may be empty if unavailable
     }
   deriving (Eq, Show)

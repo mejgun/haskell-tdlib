@@ -9,14 +9,14 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ReactionType as ReactionType
 import qualified Data.Text as T
 
--- | Returns interactions with a story posted in a chat. Can be used only if story is posted on behalf of a chat and the user is an administrator in the chat. Returns 'TD.Data.StoryInteractions.StoryInteractions'
+-- | Returns interactions with a story posted in a chat. Can be used only if the story is posted on behalf of a chat and the user is an administrator in the chat. Returns 'TD.Data.StoryInteractions.StoryInteractions'
 data GetChatStoryInteractions
   = GetChatStoryInteractions
     { story_poster_chat_id :: Maybe Int                       -- ^ The identifier of the poster of the story
     , story_id             :: Maybe Int                       -- ^ Story identifier
     , reaction_type        :: Maybe ReactionType.ReactionType -- ^ Pass the default heart reaction or a suggested reaction type to receive only interactions with the specified reaction type; pass null to receive all interactions; reactionTypePaid isn't supported
     , prefer_forwards      :: Maybe Bool                      -- ^ Pass true to get forwards and reposts first, then reactions, then other views; pass false to get interactions sorted just by interaction date
-    , offset               :: Maybe T.Text                    -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset               :: Maybe T.Text                    -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit                :: Maybe Int                       -- ^ The maximum number of story interactions to return
     }
   deriving (Eq, Show)

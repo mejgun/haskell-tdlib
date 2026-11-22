@@ -10,7 +10,7 @@ import qualified Data.Text as T
 -- | Returns the Telegram Star amount owned by a business account; for bots only. Returns 'TD.Data.StarAmount.StarAmount'
 data GetBusinessAccountStarAmount
   = GetBusinessAccountStarAmount
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection
     }
   deriving (Eq, Show)
 

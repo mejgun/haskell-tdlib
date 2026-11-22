@@ -9,13 +9,13 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StickerType as StickerType
 import qualified Data.Text as T
 
--- | Returns unique emoji that correspond to stickers to be found by the getStickers(sticker_type, query, 1000000, chat_id). Returns 'TD.Data.Emojis.Emojis'
+-- | Returns unique emoji that correspond to stickers to be found by getStickers(sticker_type, query, 1000000, chat_id). Returns 'TD.Data.Emojis.Emojis'
 data GetAllStickerEmojis
   = GetAllStickerEmojis
     { sticker_type           :: Maybe StickerType.StickerType -- ^ Type of the stickers to search for
     , query                  :: Maybe T.Text                  -- ^ Search query
     , chat_id                :: Maybe Int                     -- ^ Chat identifier for which to find stickers
-    , return_only_main_emoji :: Maybe Bool                    -- ^ Pass true if only main emoji for each found sticker must be included in the result
+    , return_only_main_emoji :: Maybe Bool                    -- ^ Pass true if only the main emoji for each found sticker must be included in the result
     }
   deriving (Eq, Show)
 

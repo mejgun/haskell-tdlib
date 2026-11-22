@@ -12,7 +12,7 @@ import qualified TD.Data.ReplyMarkup as ReplyMarkup
 -- | Stops a poll sent on behalf of a business account; for bots only. Returns 'TD.Data.BusinessMessage.BusinessMessage'
 data StopBusinessPoll
   = StopBusinessPoll
-    { business_connection_id :: Maybe T.Text                  -- ^ Unique identifier of business connection on behalf of which the message with the poll was sent
+    { business_connection_id :: Maybe T.Text                  -- ^ Unique identifier of the business connection on behalf of which the message with the poll was sent
     , chat_id                :: Maybe Int                     -- ^ The chat the message belongs to
     , message_id             :: Maybe Int                     -- ^ Identifier of the message containing the poll
     , reply_markup           :: Maybe ReplyMarkup.ReplyMarkup -- ^ The new message reply markup; pass null if none

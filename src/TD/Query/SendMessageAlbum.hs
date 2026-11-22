@@ -11,12 +11,12 @@ import qualified TD.Data.InputMessageReplyTo as InputMessageReplyTo
 import qualified TD.Data.MessageSendOptions as MessageSendOptions
 import qualified TD.Data.InputMessageContent as InputMessageContent
 
--- | Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo and video messages can be grouped into an album. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages. Returns 'TD.Data.Messages.Messages'
+-- | Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo, and video messages can be grouped into an album. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages. Returns 'TD.Data.Messages.Messages'
 data SendMessageAlbum
   = SendMessageAlbum
     { chat_id                :: Maybe Int                                       -- ^ Target chat
     , topic_id               :: Maybe MessageTopic.MessageTopic                 -- ^ Topic in which the messages will be sent; pass null if none
-    , reply_to               :: Maybe InputMessageReplyTo.InputMessageReplyTo   -- ^ Information about the message or story to be replied; pass null if none
+    , reply_to               :: Maybe InputMessageReplyTo.InputMessageReplyTo   -- ^ Information about the message or story to be replied to; pass null if none
     , options                :: Maybe MessageSendOptions.MessageSendOptions     -- ^ Options to be used to send the messages; pass null to use default options
     , input_message_contents :: Maybe [InputMessageContent.InputMessageContent] -- ^ Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of show_caption_above_media
     }

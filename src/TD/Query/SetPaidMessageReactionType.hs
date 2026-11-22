@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.PaidReactionType as PaidReactionType
 
--- | Changes type of paid message reaction of the current user on a message. The message must have paid reaction added by the current user. Returns 'TD.Data.Ok.Ok'
+-- | Changes the type of the paid message reaction of the current user on a message. The message must have a paid reaction added by the current user. Returns 'TD.Data.Ok.Ok'
 data SetPaidMessageReactionType
   = SetPaidMessageReactionType
     { chat_id    :: Maybe Int                               -- ^ Identifier of the chat to which the message belongs

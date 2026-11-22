@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Deletes a story posted by the bot on behalf of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data DeleteBusinessStory
   = DeleteBusinessStory
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection
     , story_id               :: Maybe Int    -- ^ Identifier of the story to delete
     }
   deriving (Eq, Show)

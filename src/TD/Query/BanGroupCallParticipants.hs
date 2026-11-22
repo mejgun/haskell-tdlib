@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data BanGroupCallParticipants
   = BanGroupCallParticipants
     { group_call_id :: Maybe Int   -- ^ Group call identifier
-    , user_ids      :: Maybe [Int] -- ^ Identifiers of group call participants to ban; identifiers of unknown users from the update updateGroupCallParticipants can be also passed to the method
+    , user_ids      :: Maybe [Int] -- ^ Identifiers of group call participants to ban; identifiers of unknown users from the update updateGroupCallParticipants can also be passed to the method
     }
   deriving (Eq, Show)
 

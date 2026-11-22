@@ -8,7 +8,7 @@ import qualified Data.ByteString as BS
 import qualified TD.Data.TonWalletTransaction as TonWalletTransaction
 
 data TonWalletTransferResult
-  = TonWalletTransferResult -- ^ Represents result of cryptocurrency transfer from the current user's TON wallet
+  = TonWalletTransferResult -- ^ Represents result of sending a transaction from the current user's TON wallet
     { is_gasless  :: Maybe Bool                                      -- ^ True, if the transfer is gasless
     , msg_hash    :: Maybe BS.ByteString                             -- ^ Unique identifier of the sent message; use getTonWalletTransactionByMsgHash to poll information about the transaction
     , transaction :: Maybe TonWalletTransaction.TonWalletTransaction -- ^ The completed transaction; may be null if the transaction is still pending

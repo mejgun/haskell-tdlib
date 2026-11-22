@@ -8,10 +8,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Sells a gift for Telegram Stars; requires owner privileges for gifts owned by a chat. Returns 'TD.Data.Ok.Ok'
+-- | Sells a gift for Telegram Stars. Use receivedGift.sell_star_count or messageGift.sell_star_count to check whether the gift is sellable. A gift can be sold if it is sellable and not more than getOption("gift_sell_period") seconds have passed since the gift was sent. Returns 'TD.Data.Ok.Ok'
 data SellGift
   = SellGift
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection on behalf of which to send the request; for bots only
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection on behalf of which to send the request; for bots only
     , received_gift_id       :: Maybe T.Text -- ^ Identifier of the gift
     }
   deriving (Eq, Show)

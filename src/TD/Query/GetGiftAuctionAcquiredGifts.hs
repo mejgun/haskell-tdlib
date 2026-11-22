@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns the gifts that were acquired by the current user on a gift auction. Returns 'TD.Data.GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts'
+-- | Returns the gifts that were acquired by the current user at a gift auction. Returns 'TD.Data.GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts'
 data GetGiftAuctionAcquiredGifts
   = GetGiftAuctionAcquiredGifts
     { gift_id :: Maybe Int -- ^ Identifier of the auctioned gift

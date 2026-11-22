@@ -32,7 +32,7 @@ data InputPassportElementErrorSource
     { file_hashes :: Maybe [BS.ByteString] -- ^ Current hashes of all files with the translation
     }
   | InputPassportElementErrorSourceFile -- ^ The file contains an error. The error is considered resolved when the file changes
-    { file_hash :: Maybe BS.ByteString -- ^ Current hash of the file which has the error
+    { file_hash :: Maybe BS.ByteString -- ^ Current hash of the file that has the error
     }
   | InputPassportElementErrorSourceFiles -- ^ The list of attached files contains an error. The error is considered resolved when the file list changes
     { file_hashes :: Maybe [BS.ByteString] -- ^ Current hashes of all attached files

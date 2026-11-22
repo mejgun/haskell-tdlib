@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.MessageSender as MessageSender
 import qualified Data.Text as T
 
--- | Pays for upgrade of a regular gift that is owned by another user or channel chat. Returns 'TD.Data.Ok.Ok'
+-- | Pays for the upgrade of a regular gift that is owned by another user or channel chat. Returns 'TD.Data.Ok.Ok'
 data BuyGiftUpgrade
   = BuyGiftUpgrade
     { owner_id             :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel chat that owns the gift

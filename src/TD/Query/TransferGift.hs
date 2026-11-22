@@ -12,10 +12,10 @@ import qualified TD.Data.MessageSender as MessageSender
 -- | Sends an upgraded gift to another user or channel chat. Returns 'TD.Data.Ok.Ok'
 data TransferGift
   = TransferGift
-    { business_connection_id :: Maybe T.Text                      -- ^ Unique identifier of business connection on behalf of which to send the request; for bots only
+    { business_connection_id :: Maybe T.Text                      -- ^ Unique identifier of the business connection on behalf of which to send the request; for bots only
     , received_gift_id       :: Maybe T.Text                      -- ^ Identifier of the gift
     , new_owner_id           :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel chat that will receive the gift
-    , star_count             :: Maybe Int                         -- ^ The Telegram Star amount required to pay for the transfer
+    , star_count             :: Maybe Int                         -- ^ The Telegram Star amount that must be paid for the transfer
     }
   deriving (Eq, Show)
 

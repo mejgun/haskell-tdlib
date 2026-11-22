@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Changes accent color and background custom emoji of a channel chat. Requires can_change_info administrator right. Returns 'TD.Data.Ok.Ok'
+-- | Changes the accent color and background custom emoji of a channel chat. Requires can_change_info administrator right. Returns 'TD.Data.Ok.Ok'
 data SetChatAccentColor
   = SetChatAccentColor
     { chat_id                    :: Maybe Int -- ^ Chat identifier

@@ -7,13 +7,13 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes a feature available to Business user accounts
 data BusinessFeature
-  = BusinessFeatureLocation -- ^ The ability to set location
+  = BusinessFeatureLocation -- ^ The ability to set the location
   | BusinessFeatureOpeningHours -- ^ The ability to set opening hours
   | BusinessFeatureQuickReplies -- ^ The ability to use quick replies
   | BusinessFeatureGreetingMessage -- ^ The ability to set up a greeting message
   | BusinessFeatureAwayMessage -- ^ The ability to set up an away message
   | BusinessFeatureAccountLinks -- ^ The ability to create links to the business account with predefined message text
-  | BusinessFeatureStartPage -- ^ The ability to customize start page
+  | BusinessFeatureStartPage -- ^ The ability to customize the start page
   | BusinessFeatureBots -- ^ The ability to connect a bot to the account
   | BusinessFeatureEmojiStatus -- ^ The ability to show an emoji status along with the business name
   | BusinessFeatureChatFolderTags -- ^ The ability to display folder names for each chat in the chat list

@@ -10,13 +10,13 @@ import qualified TD.Data.InputStoryContent as InputStoryContent
 import qualified TD.Data.InputStoryAreas as InputStoryAreas
 import qualified TD.Data.FormattedText as FormattedText
 
--- | Changes content and caption of a story. Can be called only if story.can_be_edited == true. Returns 'TD.Data.Ok.Ok'
+-- | Changes the content and caption of a story. Can be called only if story.can_be_edited == true. Returns 'TD.Data.Ok.Ok'
 data EditStory
   = EditStory
     { story_poster_chat_id :: Maybe Int                                 -- ^ Identifier of the chat that posted the story
     , story_id             :: Maybe Int                                 -- ^ Identifier of the story to edit
     , content              :: Maybe InputStoryContent.InputStoryContent -- ^ New content of the story; pass null to keep the current content
-    , areas                :: Maybe InputStoryAreas.InputStoryAreas     -- ^ New clickable rectangle areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if story content isn't changed
+    , areas                :: Maybe InputStoryAreas.InputStoryAreas     -- ^ New clickable rectangular areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if the story content isn't changed
     , caption              :: Maybe FormattedText.FormattedText         -- ^ New story caption; pass null to keep the current caption
     }
   deriving (Eq, Show)

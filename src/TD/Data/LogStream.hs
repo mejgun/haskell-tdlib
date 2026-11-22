@@ -6,12 +6,12 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Describes a stream to which TDLib internal log is written
+-- | Describes a stream to which the TDLib internal log is written
 data LogStream
-  = LogStreamDefault -- ^ The log is written to stderr or an OS specific log
+  = LogStreamDefault -- ^ The log is written to stderr or an OS-specific log
   | LogStreamFile -- ^ The log is written to a file
-    { path            :: Maybe T.Text -- ^ Path to the file to where the internal TDLib log will be written
-    , max_file_size   :: Maybe Int    -- ^ The maximum size of the file to where the internal TDLib log is written before the file will automatically be rotated, in bytes
+    { path            :: Maybe T.Text -- ^ Path to the file to which the internal TDLib log will be written
+    , max_file_size   :: Maybe Int    -- ^ The maximum size of the file to which the internal TDLib log is written before the file will automatically be rotated, in bytes
     , redirect_stderr :: Maybe Bool   -- ^ Pass true to additionally redirect stderr to the log file. Ignored on Windows
     }
   | LogStreamEmpty -- ^ The log is written nowhere

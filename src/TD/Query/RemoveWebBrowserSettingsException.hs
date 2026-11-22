@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Removes a special handling for the opening of the specified URL. Returns 'TD.Data.Ok.Ok'
+-- | Removes special handling for the opening of the specified URL. Returns 'TD.Data.Ok.Ok'
 data RemoveWebBrowserSettingsException
   = RemoveWebBrowserSettingsException
     { url :: Maybe T.Text -- ^ URL of the website

@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Checks a match-code for an OAuth authorization request. If fails, then the authorization request has failed. Otherwise, authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest. Returns 'TD.Data.Ok.Ok'
+-- | Checks a match-code for an OAuth authorization request. If it fails, then the authorization request has failed. Otherwise, an authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest. Returns 'TD.Data.Ok.Ok'
 data CheckOauthRequestMatchCode
   = CheckOauthRequestMatchCode
     { url        :: Maybe T.Text -- ^ URL of the OAuth deep link

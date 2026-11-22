@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Removes background from the list of installed backgrounds. Returns 'TD.Data.Ok.Ok'
+-- | Removes a background from the list of installed backgrounds. Returns 'TD.Data.Ok.Ok'
 data RemoveInstalledBackground
   = RemoveInstalledBackground
     { background_id :: Maybe Int -- ^ The background identifier

@@ -11,10 +11,10 @@ import qualified Data.Text as T
 -- | Upgrades a regular gift. Returns 'TD.Data.UpgradeGiftResult.UpgradeGiftResult'
 data UpgradeGift
   = UpgradeGift
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection on behalf of which to send the request; for bots only
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection on behalf of which to send the request; for bots only
     , received_gift_id       :: Maybe T.Text -- ^ Identifier of the gift
-    , keep_original_details  :: Maybe Bool   -- ^ Pass true to keep the original gift text, sender and receiver in the upgraded gift
-    , star_count             :: Maybe Int    -- ^ The Telegram Star amount required to pay for the upgrade. If the gift has prepaid_upgrade_star_count > 0, then pass 0, otherwise, pass gift.upgrade_star_count
+    , keep_original_details  :: Maybe Bool   -- ^ Pass true to keep the original gift text, sender, and receiver in the upgraded gift
+    , star_count             :: Maybe Int    -- ^ The Telegram Star amount that must be paid for the upgrade. If the gift has prepaid_upgrade_star_count > 0, then pass 0; otherwise, pass gift.upgrade_star_count
     }
   deriving (Eq, Show)
 

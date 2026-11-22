@@ -10,7 +10,7 @@ import qualified TD.Lib.Internal as I
 -- | Changes the pinned state of a Saved Messages topic. There can be up to getOption("pinned_saved_messages_topic_count_max") pinned topics. The limit can be increased with Telegram Premium. Returns 'TD.Data.Ok.Ok'
 data ToggleSavedMessagesTopicIsPinned
   = ToggleSavedMessagesTopicIsPinned
-    { saved_messages_topic_id :: Maybe Int  -- ^ Identifier of Saved Messages topic to pin or unpin
+    { saved_messages_topic_id :: Maybe Int  -- ^ Identifier of the Saved Messages topic to pin or unpin
     , is_pinned               :: Maybe Bool -- ^ Pass true to pin the topic; pass false to unpin it
     }
   deriving (Eq, Show)

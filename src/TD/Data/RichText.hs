@@ -59,7 +59,7 @@ data RichText
     { _text            :: Maybe RichText -- ^ Text
     , bank_card_number :: Maybe T.Text   -- ^ The number of the bank card
     }
-  | RichTextTonAddress -- ^ An address in the TON blockchain
+  | RichTextTonAddress -- ^ An address on the TON blockchain
     { _text   :: Maybe RichText -- ^ Text
     , address :: Maybe T.Text   -- ^ The address
     }
@@ -77,7 +77,7 @@ data RichText
   | RichTextUrl -- ^ A rich text URL link
     { _text     :: Maybe RichText -- ^ Text
     , url       :: Maybe T.Text   -- ^ URL
-    , is_cached :: Maybe Bool     -- ^ True, if the URL has cached instant view server-side; instant view only
+    , is_cached :: Maybe Bool     -- ^ True, if the URL has a cached instant view server-side; instant view only
     }
   | RichTextEmailAddress -- ^ A rich text email address
     { _text         :: Maybe RichText -- ^ Text
@@ -120,7 +120,7 @@ data RichText
     }
   | RichTextAnchorLink -- ^ A link to an anchor on the same page
     { _text       :: Maybe RichText -- ^ The link text
-    , anchor_name :: Maybe T.Text   -- ^ The anchor name. If the name is empty, the link must bring back to top
+    , anchor_name :: Maybe T.Text   -- ^ The anchor name. If the name is empty, the link must bring back to the top
     , url         :: Maybe T.Text   -- ^ An HTTP URL that opens the anchor
     }
   | RichTexts -- ^ A concatenation of rich texts

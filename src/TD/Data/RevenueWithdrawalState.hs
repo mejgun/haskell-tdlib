@@ -8,12 +8,12 @@ import qualified Data.Text as T
 
 -- | Describes state of a revenue withdrawal
 data RevenueWithdrawalState
-  = RevenueWithdrawalStatePending -- ^ Withdrawal is pending
-  | RevenueWithdrawalStateSucceeded -- ^ Withdrawal succeeded
+  = RevenueWithdrawalStatePending -- ^ The withdrawal is pending
+  | RevenueWithdrawalStateSucceeded -- ^ The withdrawal succeeded
     { date :: Maybe Int    -- ^ Point in time (Unix timestamp) when the withdrawal was completed
     , url  :: Maybe T.Text -- ^ The URL where the withdrawal transaction can be viewed
     }
-  | RevenueWithdrawalStateFailed -- ^ Withdrawal failed
+  | RevenueWithdrawalStateFailed -- ^ The withdrawal failed
   deriving (Eq, Show)
 
 instance I.ShortShow RevenueWithdrawalState where

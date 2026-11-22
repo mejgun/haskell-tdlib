@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Deletes specified quick reply messages. Returns 'TD.Data.Ok.Ok'
+-- | Deletes the specified quick reply messages. Returns 'TD.Data.Ok.Ok'
 data DeleteQuickReplyShortcutMessages
   = DeleteQuickReplyShortcutMessages
     { shortcut_id :: Maybe Int   -- ^ Unique identifier of the quick reply shortcut to which the messages belong

@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns token of a managed bot; for bots only. Returns 'TD.Data.Text.Text'
+-- | Returns the token of a managed bot; for bots only. Returns 'TD.Data.Text.Text'
 data GetManagedBotToken
   = GetManagedBotToken
     { bot_user_id :: Maybe Int  -- ^ Identifier of the managed bot

@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ConnectedWebsite as ConnectedWebsite
 
 data ConnectedWebsites
-  = ConnectedWebsites -- ^ Contains a list of websites the current user is logged in with Telegram
+  = ConnectedWebsites -- ^ Contains a list of websites the current user is logged in to with Telegram
     { websites :: Maybe [ConnectedWebsite.ConnectedWebsite] -- ^ List of connected websites
     }
   deriving (Eq, Show)

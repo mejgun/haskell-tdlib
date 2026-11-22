@@ -13,8 +13,8 @@ data KeyboardButtonType
   | KeyboardButtonTypeRequestPhoneNumber -- ^ A button that sends the user's phone number when pressed; available only in private chats
   | KeyboardButtonTypeRequestLocation -- ^ A button that sends the user's location when pressed; available only in private chats
   | KeyboardButtonTypeRequestPoll -- ^ A button that allows the user to create and send a poll when pressed; available only in private chats
-    { force_regular :: Maybe Bool -- ^ If true, only regular polls must be allowed to create
-    , force_quiz    :: Maybe Bool -- ^ If true, only polls in quiz mode must be allowed to create
+    { force_regular :: Maybe Bool -- ^ If true, only regular polls must be allowed to be created
+    , force_quiz    :: Maybe Bool -- ^ If true, only polls in quiz mode must be allowed to be created
     }
   | KeyboardButtonTypeRequestUsers -- ^ A button that requests users to be shared by the current user; available only in private chats. Use the method shareUsersWithBot to complete the request
     { _id                      :: Maybe Int  -- ^ Unique button identifier
@@ -23,9 +23,9 @@ data KeyboardButtonType
     , restrict_user_is_premium :: Maybe Bool -- ^ True, if the shared users must or must not be Telegram Premium users
     , user_is_premium          :: Maybe Bool -- ^ True, if the shared users must be Telegram Premium users; otherwise, the shared users must not be Telegram Premium users. Ignored if restrict_user_is_premium is false
     , max_quantity             :: Maybe Int  -- ^ The maximum number of users to share
-    , request_name             :: Maybe Bool -- ^ Pass true to request name of the users; bots only
-    , request_username         :: Maybe Bool -- ^ Pass true to request username of the users; bots only
-    , request_photo            :: Maybe Bool -- ^ Pass true to request photo of the users; bots only
+    , request_name             :: Maybe Bool -- ^ Pass true to request the names of the users; bots only
+    , request_username         :: Maybe Bool -- ^ Pass true to request the usernames of the users; bots only
+    , request_photo            :: Maybe Bool -- ^ Pass true to request the photos of the users; bots only
     }
   | KeyboardButtonTypeRequestChat -- ^ A button that requests a chat to be shared by the current user; available only in private chats. Use the method shareChatWithBot to complete the request
     { _id                        :: Maybe Int                                             -- ^ Unique button identifier
@@ -38,9 +38,9 @@ data KeyboardButtonType
     , user_administrator_rights  :: Maybe ChatAdministratorRights.ChatAdministratorRights -- ^ Expected user administrator rights in the chat; may be null if they aren't restricted
     , bot_administrator_rights   :: Maybe ChatAdministratorRights.ChatAdministratorRights -- ^ Expected bot administrator rights in the chat; may be null if they aren't restricted
     , bot_is_member              :: Maybe Bool                                            -- ^ True, if the bot must be a member of the chat; for basic group and supergroup chats only
-    , request_title              :: Maybe Bool                                            -- ^ Pass true to request title of the chat; bots only
-    , request_username           :: Maybe Bool                                            -- ^ Pass true to request username of the chat; bots only
-    , request_photo              :: Maybe Bool                                            -- ^ Pass true to request photo of the chat; bots only
+    , request_title              :: Maybe Bool                                            -- ^ Pass true to request the title of the chat; bots only
+    , request_username           :: Maybe Bool                                            -- ^ Pass true to request the username of the chat; bots only
+    , request_photo              :: Maybe Bool                                            -- ^ Pass true to request the photo of the chat; bots only
     }
   | KeyboardButtonTypeRequestManagedBot -- ^ A button that requests creation of a managed bot by the current user; available only in private chats. Use the method createBot to complete the request
     { _id                :: Maybe Int    -- ^ Unique button identifier

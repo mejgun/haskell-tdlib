@@ -8,7 +8,7 @@ import qualified TD.Data.MessageSender as MessageSender
 import qualified TD.Data.FormattedText as FormattedText
 
 data GiftAuctionAcquiredGift
-  = GiftAuctionAcquiredGift -- ^ Represents a gift that was acquired by the current user on an auction
+  = GiftAuctionAcquiredGift -- ^ Represents a gift that was acquired by the current user at an auction
     { receiver_id            :: Maybe MessageSender.MessageSender -- ^ Receiver of the gift
     , date                   :: Maybe Int                         -- ^ Point in time (Unix timestamp) when the gift was acquired
     , star_count             :: Maybe Int                         -- ^ The number of Telegram Stars that were paid for the gift

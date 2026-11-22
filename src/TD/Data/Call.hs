@@ -8,8 +8,8 @@ import qualified TD.Data.CallState as CallState
 
 data Call
   = Call -- ^ Describes a call
-    { _id         :: Maybe Int                 -- ^ Call identifier, not persistent
-    , unique_id   :: Maybe Int                 -- ^ Persistent unique call identifier; 0 if isn't assigned yet by the server
+    { _id         :: Maybe Int                 -- ^ Call identifier; not persistent
+    , unique_id   :: Maybe Int                 -- ^ Persistent unique call identifier; 0 if it isn't assigned yet by the server
     , user_id     :: Maybe Int                 -- ^ User identifier of the other call participant
     , is_outgoing :: Maybe Bool                -- ^ True, if the call is outgoing
     , is_video    :: Maybe Bool                -- ^ True, if the call is a video call

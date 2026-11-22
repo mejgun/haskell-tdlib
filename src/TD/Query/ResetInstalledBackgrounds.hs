@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Resets list of installed backgrounds to its default value. Returns 'TD.Data.Ok.Ok'
+-- | Resets the list of installed backgrounds to its default value. Returns 'TD.Data.Ok.Ok'
 data ResetInstalledBackgrounds
   = ResetInstalledBackgrounds
   deriving (Eq, Show)

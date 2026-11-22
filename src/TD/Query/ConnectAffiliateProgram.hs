@@ -12,7 +12,7 @@ import qualified TD.Data.AffiliateType as AffiliateType
 data ConnectAffiliateProgram
   = ConnectAffiliateProgram
     { affiliate   :: Maybe AffiliateType.AffiliateType -- ^ The affiliate to which the affiliate program will be connected
-    , bot_user_id :: Maybe Int                         -- ^ Identifier of the bot, which affiliate program is connected
+    , bot_user_id :: Maybe Int                         -- ^ Identifier of the bot whose affiliate program is connected
     }
   deriving (Eq, Show)
 

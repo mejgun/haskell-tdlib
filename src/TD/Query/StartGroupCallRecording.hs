@@ -14,7 +14,7 @@ data StartGroupCallRecording
     { group_call_id            :: Maybe Int    -- ^ Group call identifier
     , title                    :: Maybe T.Text -- ^ Group call recording title; 0-64 characters
     , record_video             :: Maybe Bool   -- ^ Pass true to record a video file instead of an audio file
-    , use_portrait_orientation :: Maybe Bool   -- ^ Pass true to use portrait orientation for video instead of landscape one
+    , use_portrait_orientation :: Maybe Bool   -- ^ Pass true to use portrait orientation for video instead of the landscape one
     }
   deriving (Eq, Show)
 

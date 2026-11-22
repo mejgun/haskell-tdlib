@@ -12,13 +12,13 @@ data AuthenticationCodeType
   = AuthenticationCodeTypeTelegramMessage -- ^ A digit-only authentication code is delivered via a private Telegram message, which can be viewed from another active session
     { _length :: Maybe Int -- ^ Length of the code
     }
-  | AuthenticationCodeTypeSms -- ^ A digit-only authentication code is delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code
+  | AuthenticationCodeTypeSms -- ^ A digit-only authentication code is delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code
     { _length :: Maybe Int -- ^ Length of the code
     }
-  | AuthenticationCodeTypeSmsWord -- ^ An authentication code is a word delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code
+  | AuthenticationCodeTypeSmsWord -- ^ An authentication code is a word delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code
     { first_letter :: Maybe T.Text -- ^ The first letters of the word if known
     }
-  | AuthenticationCodeTypeSmsPhrase -- ^ An authentication code is a phrase from multiple words delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code
+  | AuthenticationCodeTypeSmsPhrase -- ^ An authentication code is a phrase of multiple words delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code
     { first_word :: Maybe T.Text -- ^ The first word of the phrase if known
     }
   | AuthenticationCodeTypeCall -- ^ A digit-only authentication code is delivered via a phone call to the specified phone number
@@ -40,8 +40,8 @@ data AuthenticationCodeType
     , _length                        :: Maybe Int                                                                       -- ^ Length of the code
     }
   | AuthenticationCodeTypeFirebaseIos -- ^ A digit-only authentication code is delivered via Firebase Authentication to the official iOS application
-    { receipt      :: Maybe T.Text -- ^ Receipt of successful application token validation to compare with receipt from push notification
-    , push_timeout :: Maybe Int    -- ^ Time after the next authentication method is expected to be used if verification push notification isn't received, in seconds
+    { receipt      :: Maybe T.Text -- ^ Receipt of successful application token validation to compare with the receipt from a push notification
+    , push_timeout :: Maybe Int    -- ^ Time after which the next authentication method is expected to be used if the verification push notification isn't received, in seconds
     , _length      :: Maybe Int    -- ^ Length of the code
     }
   deriving (Eq, Show)

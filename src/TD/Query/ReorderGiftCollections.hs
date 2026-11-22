@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.MessageSender as MessageSender
 
--- | Changes order of gift collections. If the collections are owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns 'TD.Data.Ok.Ok'
+-- | Changes the order of gift collections. If the collections are owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns 'TD.Data.Ok.Ok'
 data ReorderGiftCollections
   = ReorderGiftCollections
     { owner_id       :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the channel chat that owns the collection

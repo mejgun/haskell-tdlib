@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data StoryFullId
-  = StoryFullId -- ^ Contains identifier of a story along with identifier of the chat that posted it
+  = StoryFullId -- ^ Contains the identifier of a story along with the identifier of the chat that posted it
     { poster_chat_id :: Maybe Int -- ^ Identifier of the chat that posted the story
     , story_id       :: Maybe Int -- ^ Unique story identifier among stories of the chat
     }

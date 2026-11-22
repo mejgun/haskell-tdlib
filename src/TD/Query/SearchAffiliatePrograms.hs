@@ -10,12 +10,12 @@ import qualified TD.Data.AffiliateType as AffiliateType
 import qualified TD.Data.AffiliateProgramSortOrder as AffiliateProgramSortOrder
 import qualified Data.Text as T
 
--- | Searches affiliate programs that can be connected to the given affiliate. Returns 'TD.Data.FoundAffiliatePrograms.FoundAffiliatePrograms'
+-- | Searches for affiliate programs that can be connected to the given affiliate. Returns 'TD.Data.FoundAffiliatePrograms.FoundAffiliatePrograms'
 data SearchAffiliatePrograms
   = SearchAffiliatePrograms
-    { affiliate  :: Maybe AffiliateType.AffiliateType                         -- ^ The affiliate for which affiliate programs are searched for
+    { affiliate  :: Maybe AffiliateType.AffiliateType                         -- ^ The affiliate for which affiliate programs are searched
     , sort_order :: Maybe AffiliateProgramSortOrder.AffiliateProgramSortOrder -- ^ Sort order for the results
-    , offset     :: Maybe T.Text                                              -- ^ Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results
+    , offset     :: Maybe T.Text                                              -- ^ Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results
     , limit      :: Maybe Int                                                 -- ^ The maximum number of affiliate programs to return
     }
   deriving (Eq, Show)

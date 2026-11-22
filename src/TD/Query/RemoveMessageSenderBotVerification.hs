@@ -11,8 +11,8 @@ import qualified TD.Data.MessageSender as MessageSender
 -- | Removes the verification status of a user or a chat by an owned bot. Returns 'TD.Data.Ok.Ok'
 data RemoveMessageSenderBotVerification
   = RemoveMessageSenderBotVerification
-    { bot_user_id :: Maybe Int                         -- ^ Identifier of the owned bot, which verified the user or the chat
-    , verified_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the supergroup or channel chat, which verification is removed
+    { bot_user_id :: Maybe Int                         -- ^ Identifier of the owned bot that verified the user or the chat
+    , verified_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the supergroup or channel chat whose verification is removed
     }
   deriving (Eq, Show)
 

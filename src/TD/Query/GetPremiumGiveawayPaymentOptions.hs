@@ -6,10 +6,10 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns available options for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members. Returns 'TD.Data.PremiumGiveawayPaymentOptions.PremiumGiveawayPaymentOptions'
+-- | Returns available options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members. Returns 'TD.Data.PremiumGiveawayPaymentOptions.PremiumGiveawayPaymentOptions'
 data GetPremiumGiveawayPaymentOptions
   = GetPremiumGiveawayPaymentOptions
-    { boosted_chat_id :: Maybe Int -- ^ Identifier of the supergroup or channel chat, which will be automatically boosted by receivers of the gift codes and which is administered by the user
+    { boosted_chat_id :: Maybe Int -- ^ Identifier of the supergroup or channel chat that will be automatically boosted by receivers of the gift codes and that is administered by the user
     }
   deriving (Eq, Show)
 

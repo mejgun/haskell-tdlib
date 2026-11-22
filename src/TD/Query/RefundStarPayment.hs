@@ -8,10 +8,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Refunds a previously done payment in Telegram Stars; for bots only. Returns 'TD.Data.Ok.Ok'
+-- | Refunds a previously made payment in Telegram Stars; for bots only. Returns 'TD.Data.Ok.Ok'
 data RefundStarPayment
   = RefundStarPayment
-    { user_id                    :: Maybe Int    -- ^ Identifier of the user who did the payment
+    { user_id                    :: Maybe Int    -- ^ Identifier of the user who made the payment
     , telegram_payment_charge_id :: Maybe T.Text -- ^ Telegram payment identifier
     }
   deriving (Eq, Show)

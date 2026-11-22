@@ -8,7 +8,7 @@ import qualified Data.Text as T
 
 -- | Describes the reason why a web proxy carrier failed
 data WebProxyCarrierError
-  = WebProxyCarrierErrorUnsupported -- ^ The application can't open the carrier, because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again
+  = WebProxyCarrierErrorUnsupported -- ^ The application can't open the carrier because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again
   | WebProxyCarrierErrorPaused -- ^ The application can't open the carrier now, for example, because it is in the background; TDLib will request it again after the next call to setNetworkType or after a delay
   | WebProxyCarrierErrorLoadFailed -- ^ The page failed to load: a network, TLS, or HTTP error, or a forbidden navigation
     { message :: Maybe T.Text -- ^ The error to be logged; must not contain the URL

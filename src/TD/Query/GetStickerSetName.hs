@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns name of a sticker set by its identifier. Returns 'TD.Data.Text.Text'
+-- | Returns the name of a sticker set by its identifier. Returns 'TD.Data.Text.Text'
 data GetStickerSetName
   = GetStickerSetName
     { set_id :: Maybe Int -- ^ Identifier of the sticker set

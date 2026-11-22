@@ -11,7 +11,7 @@ data ChatEvent
   = ChatEvent -- ^ Represents a chat event
     { _id       :: Maybe Int                             -- ^ Chat event identifier
     , date      :: Maybe Int                             -- ^ Point in time (Unix timestamp) when the event happened
-    , member_id :: Maybe MessageSender.MessageSender     -- ^ Identifier of the user or chat who performed the action
+    , member_id :: Maybe MessageSender.MessageSender     -- ^ Identifier of the user or chat that performed the action
     , action    :: Maybe ChatEventAction.ChatEventAction -- ^ The action
     }
   deriving (Eq, Show)

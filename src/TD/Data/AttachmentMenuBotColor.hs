@@ -6,7 +6,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data AttachmentMenuBotColor
-  = AttachmentMenuBotColor -- ^ Describes a color to highlight a bot added to attachment menu
+  = AttachmentMenuBotColor -- ^ Describes a color to highlight a bot added to the attachment menu
     { light_color :: Maybe Int -- ^ Color in the RGB format for light themes
     , dark_color  :: Maybe Int -- ^ Color in the RGB format for dark themes
     }

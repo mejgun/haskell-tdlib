@@ -10,8 +10,8 @@ import qualified Data.Text as T
 data PhoneNumberInfo
   = PhoneNumberInfo -- ^ Contains information about a phone number
     { country                :: Maybe CountryInfo.CountryInfo -- ^ Information about the country to which the phone number belongs; may be null
-    , country_calling_code   :: Maybe T.Text                  -- ^ The part of the phone number denoting country calling code or its part
-    , formatted_phone_number :: Maybe T.Text                  -- ^ The phone number without country calling code formatted accordingly to local rules. Expected digits are returned as '-', but even more digits might be entered by the user
+    , country_calling_code   :: Maybe T.Text                  -- ^ The part of the phone number denoting the country calling code or a part of it
+    , formatted_phone_number :: Maybe T.Text                  -- ^ The phone number without the country calling code formatted according to local rules. Expected digits are returned as '-', but even more digits might be entered by the user
     , is_anonymous           :: Maybe Bool                    -- ^ True, if the phone number was bought at https://fragment.com and isn't tied to a SIM card. Information about the phone number can be received using getCollectibleItemInfo
     }
   deriving (Eq, Show)

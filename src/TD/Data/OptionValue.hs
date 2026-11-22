@@ -11,7 +11,7 @@ data OptionValue
   = OptionValueBoolean -- ^ Represents a boolean option
     { value :: Maybe Bool -- ^ The value of the option
     }
-  | OptionValueEmpty -- ^ Represents an unknown option or an option which has a default value
+  | OptionValueEmpty -- ^ Represents an unknown option or an option that has a default value
   | OptionValueInteger -- ^ Represents an integer option
     { _value :: Maybe Int -- ^ The value of the option
     }

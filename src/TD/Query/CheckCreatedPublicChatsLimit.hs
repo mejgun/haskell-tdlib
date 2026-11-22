@@ -10,7 +10,7 @@ import qualified TD.Data.PublicChatType as PublicChatType
 -- | Checks whether the maximum number of owned public chats has been reached. Returns corresponding error if the limit was reached. The limit can be increased with Telegram Premium. Returns 'TD.Data.Ok.Ok'
 data CheckCreatedPublicChatsLimit
   = CheckCreatedPublicChatsLimit
-    { _type :: Maybe PublicChatType.PublicChatType -- ^ Type of the public chats, for which to check the limit
+    { _type :: Maybe PublicChatType.PublicChatType -- ^ Type of the public chats for which to check the limit
     }
   deriving (Eq, Show)
 

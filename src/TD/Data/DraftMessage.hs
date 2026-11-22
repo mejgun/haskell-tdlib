@@ -12,7 +12,7 @@ import qualified TD.Data.InputSuggestedPostInfo as InputSuggestedPostInfo
 
 data DraftMessage
   = DraftMessage -- ^ Contains information about a message draft
-    { reply_to            :: Maybe InputMessageReplyTo.InputMessageReplyTo       -- ^ Information about the message to be replied; inputMessageReplyToStory is unsupported; may be null if none
+    { reply_to            :: Maybe InputMessageReplyTo.InputMessageReplyTo       -- ^ Information about the message to be replied to; inputMessageReplyToStory is unsupported; may be null if none
     , date                :: Maybe Int                                           -- ^ Point in time (Unix timestamp) when the draft was created
     , content             :: Maybe DraftMessageContent.DraftMessageContent       -- ^ Content of the message draft
     , effect_id           :: Maybe Int                                           -- ^ Identifier of the effect to apply to the message when it is sent; 0 if none

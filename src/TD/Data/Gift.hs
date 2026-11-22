@@ -15,19 +15,19 @@ data Gift
     , publisher_chat_id       :: Maybe Int                                   -- ^ Identifier of the chat that published the gift; 0 if none
     , sticker                 :: Maybe Sticker.Sticker                       -- ^ The sticker representing the gift
     , star_count              :: Maybe Int                                   -- ^ Number of Telegram Stars that must be paid for the gift
-    , default_sell_star_count :: Maybe Int                                   -- ^ Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default. If the gift was paid with just bought Telegram Stars, then full value can be claimed
+    , default_sell_star_count :: Maybe Int                                   -- ^ Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default. If the gift was paid for with just bought Telegram Stars, then the full value can be claimed
     , upgrade_star_count      :: Maybe Int                                   -- ^ Number of Telegram Stars that must be paid to upgrade the gift; 0 if upgrade isn't possible
     , upgrade_variant_count   :: Maybe Int                                   -- ^ Number of unique gift variants that are available for the upgraded gift; 0 if unknown
     , has_colors              :: Maybe Bool                                  -- ^ True, if the gift can be used to customize the user's name, and backgrounds of profile photo, reply header, and link preview
     , is_for_birthday         :: Maybe Bool                                  -- ^ True, if the gift is a birthday gift
     , is_premium              :: Maybe Bool                                  -- ^ True, if the gift can be bought only by Telegram Premium subscribers
-    , auction_info            :: Maybe GiftAuction.GiftAuction               -- ^ Information about the auction on which the gift can be purchased; may be null if the gift can be purchased directly
-    , next_send_date          :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the gift can be sent next time by the current user; may be 0 or a date in the past. If the date is in the future, then call canSendGift to get the reason, why the gift can't be sent now
+    , auction_info            :: Maybe GiftAuction.GiftAuction               -- ^ Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly
+    , next_send_date          :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now
     , user_limits             :: Maybe GiftPurchaseLimits.GiftPurchaseLimits -- ^ Number of times the gift can be purchased by the current user; may be null if not limited
     , overall_limits          :: Maybe GiftPurchaseLimits.GiftPurchaseLimits -- ^ Number of times the gift can be purchased by all users; may be null if not limited
     , background              :: Maybe GiftBackground.GiftBackground         -- ^ Background of the gift; may be null if the gift has no background
-    , first_send_date         :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the gift was sent for the first time; for sold out gifts only
-    , last_send_date          :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the gift was sent for the last time; for sold out gifts only
+    , first_send_date         :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only
+    , last_send_date          :: Maybe Int                                   -- ^ Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only
     }
   deriving (Eq, Show)
 

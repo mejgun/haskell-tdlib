@@ -9,7 +9,7 @@ import qualified Data.Text as T
 
 -- | Describes an in-store transaction
 data StoreTransaction
-  = StoreTransactionAppStore -- ^ A purchase through App Store
+  = StoreTransactionAppStore -- ^ A purchase through the App Store
     { receipt :: Maybe BS.ByteString -- ^ App Store receipt
     }
   | StoreTransactionGooglePlay -- ^ A purchase through Google Play

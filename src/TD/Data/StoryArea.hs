@@ -8,7 +8,7 @@ import qualified TD.Data.AreaPosition as AreaPosition
 import qualified TD.Data.StoryAreaType as StoryAreaType
 
 data StoryArea
-  = StoryArea -- ^ Describes a clickable rectangle area on a story media
+  = StoryArea -- ^ Describes a clickable rectangular area on story media
     { position :: Maybe AreaPosition.AreaPosition   -- ^ Position of the area
     , _type    :: Maybe StoryAreaType.StoryAreaType -- ^ Type of the area
     }

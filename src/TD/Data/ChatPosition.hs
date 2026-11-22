@@ -10,7 +10,7 @@ import qualified TD.Data.ChatSource as ChatSource
 data ChatPosition
   = ChatPosition -- ^ Describes a position of a chat in a chat list
     { list      :: Maybe ChatList.ChatList     -- ^ The chat list
-    , order     :: Maybe Int                   -- ^ A parameter used to determine order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order
+    , order     :: Maybe Int                   -- ^ A parameter used to determine the order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order
     , is_pinned :: Maybe Bool                  -- ^ True, if the chat is pinned in the chat list
     , source    :: Maybe ChatSource.ChatSource -- ^ Source of the chat in the chat list; may be null
     }

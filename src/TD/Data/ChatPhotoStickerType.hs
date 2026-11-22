@@ -5,13 +5,13 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Describes type of sticker, which was used to create a chat photo
+-- | Describes type of sticker that was used to create a chat photo
 data ChatPhotoStickerType
-  = ChatPhotoStickerTypeRegularOrMask -- ^ Information about the sticker, which was used to create the chat photo
+  = ChatPhotoStickerTypeRegularOrMask -- ^ Information about the sticker that was used to create the chat photo
     { sticker_set_id :: Maybe Int -- ^ Sticker set identifier
     , sticker_id     :: Maybe Int -- ^ Identifier of the sticker in the set
     }
-  | ChatPhotoStickerTypeCustomEmoji -- ^ Information about the custom emoji, which was used to create the chat photo
+  | ChatPhotoStickerTypeCustomEmoji -- ^ Information about the custom emoji that was used to create the chat photo
     { custom_emoji_id :: Maybe Int -- ^ Identifier of the custom emoji
     }
   deriving (Eq, Show)

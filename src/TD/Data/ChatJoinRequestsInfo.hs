@@ -8,7 +8,7 @@ import qualified TD.Lib.Internal as I
 data ChatJoinRequestsInfo
   = ChatJoinRequestsInfo -- ^ Contains information about pending join requests for a chat
     { total_count :: Maybe Int   -- ^ Total number of pending join requests
-    , user_ids    :: Maybe [Int] -- ^ Identifiers of at most 3 users sent the newest pending join requests
+    , user_ids    :: Maybe [Int] -- ^ Identifiers of at most 3 users who sent the newest pending join requests
     }
   deriving (Eq, Show)
 

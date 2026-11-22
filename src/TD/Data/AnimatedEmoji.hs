@@ -9,11 +9,11 @@ import qualified TD.Data.File as File
 
 data AnimatedEmoji
   = AnimatedEmoji -- ^ Describes an animated or custom representation of an emoji
-    { sticker          :: Maybe Sticker.Sticker -- ^ Sticker for the emoji; may be null if yet unknown for a custom emoji. If the sticker is a custom emoji, then it can have arbitrary format
+    { sticker          :: Maybe Sticker.Sticker -- ^ Sticker for the emoji; may be null if yet unknown for a custom emoji. If the sticker is a custom emoji, then it can have an arbitrary format
     , sticker_width    :: Maybe Int             -- ^ Expected width of the sticker, which can be used if the sticker is null
     , sticker_height   :: Maybe Int             -- ^ Expected height of the sticker, which can be used if the sticker is null
-    , fitzpatrick_type :: Maybe Int             -- ^ Emoji modifier fitzpatrick type; 0-6; 0 if none
-    , sound            :: Maybe File.File       -- ^ File containing the sound to be played when the sticker is clicked; may be null. The sound is encoded with the Opus codec, and stored inside an OGG container
+    , fitzpatrick_type :: Maybe Int             -- ^ Emoji modifier Fitzpatrick type; 0-6; 0 if none
+    , sound            :: Maybe File.File       -- ^ File containing the sound to be played when the sticker is clicked; may be null. The sound is encoded with the Opus codec and stored inside an OGG container
     , is_regular_emoji :: Maybe Bool            -- ^ True, if the emoji is a regular emoji
     }
   deriving (Eq, Show)

@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.Photo as Photo
 import qualified TD.Data.Video as Video
 
--- | Describes a media from a link preview album
+-- | Describes media from a link preview album
 data LinkPreviewAlbumMedia
   = LinkPreviewAlbumMediaPhoto -- ^ The media is a photo
     { photo :: Maybe Photo.Photo -- ^ Photo description

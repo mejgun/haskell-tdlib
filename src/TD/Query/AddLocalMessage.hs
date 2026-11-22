@@ -15,7 +15,7 @@ data AddLocalMessage
   = AddLocalMessage
     { chat_id               :: Maybe Int                                     -- ^ Target chat; channel direct messages chats aren't supported
     , sender_id             :: Maybe MessageSender.MessageSender             -- ^ Identifier of the sender of the message
-    , reply_to              :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message or story to be replied; pass null if none
+    , reply_to              :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message or story to be replied to; pass null if none
     , disable_notification  :: Maybe Bool                                    -- ^ Pass true to disable notification for the message
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be added
     }

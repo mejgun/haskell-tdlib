@@ -8,7 +8,7 @@ import qualified Data.Text as T
 import qualified TD.Data.UpgradedGiftBackdropColors as UpgradedGiftBackdropColors
 
 data ProfileShareThemeBackdrop
-  = ProfileShareThemeBackdrop -- ^ Describes a backdrop, which can be used as a background of a theme of the screen for sharing a link to a user or a chat
+  = ProfileShareThemeBackdrop -- ^ Describes a backdrop that can be used as a background of a theme of the screen for sharing a link to a user or a chat
     { _id    :: Maybe Int                                                   -- ^ Unique identifier of the backdrop
     , name   :: Maybe T.Text                                                -- ^ Name of the backdrop
     , colors :: Maybe UpgradedGiftBackdropColors.UpgradedGiftBackdropColors -- ^ Colors of the backdrop

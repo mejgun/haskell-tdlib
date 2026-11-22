@@ -9,10 +9,10 @@ import qualified Data.Text as T
 -- | Represents a data item to share with a dApp
 data TonConnectConnectItem
   = TonConnectConnectItemAddress -- ^ Address of the wallet
-    { network :: Maybe T.Text -- ^ Stringified TON network global_id (e.g. "-239" for mainnet); may be empty
+    { network :: Maybe T.Text -- ^ Stringified TON network global_id (e.g., "-239" for mainnet); may be empty
     }
   | TonConnectConnectItemProof -- ^ Proof of the wallet ownership
-    { payload :: Maybe T.Text -- ^ Payload to be used for the proof (e.g. nonce + expiration timestamp)
+    { payload :: Maybe T.Text -- ^ Payload to be used for the proof (e.g., nonce + expiration timestamp)
     }
   deriving (Eq, Show)
 

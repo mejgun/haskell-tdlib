@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.TonCenterApiRequestType as TonCenterApiRequestType
 
--- | Sends a request to TON Center API and returns its response in JSON format. Returns 'TD.Data.Text.Text'
+-- | Sends a request to the TON Center API and returns its response in JSON format. Returns 'TD.Data.Text.Text'
 data SendTonCenterApiRequest
   = SendTonCenterApiRequest
     { endpoint :: Maybe T.Text                                          -- ^ The path of the requested endpoint. See https://toncenter.com/api/v3/index.html for the list of supported endpoints

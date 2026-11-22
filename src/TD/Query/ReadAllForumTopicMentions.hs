@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data ReadAllForumTopicMentions
   = ReadAllForumTopicMentions
     { chat_id        :: Maybe Int -- ^ Chat identifier
-    , forum_topic_id :: Maybe Int -- ^ Forum topic identifier in which mentions are marked as read
+    , forum_topic_id :: Maybe Int -- ^ Identifier of the forum topic in which mentions are marked as read
     }
   deriving (Eq, Show)
 

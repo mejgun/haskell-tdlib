@@ -5,7 +5,7 @@ cabal-version: 1.12
 -- see: https://github.com/sol/hpack
 
 name:           haskell-tdlib
-version:        2.1.30.0
+version:        2.1.31.0
 synopsis:       Binding to the Telegram Database Library
 description:    Please see the README on GitHub at <https://github.com/mejgun/haskell-tdlib>
 category:       Network
@@ -82,6 +82,7 @@ library
       TD.Data.Birthdate
       TD.Data.BlockList
       TD.Data.BotAccessSettings
+      TD.Data.BotCallbackQueryMode
       TD.Data.BotCommand
       TD.Data.BotCommands
       TD.Data.BotCommandScope
@@ -90,6 +91,7 @@ library
       TD.Data.BotMediaPreviewInfo
       TD.Data.BotMediaPreviews
       TD.Data.BotMenuButton
+      TD.Data.BotSetting
       TD.Data.BotVerification
       TD.Data.BotVerificationParameters
       TD.Data.BotWriteAccessAllowReason
@@ -180,6 +182,7 @@ library
       TD.Data.ChatMembers
       TD.Data.ChatMembersFilter
       TD.Data.ChatMemberStatus
+      TD.Data.ChatMessageCounts
       TD.Data.ChatMessageSender
       TD.Data.ChatMessageSenders
       TD.Data.ChatNotificationSettings
@@ -322,6 +325,9 @@ library
       TD.Data.GiftCollections
       TD.Data.GiftForResale
       TD.Data.GiftForResaleOrder
+      TD.Data.GiftOnChainPurchaseOfferState
+      TD.Data.GiftOnChainPurchaseOfferTransaction
+      TD.Data.GiftOnChainSaleTransaction
       TD.Data.GiftPurchaseLimits
       TD.Data.GiftPurchaseOfferState
       TD.Data.GiftResaleParameters
@@ -636,6 +642,8 @@ library
       TD.Data.SharedUser
       TD.Data.ShippingOption
       TD.Data.SpeechRecognitionLanguages
+      TD.Data.SpeechRecognitionModel
+      TD.Data.SpeechRecognitionModels
       TD.Data.SpeechRecognitionResult
       TD.Data.SponsoredChat
       TD.Data.SponsoredChats
@@ -716,6 +724,7 @@ library
       TD.Data.TestVectorString
       TD.Data.TestVectorStringObject
       TD.Data.Text
+      TD.Data.TextCompositionParameters
       TD.Data.TextCompositionStyle
       TD.Data.TextCompositionStyleExample
       TD.Data.TextEntities
@@ -751,12 +760,14 @@ library
       TD.Data.TonNft
       TD.Data.TonNftAttribute
       TD.Data.TonNfts
+      TD.Data.TonSmartContractInitialState
       TD.Data.TonTransaction
       TD.Data.TonTransactions
       TD.Data.TonTransactionType
       TD.Data.TonWalletCard
       TD.Data.TonWalletCardSticker
       TD.Data.TonWalletGaslessTransfersInfo
+      TD.Data.TonWalletMessage
       TD.Data.TonWalletOwnershipProof
       TD.Data.TonWalletOwnershipProofChallenge
       TD.Data.TonWalletSecretPhrase
@@ -839,6 +850,7 @@ library
       TD.Lib
       TD.Lib.Internal
       TD.Query.AcceptCall
+      TD.Query.AcceptGiftOnChainPurchaseOffer
       TD.Query.AcceptOauthRequest
       TD.Query.AcceptTermsOfService
       TD.Query.ActivateStoryStealthMode
@@ -901,6 +913,7 @@ library
       TD.Query.BuyGiftUpgrade
       TD.Query.CanBotSendMessages
       TD.Query.CancelDownloadFile
+      TD.Query.CancelGiftOnChainPurchaseOffer
       TD.Query.CancelPasswordReset
       TD.Query.CancelPreliminaryUploadFile
       TD.Query.CancelRecoveryEmailAddressVerification
@@ -993,6 +1006,7 @@ library
       TD.Query.CreateTonConnectSession
       TD.Query.CreateUserTonWallet
       TD.Query.CreateVideoChat
+      TD.Query.DeclineGiftOnChainPurchaseOffer
       TD.Query.DeclineGroupCallInvitation
       TD.Query.DeclineOauthRequest
       TD.Query.DeclineSuggestedPost
@@ -1183,6 +1197,7 @@ library
       TD.Query.GetChatMessageByDate
       TD.Query.GetChatMessageCalendar
       TD.Query.GetChatMessageCount
+      TD.Query.GetChatMessageCounts
       TD.Query.GetChatMessagePosition
       TD.Query.GetChatNotificationSettingsExceptions
       TD.Query.GetChatOwnerAfterLeaving
@@ -1249,6 +1264,7 @@ library
       TD.Query.GetForumTopicDefaultIcons
       TD.Query.GetForumTopicHistory
       TD.Query.GetForumTopicLink
+      TD.Query.GetForumTopicPopularIcons
       TD.Query.GetForumTopics
       TD.Query.GetFullRichMessage
       TD.Query.GetGameHighScores
@@ -1256,6 +1272,10 @@ library
       TD.Query.GetGiftAuctionState
       TD.Query.GetGiftChatThemes
       TD.Query.GetGiftCollections
+      TD.Query.GetGiftMintingUrl
+      TD.Query.GetGiftOnChainDelistingTransaction
+      TD.Query.GetGiftOnChainListingTransaction
+      TD.Query.GetGiftOnChainPurchaseTransaction
       TD.Query.GetGiftsForCrafting
       TD.Query.GetGiftUpgradePreview
       TD.Query.GetGiveawayInfo
@@ -1389,6 +1409,7 @@ library
       TD.Query.GetSearchSponsoredChats
       TD.Query.GetSecretChat
       TD.Query.GetSpeechRecognitionLanguages
+      TD.Query.GetSpeechRecognitionModels
       TD.Query.GetStakeDiceState
       TD.Query.GetStarAdAccountUrl
       TD.Query.GetStarGiftPaymentOptions
@@ -1453,7 +1474,6 @@ library
       TD.Query.GetUpgradedGiftsPromotionalAnimation
       TD.Query.GetUpgradedGiftValueInfo
       TD.Query.GetUpgradedGiftVariants
-      TD.Query.GetUpgradedGiftWithdrawalUrl
       TD.Query.GetUser
       TD.Query.GetUserChatBoosts
       TD.Query.GetUserFullInfo
@@ -1480,6 +1500,7 @@ library
       TD.Query.ImportMessages
       TD.Query.IncreaseGiftAuctionBid
       TD.Query.InviteGroupCallParticipant
+      TD.Query.InviteUsersToBot
       TD.Query.InviteVideoChatParticipants
       TD.Query.IsLoginEmailAddressRequired
       TD.Query.IsProfileAudio
@@ -1504,6 +1525,7 @@ library
       TD.Query.LoadTonWalletState
       TD.Query.LogOut
       TD.Query.MarkChecklistTasksAsDone
+      TD.Query.MintGift
       TD.Query.OpenBotSimilarBot
       TD.Query.OpenChat
       TD.Query.OpenChatSimilarChat
@@ -1677,6 +1699,7 @@ library
       TD.Query.SendEmailAddressVerificationCode
       TD.Query.SendEphemeralMessage
       TD.Query.SendGift
+      TD.Query.SendGiftOnChainPurchaseOffer
       TD.Query.SendGiftPurchaseOffer
       TD.Query.SendGroupCallMessage
       TD.Query.SendInlineQueryResultMessage
@@ -1693,6 +1716,7 @@ library
       TD.Query.SendTextMessageDraft
       TD.Query.SendTonCenterApiRequest
       TD.Query.SendTonConnectSessionConnectResult
+      TD.Query.SendTonWalletTransaction
       TD.Query.SendTonWalletTransfer
       TD.Query.SendWebAppCustomRequest
       TD.Query.SendWebAppData
@@ -1712,6 +1736,7 @@ library
       TD.Query.SetBotInfoShortDescription
       TD.Query.SetBotName
       TD.Query.SetBotProfilePhoto
+      TD.Query.SetBotSettings
       TD.Query.SetBotUpdatesStatus
       TD.Query.SetBusinessAccountBio
       TD.Query.SetBusinessAccountGiftSettings
@@ -1748,6 +1773,7 @@ library
       TD.Query.SetChatPinnedStories
       TD.Query.SetChatProfileAccentColor
       TD.Query.SetChatSlowModeDelay
+      TD.Query.SetChatTextCompositionParameters
       TD.Query.SetChatTheme
       TD.Query.SetChatTitle
       TD.Query.SetCloseFriends
@@ -1935,7 +1961,7 @@ library
       TD.Query.ViewSponsoredChat
       TD.Query.ViewTrendingStickerSets
       TD.Query.ViewVideoMessageAdvertisement
-      TD.Query.WithdrawUpgradedGift
+      TD.Query.WithdrawGrams
       TD.Query.WriteGeneratedFilePart
   other-modules:
       Paths_haskell_tdlib

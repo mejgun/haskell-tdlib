@@ -12,7 +12,7 @@ import qualified Data.Text as T
 data SearchStickerSet
   = SearchStickerSet
     { name         :: Maybe T.Text -- ^ Name of the sticker set
-    , ignore_cache :: Maybe Bool   -- ^ Pass true to ignore local cache of sticker sets and always send a network request
+    , ignore_cache :: Maybe Bool   -- ^ Pass true to ignore the local cache of sticker sets and always send a network request
     }
   deriving (Eq, Show)
 

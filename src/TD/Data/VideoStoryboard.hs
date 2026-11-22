@@ -8,10 +8,10 @@ import qualified TD.Data.File as File
 
 data VideoStoryboard
   = VideoStoryboard -- ^ Describes a storyboard for a video
-    { storyboard_file :: Maybe File.File -- ^ A JPEG file that contains tiled previews of video
+    { storyboard_file :: Maybe File.File -- ^ A JPEG file that contains tiled previews of the video
     , width           :: Maybe Int       -- ^ Width of a tile
     , height          :: Maybe Int       -- ^ Height of a tile
-    , map_file        :: Maybe File.File -- ^ File that describes mapping of position in the video to a tile in the JPEG file
+    , map_file        :: Maybe File.File -- ^ File that describes the mapping of a position in the video to a tile in the JPEG file
     }
   deriving (Eq, Show)
 

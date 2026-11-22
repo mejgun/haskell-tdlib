@@ -13,7 +13,7 @@ data LaunchPrepaidGiveaway
   = LaunchPrepaidGiveaway
     { giveaway_id  :: Maybe Int                                   -- ^ Unique identifier of the prepaid giveaway
     , parameters   :: Maybe GiveawayParameters.GiveawayParameters -- ^ Giveaway parameters
-    , winner_count :: Maybe Int                                   -- ^ The number of users to receive giveaway prize
+    , winner_count :: Maybe Int                                   -- ^ The number of users to receive a giveaway prize
     , star_count   :: Maybe Int                                   -- ^ The number of Telegram Stars to be distributed through the giveaway; pass 0 for Telegram Premium giveaways
     }
   deriving (Eq, Show)

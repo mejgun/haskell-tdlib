@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Hides the list of contacts that have close birthdays for 24 hours. Returns 'TD.Data.Ok.Ok'
+-- | Hides the list of contacts who have close birthdays for 24 hours. Returns 'TD.Data.Ok.Ok'
 data HideContactCloseBirthdays
   = HideContactCloseBirthdays
   deriving (Eq, Show)

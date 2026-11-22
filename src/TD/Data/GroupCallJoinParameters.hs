@@ -12,7 +12,7 @@ data GroupCallJoinParameters
   = GroupCallJoinParameters -- ^ Describes parameters used to join a group call
     { audio_source_id     :: Maybe Int    -- ^ Audio channel synchronization source identifier; received from tgcalls
     , payload             :: Maybe T.Text -- ^ Group call join payload; received from tgcalls
-    , is_muted            :: Maybe Bool   -- ^ Pass true to join the call with muted microphone
+    , is_muted            :: Maybe Bool   -- ^ Pass true to join the call with a muted microphone
     , is_my_video_enabled :: Maybe Bool   -- ^ Pass true if the user's video is enabled
     }
   deriving (Eq, Show)

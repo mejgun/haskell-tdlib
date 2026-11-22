@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Changes the tag or custom title of a chat member; requires can_manage_tags administrator right to change tag of other users; for basic groups and supergroups only. Returns 'TD.Data.Ok.Ok'
+-- | Changes the tag or custom title of a chat member; requires can_manage_tags administrator right to change the tag of other users; for basic groups and supergroups only. Returns 'TD.Data.Ok.Ok'
 data SetChatMemberTag
   = SetChatMemberTag
     { chat_id :: Maybe Int    -- ^ Chat identifier

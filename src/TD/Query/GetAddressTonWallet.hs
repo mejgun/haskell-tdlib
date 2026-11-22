@@ -10,7 +10,7 @@ import qualified Data.Text as T
 -- | Returns information about a TON wallet with the given address; can be used only if getOption("can_use_ton_wallet"). Returns 'TD.Data.UserTonWalletAddress.UserTonWalletAddress'
 data GetAddressTonWallet
   = GetAddressTonWallet
-    { address :: Maybe T.Text -- ^ Address in the TON blockchain
+    { address :: Maybe T.Text -- ^ Address on the TON blockchain
     }
   deriving (Eq, Show)
 

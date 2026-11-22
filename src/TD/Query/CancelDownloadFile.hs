@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data CancelDownloadFile
   = CancelDownloadFile
     { file_id         :: Maybe Int  -- ^ Identifier of a file to stop downloading
-    , only_if_pending :: Maybe Bool -- ^ Pass true to stop downloading only if it hasn't been started, i.e. request hasn't been sent to server
+    , only_if_pending :: Maybe Bool -- ^ Pass true to stop downloading only if it hasn't been started, i.e., the request hasn't been sent to the server
     }
   deriving (Eq, Show)
 

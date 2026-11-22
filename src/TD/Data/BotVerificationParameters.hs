@@ -12,7 +12,7 @@ data BotVerificationParameters
     { icon_custom_emoji_id       :: Maybe Int                         -- ^ Identifier of the custom emoji that is used as the verification sign
     , organization_name          :: Maybe T.Text                      -- ^ Name of the organization that provides verification
     , default_custom_description :: Maybe FormattedText.FormattedText -- ^ Default custom description of verification reason to be used as placeholder in setMessageSenderBotVerification; may be null if none
-    , can_set_custom_description :: Maybe Bool                        -- ^ True, if the bot is allowed to provide custom description for verified entities
+    , can_set_custom_description :: Maybe Bool                        -- ^ True, if the bot is allowed to provide a custom description for verified entities
     }
   deriving (Eq, Show)
 

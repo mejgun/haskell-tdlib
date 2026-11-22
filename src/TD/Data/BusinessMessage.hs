@@ -9,7 +9,7 @@ import qualified TD.Data.Message as Message
 data BusinessMessage
   = BusinessMessage -- ^ Describes a message from a business account as received by a bot
     { message          :: Maybe Message.Message -- ^ The message
-    , reply_to_message :: Maybe Message.Message -- ^ Message that is replied by the message in the same chat; may be null if none
+    , reply_to_message :: Maybe Message.Message -- ^ Message that is replied to by the message in the same chat; may be null if none
     }
   deriving (Eq, Show)
 

@@ -15,7 +15,7 @@ data CommunityMemberStatus
     }
   | CommunityMemberStatusMember -- ^ The user is a member of the community, without any additional privileges or restrictions
   | CommunityMemberStatusLeft -- ^ The user or the chat is not a community member
-  | CommunityMemberStatusBanned -- ^ The user or the chat was banned in the community; implies ban in all chats in the community
+  | CommunityMemberStatusBanned -- ^ The user or the chat was banned in the community; implies a ban in all chats in the community
   deriving (Eq, Show)
 
 instance I.ShortShow CommunityMemberStatus where

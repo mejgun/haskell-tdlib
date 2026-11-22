@@ -11,17 +11,17 @@ import qualified TD.Data.MessageContent as MessageContent
 
 -- | Contains information about the message or the story a message is replying to
 data MessageReplyTo
-  = MessageReplyToMessage -- ^ Describes a message replied by a given message
-    { chat_id           :: Maybe Int                           -- ^ The identifier of the chat to which the message belongs; may be 0 if the replied message is in unknown chat
-    , message_id        :: Maybe Int                           -- ^ The identifier of the message; may be 0 if the replied message is in unknown chat
-    , quote             :: Maybe TextQuote.TextQuote           -- ^ Chosen quote from the replied message; may be null if none
-    , checklist_task_id :: Maybe Int                           -- ^ Identifier of the checklist task in the original message that was replied; 0 if none
-    , poll_option_id    :: Maybe T.Text                        -- ^ Identifier of the poll option in the original message that was replied; empty if none
-    , origin            :: Maybe MessageOrigin.MessageOrigin   -- ^ Information about origin of the message if the message was from another chat or topic; may be null for messages from the same chat
+  = MessageReplyToMessage -- ^ Describes a message replied to by a given message
+    { chat_id           :: Maybe Int                           -- ^ The identifier of the chat to which the message belongs; may be 0 if the replied-to message is in an unknown chat
+    , message_id        :: Maybe Int                           -- ^ The identifier of the message; may be 0 if the replied-to message is in an unknown chat
+    , quote             :: Maybe TextQuote.TextQuote           -- ^ Chosen quote from the replied-to message; may be null if none
+    , checklist_task_id :: Maybe Int                           -- ^ Identifier of the checklist task in the original message that was replied to; 0 if none
+    , poll_option_id    :: Maybe T.Text                        -- ^ Identifier of the poll option in the original message that was replied to; empty if none
+    , origin            :: Maybe MessageOrigin.MessageOrigin   -- ^ Information about the origin of the message if the message was from another chat or topic; may be null for messages from the same chat
     , origin_send_date  :: Maybe Int                           -- ^ Point in time (Unix timestamp) when the message was sent if the message was from another chat or topic; 0 for messages from the same chat
-    , content           :: Maybe MessageContent.MessageContent -- ^ Media content of the message if the message was from another chat or topic; may be null for messages from the same chat and messages without media. Can be only one of the following types: messageAnimation, messageAudio, messageChecklist, messageContact, messageDice, messageDocument, messageGame, messageGiveaway, messageGiveawayWinners, messageInvoice, messageLocation, messagePaidMedia, messagePhoto, messagePoll, messageStakeDice, messageSticker, messageStory, messageText (for link preview), messageVenue, messageVideo, messageVideoNote, messageVoiceNote, or messageWidget
+    , content           :: Maybe MessageContent.MessageContent -- ^ Media content of the message if the message was from another chat or topic; may be null for messages from the same chat and messages without media. Can only be one of the following types: messageAnimation, messageAudio, messageChecklist, messageContact, messageDice, messageDocument, messageGame, messageGiveaway, messageGiveawayWinners, messageInvoice, messageLocation, messagePaidMedia, messagePhoto, messagePoll, messageStakeDice, messageSticker, messageStory, messageText (for link preview), messageVenue, messageVideo, messageVideoNote, messageVoiceNote, or messageWidget
     }
-  | MessageReplyToStory -- ^ Describes a story replied by a given message
+  | MessageReplyToStory -- ^ Describes a story replied to by a given message
     { story_poster_chat_id :: Maybe Int -- ^ The identifier of the poster of the story
     , story_id             :: Maybe Int -- ^ The identifier of the story
     }

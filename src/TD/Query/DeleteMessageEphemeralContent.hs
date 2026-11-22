@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Removes message ephemeral content and reverts message state to the original. Returns 'TD.Data.Ok.Ok'
+-- | Removes the ephemeral content of a message and reverts the message state to the original. Returns 'TD.Data.Ok.Ok'
 data DeleteMessageEphemeralContent
   = DeleteMessageEphemeralContent
     { chat_id    :: Maybe Int -- ^ The chat the message belongs to

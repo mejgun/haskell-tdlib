@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Sets the verbosity level for a specified TDLib internal log tag. Can be called synchronously. Returns 'TD.Data.Ok.Ok'
 data SetLogTagVerbosityLevel
   = SetLogTagVerbosityLevel
-    { tag                 :: Maybe T.Text -- ^ Logging tag to change verbosity level
+    { tag                 :: Maybe T.Text -- ^ Logging tag for which to change the verbosity level
     , new_verbosity_level :: Maybe Int    -- ^ New verbosity level; 1-1024
     }
   deriving (Eq, Show)

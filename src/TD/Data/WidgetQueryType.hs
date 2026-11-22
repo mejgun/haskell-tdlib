@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.WidgetQueryWallet as WidgetQueryWallet
 import qualified Data.Text as T
 
--- | Describes type of a widget query
+-- | Describes type of widget query
 data WidgetQueryType
   = WidgetQueryTypeData -- ^ The query contains data for the bot
     { with_wallet :: Maybe Bool -- ^ True, if the TON wallet card of the user who sends the query is sent to the bot along with the query

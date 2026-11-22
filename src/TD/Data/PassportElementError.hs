@@ -10,7 +10,7 @@ import qualified TD.Data.PassportElementErrorSource as PassportElementErrorSourc
 
 data PassportElementError
   = PassportElementError -- ^ Contains the description of an error in a Telegram Passport element
-    { _type   :: Maybe PassportElementType.PassportElementType               -- ^ Type of the Telegram Passport element which has the error
+    { _type   :: Maybe PassportElementType.PassportElementType               -- ^ Type of the Telegram Passport element that has the error
     , message :: Maybe T.Text                                                -- ^ Error message
     , source  :: Maybe PassportElementErrorSource.PassportElementErrorSource -- ^ Error source
     }

@@ -8,7 +8,7 @@ import qualified TD.Data.EmojiStatus as EmojiStatus
 
 data EmojiStatuses
   = EmojiStatuses -- ^ Contains a list of emoji statuses
-    { emoji_statuses :: Maybe [EmojiStatus.EmojiStatus] -- ^ The list of emoji statuses identifiers
+    { emoji_statuses :: Maybe [EmojiStatus.EmojiStatus] -- ^ The list of emoji status identifiers
     }
   deriving (Eq, Show)
 

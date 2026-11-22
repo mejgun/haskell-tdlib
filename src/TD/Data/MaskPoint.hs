@@ -7,10 +7,10 @@ import qualified TD.Lib.Internal as I
 
 -- | Part of the face, relative to which a mask is placed
 data MaskPoint
-  = MaskPointForehead -- ^ The mask is placed relatively to the forehead
-  | MaskPointEyes -- ^ The mask is placed relatively to the eyes
-  | MaskPointMouth -- ^ The mask is placed relatively to the mouth
-  | MaskPointChin -- ^ The mask is placed relatively to the chin
+  = MaskPointForehead -- ^ The mask is placed relative to the forehead
+  | MaskPointEyes -- ^ The mask is placed relative to the eyes
+  | MaskPointMouth -- ^ The mask is placed relative to the mouth
+  | MaskPointChin -- ^ The mask is placed relative to the chin
   deriving (Eq, Show)
 
 instance I.ShortShow MaskPoint where

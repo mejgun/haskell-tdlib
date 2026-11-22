@@ -10,7 +10,7 @@ import qualified TD.Lib.Internal as I
 -- | Informs TDLib that a bot was opened from the list of similar bots. Returns 'TD.Data.Ok.Ok'
 data OpenBotSimilarBot
   = OpenBotSimilarBot
-    { bot_user_id        :: Maybe Int -- ^ Identifier of the original bot, which similar bots were requested
+    { bot_user_id        :: Maybe Int -- ^ Identifier of the original bot for which similar bots were requested
     , opened_bot_user_id :: Maybe Int -- ^ Identifier of the opened bot
     }
   deriving (Eq, Show)

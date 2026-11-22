@@ -16,7 +16,7 @@ data MessageTopic
   | MessageTopicDirectMessages -- ^ A topic in a channel direct messages chat administered by the current user
     { direct_messages_chat_topic_id :: Maybe Int -- ^ Unique identifier of the topic
     }
-  | MessageTopicSavedMessages -- ^ A topic in Saved Messages chat
+  | MessageTopicSavedMessages -- ^ A topic in the Saved Messages chat
     { saved_messages_topic_id :: Maybe Int -- ^ Unique identifier of the Saved Messages topic
     }
   deriving (Eq, Show)

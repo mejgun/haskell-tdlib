@@ -6,9 +6,9 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Contains information about an inline button of type inlineKeyboardButtonTypeLoginUrl or an external link
+-- | Contains information about an inline button of the type inlineKeyboardButtonTypeLoginUrl or an external link
 data LoginUrlInfo
-  = LoginUrlInfoOpen -- ^ An HTTP URL needs to be open
+  = LoginUrlInfoOpen -- ^ An HTTP URL needs to be opened
     { url               :: Maybe T.Text -- ^ The URL to open
     , skip_confirmation :: Maybe Bool   -- ^ True, if there is no need to show an ordinary open URL confirmation
     }
@@ -16,7 +16,7 @@ data LoginUrlInfo
     { url                  :: Maybe T.Text -- ^ An HTTP URL to be opened
     , domain               :: Maybe T.Text -- ^ A domain of the URL
     , bot_user_id          :: Maybe Int    -- ^ User identifier of a bot linked with the website
-    , request_write_access :: Maybe Bool   -- ^ True, if the user must be asked for the permission to the bot to send them messages
+    , request_write_access :: Maybe Bool   -- ^ True, if the user must be asked for the permission for the bot to send them messages
     }
   deriving (Eq, Show)
 

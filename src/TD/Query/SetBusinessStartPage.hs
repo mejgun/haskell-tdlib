@@ -7,10 +7,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.InputBusinessStartPage as InputBusinessStartPage
 
--- | Changes the business start page of the current user. Requires Telegram Business subscription. Returns 'TD.Data.Ok.Ok'
+-- | Changes the business start page of the current user. Requires a Telegram Business subscription. Returns 'TD.Data.Ok.Ok'
 data SetBusinessStartPage
   = SetBusinessStartPage
-    { start_page :: Maybe InputBusinessStartPage.InputBusinessStartPage -- ^ The new start page of the business; pass null to remove custom start page
+    { start_page :: Maybe InputBusinessStartPage.InputBusinessStartPage -- ^ The new start page of the business; pass null to remove the custom start page
     }
   deriving (Eq, Show)
 

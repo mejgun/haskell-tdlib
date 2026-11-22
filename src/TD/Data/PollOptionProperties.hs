@@ -8,8 +8,8 @@ import qualified TD.Lib.Internal as I
 data PollOptionProperties
   = PollOptionProperties -- ^ Contains properties of a poll option and describes actions that can be done with the option right now
     { can_be_deleted                 :: Maybe Bool -- ^ True, if the option can be deleted using deletePollOption
-    , can_be_replied                 :: Maybe Bool -- ^ True, if the poll option can be replied in the same chat and forum topic using inputMessageReplyToMessage
-    , can_be_replied_in_another_chat :: Maybe Bool -- ^ True, if the poll option can be replied in another chat or forum topic using inputMessageReplyToExternalMessage
+    , can_be_replied                 :: Maybe Bool -- ^ True, if the poll option can be replied to in the same chat and forum topic using inputMessageReplyToMessage
+    , can_be_replied_in_another_chat :: Maybe Bool -- ^ True, if the poll option can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage
     , can_get_link                   :: Maybe Bool -- ^ True, if a link can be generated for the poll option using getMessageLink
     }
   deriving (Eq, Show)

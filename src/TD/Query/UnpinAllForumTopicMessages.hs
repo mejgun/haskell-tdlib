@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data UnpinAllForumTopicMessages
   = UnpinAllForumTopicMessages
     { chat_id        :: Maybe Int -- ^ Identifier of the chat
-    , forum_topic_id :: Maybe Int -- ^ Forum topic identifier in which messages will be unpinned
+    , forum_topic_id :: Maybe Int -- ^ Identifier of the forum topic in which messages will be unpinned
     }
   deriving (Eq, Show)
 

@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.FormattedText as FormattedText
 
--- | Changes the fact-check of a message. Can be only used if messageProperties.can_set_fact_check == true. Returns 'TD.Data.Ok.Ok'
+-- | Changes the fact-check of a message. Can only be used if messageProperties.can_set_fact_check == true. Returns 'TD.Data.Ok.Ok'
 data SetMessageFactCheck
   = SetMessageFactCheck
     { chat_id    :: Maybe Int                         -- ^ The channel chat the message belongs to

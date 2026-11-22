@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.GiftAuctionAcquiredGift as GiftAuctionAcquiredGift
 
 data GiftAuctionAcquiredGifts
-  = GiftAuctionAcquiredGifts -- ^ Represents a list of gifts that were acquired by the current user on an auction
+  = GiftAuctionAcquiredGifts -- ^ Represents a list of gifts that were acquired by the current user at an auction
     { gifts :: Maybe [GiftAuctionAcquiredGift.GiftAuctionAcquiredGift] -- ^ The list of acquired gifts
     }
   deriving (Eq, Show)

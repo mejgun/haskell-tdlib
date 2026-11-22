@@ -12,7 +12,7 @@ import qualified TD.Data.CommunityPermissions as CommunityPermissions
 data Community
   = Community -- ^ Represents a community consisting of supergroup chats, channel chats and chats with bots
     { _id                 :: Maybe Int                                         -- ^ Community identifier
-    , have_access         :: Maybe Bool                                        -- ^ If false, the community is inaccessible, and the only information known about the community is inside this class. Identifier of the community can't be passed to any method
+    , have_access         :: Maybe Bool                                        -- ^ If false, the community is inaccessible, and the only information known about the community is inside this class. The identifier of the community can't be passed to any method
     , name                :: Maybe T.Text                                      -- ^ Community name
     , photo               :: Maybe ChatPhotoInfo.ChatPhotoInfo                 -- ^ Community photo; may be null
     , date                :: Maybe Int                                         -- ^ Point in time (Unix timestamp) when the community was joined, or the point in time when the community was created, in case the user is not a member of any chat in the community

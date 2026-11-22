@@ -8,10 +8,10 @@ import qualified Data.Text as T
 
 data WebDomainException
   = WebDomainException -- ^ Describes an exception for built-in browser usage
-    { url                     :: Maybe T.Text -- ^ URL for which the exception is done
+    { url                     :: Maybe T.Text -- ^ URL for which the exception is made
     , domain                  :: Maybe T.Text -- ^ Domain of the URL. All URLs on the domain and subdomains of the domain are subject to the exception
     , title                   :: Maybe T.Text -- ^ Title of the website
-    , favicon_custom_emoji_id :: Maybe Int    -- ^ Identifier of the custom emoji with favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used
+    , favicon_custom_emoji_id :: Maybe Int    -- ^ Identifier of the custom emoji with the favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used
     }
   deriving (Eq, Show)
 

@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.DatedFile as DatedFile
 
 data PersonalDocument
-  = PersonalDocument -- ^ A personal document, containing some information about a user
+  = PersonalDocument -- ^ A personal document containing some information about a user
     { files       :: Maybe [DatedFile.DatedFile] -- ^ List of files containing the pages of the document
     , translation :: Maybe [DatedFile.DatedFile] -- ^ List of files containing a certified English translation of the document
     }

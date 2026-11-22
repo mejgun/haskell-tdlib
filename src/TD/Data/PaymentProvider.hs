@@ -14,8 +14,8 @@ data PaymentProvider
     }
   | PaymentProviderStripe -- ^ Stripe payment provider
     { publishable_key      :: Maybe T.Text -- ^ Stripe API publishable key
-    , need_country         :: Maybe Bool   -- ^ True, if the user country must be provided
-    , need_postal_code     :: Maybe Bool   -- ^ True, if the user ZIP/postal code must be provided
+    , need_country         :: Maybe Bool   -- ^ True, if the user's country must be provided
+    , need_postal_code     :: Maybe Bool   -- ^ True, if the user's ZIP/postal code must be provided
     , need_cardholder_name :: Maybe Bool   -- ^ True, if the cardholder name must be provided
     }
   | PaymentProviderOther -- ^ Some other payment provider, for which a web payment form must be shown

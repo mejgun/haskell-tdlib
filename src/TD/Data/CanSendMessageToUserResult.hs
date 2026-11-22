@@ -11,8 +11,8 @@ data CanSendMessageToUserResult
   | CanSendMessageToUserResultUserHasPaidMessages -- ^ The user can be messaged, but the messages are paid
     { outgoing_paid_message_star_count :: Maybe Int -- ^ Number of Telegram Stars that must be paid by the current user for each sent message to the user
     }
-  | CanSendMessageToUserResultUserIsDeleted -- ^ The user can't be messaged, because they are deleted or unknown
-  | CanSendMessageToUserResultUserRestrictsNewChats -- ^ The user can't be messaged, because they restrict new chats with non-contacts
+  | CanSendMessageToUserResultUserIsDeleted -- ^ The user can't be messaged because they are deleted or unknown
+  | CanSendMessageToUserResultUserRestrictsNewChats -- ^ The user can't be messaged because they restrict new chats with non-contacts
   deriving (Eq, Show)
 
 instance I.ShortShow CanSendMessageToUserResult where

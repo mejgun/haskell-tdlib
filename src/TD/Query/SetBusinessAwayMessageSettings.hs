@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.BusinessAwayMessageSettings as BusinessAwayMessageSettings
 
--- | Changes the business away message settings of the current user. Requires Telegram Business subscription. Returns 'TD.Data.Ok.Ok'
+-- | Changes the business away message settings of the current user. Requires a Telegram Business subscription. Returns 'TD.Data.Ok.Ok'
 data SetBusinessAwayMessageSettings
   = SetBusinessAwayMessageSettings
     { away_message_settings :: Maybe BusinessAwayMessageSettings.BusinessAwayMessageSettings -- ^ The new settings for the away message of the business; pass null to disable the away message

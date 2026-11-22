@@ -7,8 +7,8 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes reason for refund of the payment for a suggested post
 data SuggestedPostRefundReason
-  = SuggestedPostRefundReasonPostDeleted -- ^ The post was refunded, because it was deleted by channel administrators in less than getOption("suggested_post_lifetime_min") seconds
-  | SuggestedPostRefundReasonPaymentRefunded -- ^ The post was refunded, because the payment for the post was refunded
+  = SuggestedPostRefundReasonPostDeleted -- ^ The post was refunded because it was deleted by channel administrators in less than getOption("suggested_post_lifetime_min") seconds
+  | SuggestedPostRefundReasonPaymentRefunded -- ^ The post was refunded because the payment for the post was refunded
   deriving (Eq, Show)
 
 instance I.ShortShow SuggestedPostRefundReason where

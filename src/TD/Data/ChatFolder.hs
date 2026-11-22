@@ -12,8 +12,8 @@ import qualified TD.Data.ChatFolderIcon as ChatFolderIcon
 data ChatFolder
   = ChatFolder -- ^ Represents a folder for user chats
     { name                 :: Maybe ChatFolderName.ChatFolderName -- ^ The name of the folder
-    , icon                 :: Maybe ChatFolderIcon.ChatFolderIcon -- ^ The chosen icon for the chat folder; may be null. If null, use getChatFolderDefaultIconName to get default icon name for the folder
-    , color_id             :: Maybe Int                           -- ^ The identifier of the chosen color for the chat folder icon; from -1 to 6. If -1, then color is disabled. Can't be changed if folder tags are disabled or the current user doesn't have Telegram Premium subscription
+    , icon                 :: Maybe ChatFolderIcon.ChatFolderIcon -- ^ The chosen icon for the chat folder; may be null. If null, use getChatFolderDefaultIconName to get the default icon name for the folder
+    , color_id             :: Maybe Int                           -- ^ The identifier of the chosen color for the chat folder icon; from -1 to 6. If -1, then the color is disabled. Can't be changed if folder tags are disabled or the current user doesn't have a Telegram Premium subscription
     , is_shareable         :: Maybe Bool                          -- ^ True, if at least one link has been created for the folder
     , pinned_chat_ids      :: Maybe [Int]                         -- ^ The chat identifiers of pinned chats in the folder. There can be up to getOption("chat_folder_chosen_chat_count_max") pinned and always included non-secret chats and the same number of secret chats, but the limit can be increased with Telegram Premium
     , included_chat_ids    :: Maybe [Int]                         -- ^ The chat identifiers of always included chats in the folder. There can be up to getOption("chat_folder_chosen_chat_count_max") pinned and always included non-secret chats and the same number of secret chats, but the limit can be increased with Telegram Premium

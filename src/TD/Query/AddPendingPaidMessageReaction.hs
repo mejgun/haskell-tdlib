@@ -14,7 +14,7 @@ data AddPendingPaidMessageReaction
     { chat_id    :: Maybe Int                               -- ^ Identifier of the chat to which the message belongs
     , message_id :: Maybe Int                               -- ^ Identifier of the message
     , star_count :: Maybe Int                               -- ^ Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption("paid_reaction_star_count_max")
-    , _type      :: Maybe PaidReactionType.PaidReactionType -- ^ Type of the paid reaction; pass null if the user didn't choose reaction type explicitly, for example, the reaction is set from the message bubble
+    , _type      :: Maybe PaidReactionType.PaidReactionType -- ^ Type of the paid reaction; pass null if the user didn't choose the reaction type explicitly, for example, if the reaction is set from the message bubble
     }
   deriving (Eq, Show)
 

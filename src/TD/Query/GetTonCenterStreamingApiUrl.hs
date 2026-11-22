@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns a URL for TON Center Streaming API. Returns 'TD.Data.TonCenterStreamingApiUrl.TonCenterStreamingApiUrl'
+-- | Returns a URL for the TON Center Streaming API. Returns 'TD.Data.TonCenterStreamingApiUrl.TonCenterStreamingApiUrl'
 data GetTonCenterStreamingApiUrl
   = GetTonCenterStreamingApiUrl
   deriving (Eq, Show)

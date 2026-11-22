@@ -10,7 +10,7 @@ import qualified Data.Text as T
 import qualified TD.Data.InputFile as InputFile
 import qualified TD.Data.NewSticker as NewSticker
 
--- | Replaces existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet. Returns 'TD.Data.Ok.Ok'
+-- | Replaces an existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet. Returns 'TD.Data.Ok.Ok'
 data ReplaceStickerInSet
   = ReplaceStickerInSet
     { user_id     :: Maybe Int                   -- ^ Sticker set owner; ignored for regular users

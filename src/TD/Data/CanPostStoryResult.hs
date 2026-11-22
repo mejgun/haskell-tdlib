@@ -11,12 +11,12 @@ data CanPostStoryResult
     { story_count :: Maybe Int -- ^ Number of stories that can be posted by the user
     }
   | CanPostStoryResultPremiumNeeded -- ^ The user must subscribe to Telegram Premium to be able to post stories
-  | CanPostStoryResultBoostNeeded -- ^ The chat must be boosted first by Telegram Premium subscribers to post more stories. Call getChatBoostStatus to get current boost status of the chat
-  | CanPostStoryResultActiveStoryLimitExceeded -- ^ The limit for the number of active stories exceeded. The user can buy Telegram Premium, delete an active story, or wait for the oldest story to expire
-  | CanPostStoryResultWeeklyLimitExceeded -- ^ The weekly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time
+  | CanPostStoryResultBoostNeeded -- ^ The chat must be boosted first by Telegram Premium subscribers to post more stories. Call getChatBoostStatus to get the current boost status of the chat
+  | CanPostStoryResultActiveStoryLimitExceeded -- ^ The limit for the number of active stories was exceeded. The user can buy Telegram Premium, delete an active story, or wait for the oldest story to expire
+  | CanPostStoryResultWeeklyLimitExceeded -- ^ The weekly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time
     { retry_after :: Maybe Int -- ^ Time left before the user can post the next story, in seconds
     }
-  | CanPostStoryResultMonthlyLimitExceeded -- ^ The monthly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time
+  | CanPostStoryResultMonthlyLimitExceeded -- ^ The monthly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time
     { retry_after :: Maybe Int -- ^ Time left before the user can post the next story, in seconds
     }
   | CanPostStoryResultLiveStoryIsActive -- ^ The user or the chat has an active live story. The live story must be deleted first

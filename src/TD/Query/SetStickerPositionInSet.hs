@@ -12,7 +12,7 @@ import qualified TD.Data.InputFile as InputFile
 data SetStickerPositionInSet
   = SetStickerPositionInSet
     { sticker  :: Maybe InputFile.InputFile -- ^ Sticker
-    , position :: Maybe Int                 -- ^ New position of the sticker in the set, 0-based
+    , position :: Maybe Int                 -- ^ New position of the sticker in the set; 0-based
     }
   deriving (Eq, Show)
 

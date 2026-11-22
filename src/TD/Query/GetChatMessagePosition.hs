@@ -9,11 +9,11 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.MessageTopic as MessageTopic
 import qualified TD.Data.SearchMessagesFilter as SearchMessagesFilter
 
--- | Returns approximate 1-based position of a message among messages, which can be found by the specified filter in the chat and topic. Cannot be used in secret chats. Returns 'TD.Data.Count.Count'
+-- | Returns the approximate 1-based position of a message among messages that can be found by the specified filter in the chat and topic. Cannot be used in secret chats. Returns 'TD.Data.Count.Count'
 data GetChatMessagePosition
   = GetChatMessagePosition
-    { chat_id    :: Maybe Int                                       -- ^ Identifier of the chat in which to find message position
-    , topic_id   :: Maybe MessageTopic.MessageTopic                 -- ^ Pass topic identifier to get position among messages only in specific topic; pass null to get position among all chat messages; message threads aren't supported
+    { chat_id    :: Maybe Int                                       -- ^ Identifier of the chat in which to find the message position
+    , topic_id   :: Maybe MessageTopic.MessageTopic                 -- ^ Pass a topic identifier to get the position among messages only in a specific topic; pass null to get the position among all chat messages; message threads aren't supported
     , _filter    :: Maybe SearchMessagesFilter.SearchMessagesFilter -- ^ Filter for message content; searchMessagesFilterEmpty, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote, and searchMessagesFilterFailedToSend are unsupported in this function
     , message_id :: Maybe Int                                       -- ^ Message identifier
     }

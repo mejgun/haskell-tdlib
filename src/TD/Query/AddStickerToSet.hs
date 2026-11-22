@@ -13,7 +13,7 @@ import qualified TD.Data.NewSticker as NewSticker
 data AddStickerToSet
   = AddStickerToSet
     { user_id :: Maybe Int                   -- ^ Sticker set owner; ignored for regular users
-    , name    :: Maybe T.Text                -- ^ Sticker set name. The sticker set must be owned by the current user, and contain less than 200 stickers for custom emoji sticker sets and less than 120 otherwise
+    , name    :: Maybe T.Text                -- ^ Sticker set name. The sticker set must be owned by the current user, and contain fewer than 200 stickers for custom emoji sticker sets and fewer than 120 otherwise
     , sticker :: Maybe NewSticker.NewSticker -- ^ Sticker to add to the set
     }
   deriving (Eq, Show)

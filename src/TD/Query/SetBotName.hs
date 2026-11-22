@@ -13,7 +13,7 @@ data SetBotName
   = SetBotName
     { bot_user_id   :: Maybe Int    -- ^ Identifier of the target bot
     , language_code :: Maybe T.Text -- ^ A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose languages there is no dedicated name
-    , name          :: Maybe T.Text -- ^ New bot's name on the specified language; 0-64 characters; must be non-empty if language code is empty
+    , name          :: Maybe T.Text -- ^ New bot's name in the specified language; 0-64 characters; must be non-empty if the language code is empty
     }
   deriving (Eq, Show)
 

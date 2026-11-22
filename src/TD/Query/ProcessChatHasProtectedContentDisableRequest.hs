@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Processes request to disable has_protected_content in a chat. Returns 'TD.Data.Ok.Ok'
+-- | Processes a request to disable has_protected_content in a chat. Returns 'TD.Data.Ok.Ok'
 data ProcessChatHasProtectedContentDisableRequest
   = ProcessChatHasProtectedContentDisableRequest
     { chat_id            :: Maybe Int  -- ^ Chat identifier

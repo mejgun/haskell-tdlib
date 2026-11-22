@@ -14,7 +14,7 @@ import qualified Data.ByteString as BS
 data DecryptGroupCallData
   = DecryptGroupCallData
     { group_call_id  :: Maybe Int                                       -- ^ Group call identifier. The call must not be a video chat
-    , participant_id :: Maybe MessageSender.MessageSender               -- ^ Identifier of the group call participant, which sent the data
+    , participant_id :: Maybe MessageSender.MessageSender               -- ^ Identifier of the group call participant who sent the data
     , data_channel   :: Maybe GroupCallDataChannel.GroupCallDataChannel -- ^ Data channel for which data was encrypted; pass null if unknown
     , _data          :: Maybe BS.ByteString                             -- ^ Data to decrypt
     }

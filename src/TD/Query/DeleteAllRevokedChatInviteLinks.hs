@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data DeleteAllRevokedChatInviteLinks
   = DeleteAllRevokedChatInviteLinks
     { chat_id         :: Maybe Int -- ^ Chat identifier
-    , creator_user_id :: Maybe Int -- ^ User identifier of a chat administrator, which links will be deleted. Must be an identifier of the current user for non-owner
+    , creator_user_id :: Maybe Int -- ^ User identifier of a chat administrator whose links will be deleted. Must be an identifier of the current user for non-owners
     }
   deriving (Eq, Show)
 

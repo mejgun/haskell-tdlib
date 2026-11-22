@@ -10,9 +10,9 @@ import qualified TD.Data.ChatPhotoStickerType as ChatPhotoStickerType
 import qualified TD.Data.BackgroundFill as BackgroundFill
 
 data ChatPhotoSticker
-  = ChatPhotoSticker -- ^ Information about the sticker, which was used to create the chat photo. The sticker is shown at the center of the photo and occupies at most 67% of it
+  = ChatPhotoSticker -- ^ Information about the sticker that was used to create the chat photo. The sticker is shown at the center of the photo and occupies at most 67% of it
     { _type           :: Maybe ChatPhotoStickerType.ChatPhotoStickerType -- ^ Type of the sticker
-    , background_fill :: Maybe BackgroundFill.BackgroundFill             -- ^ The fill to be used as background for the sticker; rotation angle in backgroundFillGradient isn't supported
+    , background_fill :: Maybe BackgroundFill.BackgroundFill             -- ^ The fill to be used as the background for the sticker; rotation angle in backgroundFillGradient isn't supported
     }
   deriving (Eq, Show)
 

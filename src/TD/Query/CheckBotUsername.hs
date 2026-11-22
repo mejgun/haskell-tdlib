@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Checks whether a username can be set for a new bot or assigned as a secondary username to an existing bot. Use checkChatUsername to check username for other chat types. Returns 'TD.Data.CheckChatUsernameResult.CheckChatUsernameResult'
+-- | Checks whether a username can be set for a new bot or assigned as a secondary username to an existing bot. Use checkChatUsername to check a username for other chat types. Returns 'TD.Data.CheckChatUsernameResult.CheckChatUsernameResult'
 data CheckBotUsername
   = CheckBotUsername
     { username     :: Maybe T.Text -- ^ Username to be checked

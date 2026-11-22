@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns information about actual author of a message sent on behalf of a channel. The method can be called if messageProperties.can_get_author == true. Returns 'TD.Data.User.User'
+-- | Returns information about the actual author of a message sent on behalf of a channel. The method can be called if messageProperties.can_get_author == true. Returns 'TD.Data.User.User'
 data GetMessageAuthor
   = GetMessageAuthor
     { chat_id    :: Maybe Int -- ^ Chat identifier

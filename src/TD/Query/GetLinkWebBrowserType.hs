@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns a type of the web browser which must be used to open the link. Returns 'TD.Data.WebBrowserType.WebBrowserType'
+-- | Returns the type of the web browser that must be used to open the link. Returns 'TD.Data.WebBrowserType.WebBrowserType'
 data GetLinkWebBrowserType
   = GetLinkWebBrowserType
     { link :: Maybe T.Text -- ^ The HTTP link

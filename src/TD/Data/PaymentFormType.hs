@@ -21,13 +21,13 @@ data PaymentFormType
     , saved_order_info           :: Maybe OrderInfo.OrderInfo                 -- ^ Saved server-side order information; may be null
     , saved_credentials          :: Maybe [SavedCredentials.SavedCredentials] -- ^ The list of saved payment credentials
     , can_save_credentials       :: Maybe Bool                                -- ^ True, if the user can choose to save credentials
-    , need_password              :: Maybe Bool                                -- ^ True, if the user will be able to save credentials, if sets up a 2-step verification password
+    , need_password              :: Maybe Bool                                -- ^ True, if the user will be able to save credentials if they set up a 2-step verification password
     }
   | PaymentFormTypeStars -- ^ The payment form is for a payment in Telegram Stars
     { star_count :: Maybe Int -- ^ Number of Telegram Stars that will be paid
     }
-  | PaymentFormTypeStarSubscription -- ^ The payment form is for a payment in Telegram Stars for subscription
-    { pricing :: Maybe StarSubscriptionPricing.StarSubscriptionPricing -- ^ Information about subscription plan
+  | PaymentFormTypeStarSubscription -- ^ The payment form is for a payment in Telegram Stars for a subscription
+    { pricing :: Maybe StarSubscriptionPricing.StarSubscriptionPricing -- ^ Information about the subscription plan
     }
   deriving (Eq, Show)
 

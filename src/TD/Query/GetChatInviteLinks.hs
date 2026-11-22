@@ -8,14 +8,14 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns invite links for a chat created by specified administrator. Requires administrator privileges and can_invite_users right in the chat to get own links and owner privileges to get other links. Returns 'TD.Data.ChatInviteLinks.ChatInviteLinks'
+-- | Returns invite links for a chat created by the specified administrator. Requires administrator privileges and can_invite_users right in the chat to get own links and owner privileges to get other links. Returns 'TD.Data.ChatInviteLinks.ChatInviteLinks'
 data GetChatInviteLinks
   = GetChatInviteLinks
     { chat_id            :: Maybe Int    -- ^ Chat identifier
-    , creator_user_id    :: Maybe Int    -- ^ User identifier of a chat administrator. Must be an identifier of the current user for non-owner
+    , creator_user_id    :: Maybe Int    -- ^ User identifier of a chat administrator. Must be an identifier of the current user for non-owners
     , is_revoked         :: Maybe Bool   -- ^ Pass true if revoked links need to be returned instead of active or expired
     , offset_date        :: Maybe Int    -- ^ Creation date of an invite link starting after which to return invite links; use 0 to get results from the beginning
-    , offset_invite_link :: Maybe T.Text -- ^ Invite link starting after which to return invite links; use empty string to get results from the beginning
+    , offset_invite_link :: Maybe T.Text -- ^ Invite link starting after which to return invite links; use an empty string to get results from the beginning
     , limit              :: Maybe Int    -- ^ The maximum number of invite links to return; up to 100
     }
   deriving (Eq, Show)

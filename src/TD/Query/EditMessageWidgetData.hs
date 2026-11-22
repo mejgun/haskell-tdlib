@@ -15,8 +15,8 @@ data EditMessageWidgetData
     , message_id       :: Maybe Int    -- ^ Identifier of the widget message
     , edit_public_data :: Maybe Bool   -- ^ Pass true to edit public data of the widget
     , public_data      :: Maybe T.Text -- ^ New public data of the widget; ignored if edit_public_data is false
-    , edit_chat_data   :: Maybe Bool   -- ^ Pass true to edit data of the widget, which is specific to the chat
-    , chat_data        :: Maybe T.Text -- ^ New data of the widget, which is specific to the chat; ignored if edit_chat_data is false
+    , edit_chat_data   :: Maybe Bool   -- ^ Pass true to edit data of the widget that is specific to the chat
+    , chat_data        :: Maybe T.Text -- ^ New data of the widget that is specific to the chat; ignored if edit_chat_data is false
     }
   deriving (Eq, Show)
 

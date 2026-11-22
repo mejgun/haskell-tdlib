@@ -11,7 +11,7 @@ import qualified TD.Data.InputFile as InputFile
 import qualified TD.Data.InputThumbnail as InputThumbnail
 
 data InputPaidMedia
-  = InputPaidMedia -- ^ Describes a paid media to be sent
+  = InputPaidMedia -- ^ Describes paid media to be sent
     { _type                  :: Maybe InputPaidMediaType.InputPaidMediaType -- ^ Type of the media
     , media                  :: Maybe InputFile.InputFile                   -- ^ Photo or video to be sent
     , thumbnail              :: Maybe InputThumbnail.InputThumbnail         -- ^ Media thumbnail; pass null to skip thumbnail uploading

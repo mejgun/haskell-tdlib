@@ -9,11 +9,11 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified TD.Data.InputMessageContent as InputMessageContent
 
--- | Adds 2-10 messages grouped together into an album to a quick reply shortcut. Currently, only audio, document, photo and video messages can be grouped into an album. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages. Returns 'TD.Data.QuickReplyMessages.QuickReplyMessages'
+-- | Adds 2-10 messages grouped together into an album to a quick reply shortcut. Currently, only audio, document, photo, and video messages can be grouped into an album. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages. Returns 'TD.Data.QuickReplyMessages.QuickReplyMessages'
 data AddQuickReplyShortcutMessageAlbum
   = AddQuickReplyShortcutMessageAlbum
     { shortcut_name          :: Maybe T.Text                                    -- ^ Name of the target shortcut
-    , reply_to_message_id    :: Maybe Int                                       -- ^ Identifier of a quick reply message in the same shortcut to be replied; pass 0 if none
+    , reply_to_message_id    :: Maybe Int                                       -- ^ Identifier of a quick reply message in the same shortcut to be replied to; pass 0 if none
     , input_message_contents :: Maybe [InputMessageContent.InputMessageContent] -- ^ Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of show_caption_above_media
     }
   deriving (Eq, Show)

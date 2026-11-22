@@ -13,7 +13,7 @@ data TargetChat
   | TargetChatChosen -- ^ The chat needs to be chosen by the user among chats of the specified types
     { types :: Maybe TargetChatTypes.TargetChatTypes -- ^ Allowed types for the chat
     }
-  | TargetChatInternalLink -- ^ The chat needs to be open with the provided internal link
+  | TargetChatInternalLink -- ^ The chat needs to be opened with the provided internal link
     { link :: Maybe InternalLinkType.InternalLinkType -- ^ An internal link pointing to the chat
     }
   deriving (Eq, Show)

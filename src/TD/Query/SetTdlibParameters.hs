@@ -12,12 +12,12 @@ import qualified Data.ByteString as BS
 -- | Sets the parameters for TDLib initialization. Works only when the current authorization state is authorizationStateWaitTdlibParameters. Returns 'TD.Data.Ok.Ok'
 data SetTdlibParameters
   = SetTdlibParameters
-    { use_test_dc             :: Maybe Bool          -- ^ Pass true to use Telegram test environment instead of the production environment
+    { use_test_dc             :: Maybe Bool          -- ^ Pass true to use the Telegram test environment instead of the production environment
     , database_directory      :: Maybe T.Text        -- ^ The path to the directory for the persistent database; if empty, the current working directory will be used
     , files_directory         :: Maybe T.Text        -- ^ The path to the directory for storing files; if empty, database_directory will be used
     , database_encryption_key :: Maybe BS.ByteString -- ^ Encryption key for the database. If the encryption key is invalid, then an error with code 401 will be returned
     , use_file_database       :: Maybe Bool          -- ^ Pass true to keep information about downloaded and uploaded files between application restarts
-    , use_chat_info_database  :: Maybe Bool          -- ^ Pass true to keep cache of users, basic groups, supergroups, channels and secret chats between restarts. Implies use_file_database
+    , use_chat_info_database  :: Maybe Bool          -- ^ Pass true to keep cache of users, basic groups, supergroups, channels, and secret chats between restarts. Implies use_file_database
     , use_message_database    :: Maybe Bool          -- ^ Pass true to keep cache of chats and messages between restarts. Implies use_chat_info_database
     , use_secret_chats        :: Maybe Bool          -- ^ Pass true to enable support for secret chats
     , api_id                  :: Maybe Int           -- ^ Application identifier for Telegram API access, which can be obtained at https://my.telegram.org

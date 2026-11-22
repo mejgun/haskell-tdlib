@@ -17,7 +17,7 @@ data EditBusinessStory
     { story_poster_chat_id :: Maybe Int                                       -- ^ Identifier of the chat that posted the story
     , story_id             :: Maybe Int                                       -- ^ Identifier of the story to edit
     , content              :: Maybe InputStoryContent.InputStoryContent       -- ^ New content of the story
-    , areas                :: Maybe InputStoryAreas.InputStoryAreas           -- ^ New clickable rectangle areas to be shown on the story media
+    , areas                :: Maybe InputStoryAreas.InputStoryAreas           -- ^ New clickable rectangular areas to be shown on the story media
     , caption              :: Maybe FormattedText.FormattedText               -- ^ New story caption
     , privacy_settings     :: Maybe StoryPrivacySettings.StoryPrivacySettings -- ^ The new privacy settings for the story
     }

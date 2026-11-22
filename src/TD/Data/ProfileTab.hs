@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes a tab shown in a user or a chat profile
 data ProfileTab
-  = ProfileTabPosts -- ^ A tab with stories posted by the user or the channel chat and saved to profile
+  = ProfileTabPosts -- ^ A tab with stories posted by the user or the channel chat and saved to the profile
   | ProfileTabGifts -- ^ A tab with gifts received by the user or the channel chat
   | ProfileTabMedia -- ^ A tab with photos and videos posted by the channel
   | ProfileTabFiles -- ^ A tab with documents posted by the channel

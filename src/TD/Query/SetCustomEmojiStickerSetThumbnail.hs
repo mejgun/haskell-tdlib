@@ -12,7 +12,7 @@ import qualified Data.Text as T
 data SetCustomEmojiStickerSetThumbnail
   = SetCustomEmojiStickerSetThumbnail
     { name            :: Maybe T.Text -- ^ Sticker set name. The sticker set must be owned by the current user
-    , custom_emoji_id :: Maybe Int    -- ^ Identifier of the custom emoji from the sticker set, which will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail
+    , custom_emoji_id :: Maybe Int    -- ^ Identifier of the custom emoji from the sticker set that will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail
     }
   deriving (Eq, Show)
 

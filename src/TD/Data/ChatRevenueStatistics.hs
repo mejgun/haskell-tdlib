@@ -8,9 +8,9 @@ import qualified TD.Data.StatisticalGraph as StatisticalGraph
 import qualified TD.Data.ChatRevenueAmount as ChatRevenueAmount
 
 data ChatRevenueStatistics
-  = ChatRevenueStatistics -- ^ A detailed statistics about revenue earned from sponsored messages in a chat
-    { revenue_by_hour_graph :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing amount of revenue in a given hour
-    , revenue_graph         :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing amount of revenue
+  = ChatRevenueStatistics -- ^ Detailed statistics about revenue earned from sponsored messages in a chat
+    { revenue_by_hour_graph :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing the amount of revenue in a given hour
+    , revenue_graph         :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing the amount of revenue
     , revenue_amount        :: Maybe ChatRevenueAmount.ChatRevenueAmount -- ^ Amount of earned revenue
     , usd_rate              :: Maybe Double                              -- ^ Current exchange rate of the cryptocurrency in which revenue is calculated to USD
     }

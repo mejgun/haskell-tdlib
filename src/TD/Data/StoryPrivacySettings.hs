@@ -8,10 +8,10 @@ import qualified TD.Lib.Internal as I
 -- | Describes privacy settings of a story
 data StoryPrivacySettings
   = StoryPrivacySettingsEveryone -- ^ The story can be viewed by everyone
-    { except_user_ids :: Maybe [Int] -- ^ Identifiers of the users that can't see the story; always unknown and empty for non-owned stories
+    { except_user_ids :: Maybe [Int] -- ^ Identifiers of the users who can't see the story; always unknown and empty for non-owned stories
     }
   | StoryPrivacySettingsContacts -- ^ The story can be viewed by all contacts except chosen users
-    { except_user_ids :: Maybe [Int] -- ^ User identifiers of the contacts that can't see the story; always unknown and empty for non-owned stories
+    { except_user_ids :: Maybe [Int] -- ^ User identifiers of the contacts who can't see the story; always unknown and empty for non-owned stories
     }
   | StoryPrivacySettingsCloseFriends -- ^ The story can be viewed by all close friends
   | StoryPrivacySettingsSelectedUsers -- ^ The story can be viewed by certain specified users

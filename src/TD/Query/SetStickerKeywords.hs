@@ -13,7 +13,7 @@ import qualified Data.Text as T
 data SetStickerKeywords
   = SetStickerKeywords
     { sticker  :: Maybe InputFile.InputFile -- ^ Sticker
-    , keywords :: Maybe [T.Text]            -- ^ List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker
+    , keywords :: Maybe [T.Text]            -- ^ List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker
     }
   deriving (Eq, Show)
 

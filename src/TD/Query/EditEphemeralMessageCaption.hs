@@ -16,7 +16,7 @@ data EditEphemeralMessageCaption
     , receiver_user_id         :: Maybe Int                         -- ^ Identifier of the user who received the message
     , ephemeral_message_id     :: Maybe Int                         -- ^ Identifier of the ephemeral message
     , reply_markup             :: Maybe ReplyMarkup.ReplyMarkup     -- ^ The new message reply markup; pass null if none
-    , caption                  :: Maybe FormattedText.FormattedText -- ^ New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters
+    , caption                  :: Maybe FormattedText.FormattedText -- ^ New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters
     , show_caption_above_media :: Maybe Bool                        -- ^ Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
     }
   deriving (Eq, Show)

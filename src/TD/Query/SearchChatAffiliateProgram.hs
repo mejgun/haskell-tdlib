@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Searches a chat with an affiliate program. Returns the chat if found and the program is active. Returns 'TD.Data.Chat.Chat'
+-- | Searches for a chat with an affiliate program. Returns the chat if found and the program is active. Returns 'TD.Data.Chat.Chat'
 data SearchChatAffiliateProgram
   = SearchChatAffiliateProgram
     { username :: Maybe T.Text -- ^ Username of the chat

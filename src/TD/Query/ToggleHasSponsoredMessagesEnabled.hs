@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for which sponsored messages are always enabled. Returns 'TD.Data.Ok.Ok'
+-- | Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for whom sponsored messages are always enabled. Returns 'TD.Data.Ok.Ok'
 data ToggleHasSponsoredMessagesEnabled
   = ToggleHasSponsoredMessagesEnabled
     { has_sponsored_messages_enabled :: Maybe Bool -- ^ Pass true to enable sponsored messages for the current user; false to disable them

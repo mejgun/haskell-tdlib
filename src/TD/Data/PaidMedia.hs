@@ -8,7 +8,7 @@ import qualified TD.Data.Minithumbnail as Minithumbnail
 import qualified TD.Data.Photo as Photo
 import qualified TD.Data.Video as Video
 
--- | Describes a paid media
+-- | Describes paid media
 data PaidMedia
   = PaidMediaPreview -- ^ The media is hidden until the invoice is paid
     { width         :: Maybe Int                         -- ^ Media width; 0 if unknown

@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.BotAccessSettings as BotAccessSettings
 
--- | Sets access settings of a managed bot; for bots only. Returns 'TD.Data.Ok.Ok'
+-- | Sets the access settings of a managed bot; for bots only. Returns 'TD.Data.Ok.Ok'
 data SetManagedBotAccessSettings
   = SetManagedBotAccessSettings
     { bot_user_id :: Maybe Int                                 -- ^ Identifier of the managed bot

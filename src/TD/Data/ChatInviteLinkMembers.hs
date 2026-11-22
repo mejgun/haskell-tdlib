@@ -7,9 +7,9 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ChatInviteLinkMember as ChatInviteLinkMember
 
 data ChatInviteLinkMembers
-  = ChatInviteLinkMembers -- ^ Contains a list of chat members joined a chat via an invite link
+  = ChatInviteLinkMembers -- ^ Contains a list of chat members who joined a chat via an invite link
     { total_count :: Maybe Int                                         -- ^ Approximate total number of chat members found
-    , members     :: Maybe [ChatInviteLinkMember.ChatInviteLinkMember] -- ^ List of chat members, joined a chat via an invite link
+    , members     :: Maybe [ChatInviteLinkMember.ChatInviteLinkMember] -- ^ List of chat members who joined a chat via an invite link
     }
   deriving (Eq, Show)
 

@@ -24,7 +24,7 @@ data CallState
     , config                  :: Maybe T.Text                    -- ^ A JSON-encoded call config
     , encryption_key          :: Maybe BS.ByteString             -- ^ Call encryption key
     , emojis                  :: Maybe [T.Text]                  -- ^ Encryption key fingerprint represented as 4 emoji
-    , allow_p2p               :: Maybe Bool                      -- ^ True, if peer-to-peer connection is allowed by users privacy settings
+    , allow_p2p               :: Maybe Bool                      -- ^ True, if a peer-to-peer connection is allowed by users' privacy settings
     , is_group_call_supported :: Maybe Bool                      -- ^ True, if the other party supports upgrading of the call to a group call
     , custom_parameters       :: Maybe T.Text                    -- ^ Custom JSON-encoded call parameters to be passed to tgcalls
     }

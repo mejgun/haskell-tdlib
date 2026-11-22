@@ -7,8 +7,8 @@ import qualified TD.Lib.Internal as I
 
 -- | Describes type of public chat
 data PublicChatType
-  = PublicChatTypeHasUsername -- ^ The chat is public, because it has an active username
-  | PublicChatTypeIsLocationBased -- ^ The chat is public, because it is a location-based supergroup
+  = PublicChatTypeHasUsername -- ^ The chat is public because it has an active username
+  | PublicChatTypeIsLocationBased -- ^ The chat is public because it is a location-based supergroup
   deriving (Eq, Show)
 
 instance I.ShortShow PublicChatType where

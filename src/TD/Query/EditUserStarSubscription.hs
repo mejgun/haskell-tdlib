@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Cancels or re-enables Telegram Star subscription for a user; for bots only. Returns 'TD.Data.Ok.Ok'
+-- | Cancels or re-enables a Telegram Star subscription for a user; for bots only. Returns 'TD.Data.Ok.Ok'
 data EditUserStarSubscription
   = EditUserStarSubscription
     { user_id                    :: Maybe Int    -- ^ User identifier

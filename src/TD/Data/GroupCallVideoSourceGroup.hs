@@ -8,7 +8,7 @@ import qualified Data.Text as T
 
 data GroupCallVideoSourceGroup
   = GroupCallVideoSourceGroup -- ^ Describes a group of video synchronization source identifiers
-    { semantics  :: Maybe T.Text -- ^ The semantics of sources, one of "SIM" or "FID"
+    { semantics  :: Maybe T.Text -- ^ The semantics of sources; one of "SIM" or "FID"
     , source_ids :: Maybe [Int]  -- ^ The list of synchronization source identifiers
     }
   deriving (Eq, Show)

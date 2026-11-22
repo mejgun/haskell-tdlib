@@ -7,7 +7,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Checks validness of a name for a quick reply shortcut. Can be called synchronously. Returns 'TD.Data.Ok.Ok'
+-- | Checks the validity of a name for a quick reply shortcut. Can be called synchronously. Returns 'TD.Data.Ok.Ok'
 data CheckQuickReplyShortcutName
   = CheckQuickReplyShortcutName
     { name :: Maybe T.Text -- ^ The name of the shortcut; 1-32 characters

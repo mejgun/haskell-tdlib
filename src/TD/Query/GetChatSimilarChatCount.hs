@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns approximate number of chats similar to the given chat. Returns 'TD.Data.Count.Count'
+-- | Returns the approximate number of chats similar to the given chat. Returns 'TD.Data.Count.Count'
 data GetChatSimilarChatCount
   = GetChatSimilarChatCount
     { chat_id      :: Maybe Int  -- ^ Identifier of the target chat; must be an identifier of a channel chat

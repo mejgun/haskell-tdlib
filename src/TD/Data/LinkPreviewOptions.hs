@@ -10,11 +10,11 @@ import qualified Data.Text as T
 
 data LinkPreviewOptions
   = LinkPreviewOptions -- ^ Options to be used for generation of a link preview
-    { is_disabled       :: Maybe Bool   -- ^ True, if link preview must be disabled
-    , url               :: Maybe T.Text -- ^ URL to use for link preview. If empty, then the first URL found in the message text will be used
-    , force_small_media :: Maybe Bool   -- ^ True, if shown media preview must be small; ignored in secret chats or if the URL isn't explicitly specified
-    , force_large_media :: Maybe Bool   -- ^ True, if shown media preview must be large; ignored in secret chats or if the URL isn't explicitly specified
-    , show_above_text   :: Maybe Bool   -- ^ True, if link preview must be shown above message text; otherwise, the link preview will be shown below the message text; ignored in secret chats
+    { is_disabled       :: Maybe Bool   -- ^ True, if the link preview must be disabled
+    , url               :: Maybe T.Text -- ^ URL to use for the link preview. If empty, then the first URL found in the message text will be used
+    , force_small_media :: Maybe Bool   -- ^ True, if the shown media preview must be small; ignored in secret chats or if the URL isn't explicitly specified
+    , force_large_media :: Maybe Bool   -- ^ True, if the shown media preview must be large; ignored in secret chats or if the URL isn't explicitly specified
+    , show_above_text   :: Maybe Bool   -- ^ True, if the link preview must be shown above the message text; otherwise, the link preview will be shown below the message text; ignored in secret chats
     }
   deriving (Eq, Show)
 

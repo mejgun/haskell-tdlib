@@ -12,7 +12,7 @@ import qualified Data.Text as T
 data GetStarSubscriptions
   = GetStarSubscriptions
     { only_expiring :: Maybe Bool   -- ^ Pass true to receive only expiring subscriptions for which there aren't enough Telegram Stars to extend
-    , offset        :: Maybe T.Text -- ^ Offset of the first subscription to return as received from the previous request; use empty string to get the first chunk of results
+    , offset        :: Maybe T.Text -- ^ Offset of the first subscription to return as received from the previous request; use an empty string to get the first chunk of results
     }
   deriving (Eq, Show)
 

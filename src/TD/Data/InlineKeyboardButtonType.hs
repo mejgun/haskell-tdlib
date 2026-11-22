@@ -13,7 +13,7 @@ data InlineKeyboardButtonType
   = InlineKeyboardButtonTypeUrl -- ^ A button that opens a specified URL
     { url :: Maybe T.Text -- ^ HTTP or tg:// URL to open. If the link is of the type internalLinkTypeWebApp, then the button must be marked as a Web App button
     }
-  | InlineKeyboardButtonTypeLoginUrl -- ^ A button that opens a specified URL and automatically authorize the current user by calling getLoginUrlInfo; not supported in ephemeral messages
+  | InlineKeyboardButtonTypeLoginUrl -- ^ A button that opens a specified URL and automatically authorizes the current user by calling getLoginUrlInfo; not supported in ephemeral messages
     { url          :: Maybe T.Text -- ^ An HTTP URL to pass to getLoginUrlInfo
     , _id          :: Maybe Int    -- ^ Unique button identifier
     , forward_text :: Maybe T.Text -- ^ If non-empty, new text of the button in forwarded messages
@@ -36,8 +36,8 @@ data InlineKeyboardButtonType
   | InlineKeyboardButtonTypeUser -- ^ A button with a user reference to be handled in the same way as textEntityTypeMentionName entities
     { user_id :: Maybe Int -- ^ User identifier
     }
-  | InlineKeyboardButtonTypeCopyText -- ^ A button that copies specified text to clipboard
-    { text :: Maybe T.Text -- ^ The text to copy to clipboard
+  | InlineKeyboardButtonTypeCopyText -- ^ A button that copies the specified text to the clipboard
+    { text :: Maybe T.Text -- ^ The text to copy to the clipboard
     }
   | InlineKeyboardButtonTypeDisabled -- ^ A disabled button
   deriving (Eq, Show)

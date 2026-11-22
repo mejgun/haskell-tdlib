@@ -10,7 +10,7 @@ import qualified Data.Text as T
 data UnconfirmedSession
   = UnconfirmedSession -- ^ Contains information about an unconfirmed session
     { _type        :: Maybe SessionType.SessionType -- ^ Session type
-    , date         :: Maybe Int                     -- ^ Point in time (Unix timestamp) when the user has logged in or the business bot was connected
+    , date         :: Maybe Int                     -- ^ Point in time (Unix timestamp) when the user logged in or the business bot was connected
     , device_model :: Maybe T.Text                  -- ^ Model of the device that was used for the session creation, as provided by the application
     , location     :: Maybe T.Text                  -- ^ A human-readable description of the location from which the session was created, based on the IP address
     }

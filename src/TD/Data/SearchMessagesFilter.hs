@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 
 -- | Represents a filter for message search results
 data SearchMessagesFilter
-  = SearchMessagesFilterEmpty -- ^ Returns all found messages, no filter is applied
+  = SearchMessagesFilterEmpty -- ^ Returns all found messages; no filter is applied
   | SearchMessagesFilterAnimation -- ^ Returns only animation messages
   | SearchMessagesFilterAudio -- ^ Returns only audio messages
   | SearchMessagesFilterDocument -- ^ Returns only document messages
@@ -21,10 +21,10 @@ data SearchMessagesFilter
   | SearchMessagesFilterVideoNote -- ^ Returns only video note messages
   | SearchMessagesFilterVoiceAndVideoNote -- ^ Returns only voice and video note messages
   | SearchMessagesFilterMention -- ^ Returns only messages with mentions of the current user, or messages that are replies to their messages
-  | SearchMessagesFilterUnreadMention -- ^ Returns only messages with unread mentions of the current user, or messages that are replies to their messages. When using this filter the results can't be additionally filtered by a query or by the sending user
-  | SearchMessagesFilterUnreadReaction -- ^ Returns only messages with unread reactions for the current user. When using this filter the results can't be additionally filtered by a query or by the sending user
-  | SearchMessagesFilterUnreadPollVote -- ^ Returns only messages with unread poll votes for the current user. When using this filter the results can't be additionally filtered by a query or by the sending user
-  | SearchMessagesFilterFailedToSend -- ^ Returns only failed to send messages. This filter can be used only if the message database is used
+  | SearchMessagesFilterUnreadMention -- ^ Returns only messages with unread mentions of the current user, or messages that are replies to their messages. When using this filter, the results can't be additionally filtered by a query or by the sending user
+  | SearchMessagesFilterUnreadReaction -- ^ Returns only messages with unread reactions for the current user. When using this filter, the results can't be additionally filtered by a query or by the sending user
+  | SearchMessagesFilterUnreadPollVote -- ^ Returns only messages with unread poll votes for the current user. When using this filter, the results can't be additionally filtered by a query or by the sending user
+  | SearchMessagesFilterFailedToSend -- ^ Returns only messages that failed to send. This filter can be used only if the message database is used
   | SearchMessagesFilterPinned -- ^ Returns only pinned messages
   deriving (Eq, Show)
 

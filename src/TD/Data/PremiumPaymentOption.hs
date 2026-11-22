@@ -8,13 +8,13 @@ import qualified Data.Text as T
 import qualified TD.Data.InternalLinkType as InternalLinkType
 
 data PremiumPaymentOption
-  = PremiumPaymentOption -- ^ Describes an option for buying Telegram Premium to a user
+  = PremiumPaymentOption -- ^ Describes an option for buying Telegram Premium for a user
     { currency            :: Maybe T.Text                            -- ^ ISO 4217 currency code for Telegram Premium subscription payment
     , amount              :: Maybe Int                               -- ^ The amount to pay, in the smallest units of the currency
     , discount_percentage :: Maybe Int                               -- ^ The discount associated with this option, as a percentage
     , month_count         :: Maybe Int                               -- ^ Number of months the Telegram Premium subscription will be active. Use getPremiumInfoSticker to get the sticker to be used as representation of the Telegram Premium subscription
     , store_product_id    :: Maybe T.Text                            -- ^ Identifier of the store product associated with the option
-    , payment_link        :: Maybe InternalLinkType.InternalLinkType -- ^ An internal link to be opened for buying Telegram Premium to the user if store payment isn't possible; may be null if direct payment isn't available
+    , payment_link        :: Maybe InternalLinkType.InternalLinkType -- ^ An internal link to be opened for buying Telegram Premium for the user if store payment isn't possible; may be null if direct payment isn't available
     }
   deriving (Eq, Show)
 

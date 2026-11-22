@@ -11,7 +11,7 @@ import qualified Data.ByteString as BS
 data TonWalletOwnershipProof
   = TonWalletOwnershipProof -- ^ Represents a proof of TON wallet ownership
     { public_key :: Maybe BS.ByteString -- ^ Public key of the wallet
-    , timestamp  :: Maybe Int           -- ^ The current UNIX timestamp which was used to create the proof
+    , timestamp  :: Maybe Int           -- ^ The current Unix timestamp that was used to create the proof
     , signature  :: Maybe BS.ByteString -- ^ The signature proving the ownership
     }
   deriving (Eq, Show)

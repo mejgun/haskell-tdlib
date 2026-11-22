@@ -10,7 +10,7 @@ import qualified Data.Text as T
 -- | Disables backup of the TON wallet of the user. Works only if tonWalletState.is_backup_enabled is true. Returns 'TD.Data.Ok.Ok'
 data DisableTonWalletBackup
   = DisableTonWalletBackup
-    { password :: Maybe T.Text -- ^ Password of the current user; pass an empty string unless receive an error with a message "PASSWORD_MISSING" for a passwordless request
+    { password :: Maybe T.Text -- ^ Password of the current user; pass an empty string unless an error with a message "PASSWORD_MISSING" was received for a passwordless request
     }
   deriving (Eq, Show)
 

@@ -10,7 +10,7 @@ import qualified TD.Lib.Internal as I
 -- | Returns information about a giveaway. Returns 'TD.Data.GiveawayInfo.GiveawayInfo'
 data GetGiveawayInfo
   = GetGiveawayInfo
-    { chat_id    :: Maybe Int -- ^ Identifier of the channel chat which started the giveaway
+    { chat_id    :: Maybe Int -- ^ Identifier of the channel chat that started the giveaway
     , message_id :: Maybe Int -- ^ Identifier of the giveaway or a giveaway winners message in the chat
     }
   deriving (Eq, Show)

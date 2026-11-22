@@ -9,8 +9,8 @@ import qualified Data.Text as T
 data AgeVerificationParameters
   = AgeVerificationParameters -- ^ Describes parameters for age verification of the current user
     { min_age                   :: Maybe Int    -- ^ The minimum age required to view restricted content
-    , verification_bot_username :: Maybe T.Text -- ^ Username of the bot which main Web App may be used to verify age of the user
-    , country                   :: Maybe T.Text -- ^ Unique name for the country or region, which legislation required age verification. May be used to get the corresponding localization key
+    , verification_bot_username :: Maybe T.Text -- ^ Username of the bot whose main Web App may be used to verify the age of the user
+    , country                   :: Maybe T.Text -- ^ Unique name for the country or region whose legislation required age verification. May be used to get the corresponding localization key
     }
   deriving (Eq, Show)
 

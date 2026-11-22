@@ -16,11 +16,11 @@ data SendInlineQueryResultMessage
   = SendInlineQueryResultMessage
     { chat_id      :: Maybe Int                                     -- ^ Target chat
     , topic_id     :: Maybe MessageTopic.MessageTopic               -- ^ Topic in which the message will be sent; pass null if none
-    , reply_to     :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message or story to be replied; pass null if none
+    , reply_to     :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message or story to be replied to; pass null if none
     , options      :: Maybe MessageSendOptions.MessageSendOptions   -- ^ Options to be used to send the message; pass null to use default options
     , query_id     :: Maybe Int                                     -- ^ Identifier of the inline query
     , result_id    :: Maybe T.Text                                  -- ^ Identifier of the inline query result
-    , hide_via_bot :: Maybe Bool                                    -- ^ Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption("animation_search_bot_username") and getOption("photo_search_bot_username")
+    , hide_via_bot :: Maybe Bool                                    -- ^ Pass true to hide the bot via which the message is sent. Can be used only for bots getOption("animation_search_bot_username") and getOption("photo_search_bot_username")
     }
   deriving (Eq, Show)
 

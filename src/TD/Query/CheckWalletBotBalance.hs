@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns information about balance of the current user in the bot https://t.me/walt; can be used only if getOption("can_use_ton_wallet"). Returns 'TD.Data.WalletBotBalance.WalletBotBalance'
+-- | Returns information about the balance of the current user in the bot https://t.me/walt; can be used only if getOption("can_use_ton_wallet"). Returns 'TD.Data.WalletBotBalance.WalletBotBalance'
 data CheckWalletBotBalance
   = CheckWalletBotBalance
   deriving (Eq, Show)

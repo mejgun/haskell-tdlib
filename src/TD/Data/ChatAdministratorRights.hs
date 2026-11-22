@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 
 data ChatAdministratorRights
   = ChatAdministratorRights -- ^ Describes rights of the administrator
-    { can_manage_chat            :: Maybe Bool -- ^ True, if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report supergroup spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other privilege; applicable to supergroups and channels only
+    { can_manage_chat            :: Maybe Bool -- ^ True, if the administrator can access the chat event log, get the boost list, see hidden supergroup and channel members, report supergroup spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other privilege; applicable to supergroups and channels only
     , can_change_info            :: Maybe Bool -- ^ True, if the administrator can change the chat title, photo, and other settings
     , can_post_messages          :: Maybe Bool -- ^ True, if the administrator can create channel posts, approve suggested channel posts, or view channel statistics; applicable to channels only
     , can_edit_messages          :: Maybe Bool -- ^ True, if the administrator can edit messages of other users and pin messages; applicable to channels only
@@ -18,12 +18,12 @@ data ChatAdministratorRights
     , can_restrict_members       :: Maybe Bool -- ^ True, if the administrator can restrict, ban, or unban chat members or view supergroup statistics
     , can_pin_messages           :: Maybe Bool -- ^ True, if the administrator can pin messages; applicable to basic groups and supergroups only
     , can_manage_topics          :: Maybe Bool -- ^ True, if the administrator can create, rename, close, reopen, hide, and unhide forum topics; applicable to forum supergroups only
-    , can_promote_members        :: Maybe Bool -- ^ True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them; applicable to supergroups and channels only
+    , can_promote_members        :: Maybe Bool -- ^ True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them; applicable to supergroups and channels only
     , can_manage_video_chats     :: Maybe Bool -- ^ True, if the administrator can manage video chats
     , can_post_stories           :: Maybe Bool -- ^ True, if the administrator can create new chat stories, or edit and delete posted stories; applicable to supergroups and channels only
-    , can_edit_stories           :: Maybe Bool -- ^ True, if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access story archive; applicable to supergroups and channels only
+    , can_edit_stories           :: Maybe Bool -- ^ True, if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the story archive; applicable to supergroups and channels only
     , can_delete_stories         :: Maybe Bool -- ^ True, if the administrator can delete stories posted by other users; applicable to supergroups and channels only
-    , can_manage_direct_messages :: Maybe Bool -- ^ True, if the administrator can answer to channel direct messages; applicable to channels only
+    , can_manage_direct_messages :: Maybe Bool -- ^ True, if the administrator can answer channel direct messages; applicable to channels only
     , can_manage_tags            :: Maybe Bool -- ^ True, if the administrator can change tags of other users; applicable to basic groups and supergroups only
     , can_send_welcome_messages  :: Maybe Bool -- ^ True, if the administrator can manage and send welcome messages
     , is_anonymous               :: Maybe Bool -- ^ True, if the administrator isn't shown in the chat member list and sends messages anonymously; applicable to supergroups only

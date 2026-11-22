@@ -8,11 +8,11 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns pending requests to add chats to a community. Administrators of the community with can_edit_chat_list right receive all requests; other users receive only requests sent by them. Returns 'TD.Data.CommunityAddChatRequests.CommunityAddChatRequests'
+-- | Returns pending requests to add chats to a community. Administrators of the community with can_edit_chat_list administrator right receive all requests; other users receive only requests sent by them. Returns 'TD.Data.CommunityAddChatRequests.CommunityAddChatRequests'
 data GetCommunityAddChatRequests
   = GetCommunityAddChatRequests
     { community_id :: Maybe Int    -- ^ Identifier of the community
-    , offset       :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    , offset       :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit        :: Maybe Int    -- ^ The maximum number of requests to return
     }
   deriving (Eq, Show)

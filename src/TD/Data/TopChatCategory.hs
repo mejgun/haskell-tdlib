@@ -12,8 +12,8 @@ data TopChatCategory
   | TopChatCategoryGroups -- ^ A category containing frequently used basic groups and supergroups
   | TopChatCategoryChannels -- ^ A category containing frequently used channels
   | TopChatCategoryInlineBots -- ^ A category containing frequently used chats with inline bots sorted by their usage in inline mode
-  | TopChatCategoryGuestBots -- ^ A category containing frequently used chats with bots, which were used as guest bots
-  | TopChatCategoryWebAppBots -- ^ A category containing frequently used chats with bots, which Web Apps were opened
+  | TopChatCategoryGuestBots -- ^ A category containing frequently used chats with bots that were used as guest bots
+  | TopChatCategoryWebAppBots -- ^ A category containing frequently used chats with bots whose Web Apps were opened
   | TopChatCategoryCalls -- ^ A category containing frequently used chats used for calls
   | TopChatCategoryForwardChats -- ^ A category containing frequently used chats used to forward messages
   deriving (Eq, Show)

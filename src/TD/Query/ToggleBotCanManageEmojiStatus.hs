@@ -7,11 +7,11 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Toggles whether the bot can manage emoji status of the current user. Returns 'TD.Data.Ok.Ok'
+-- | Toggles whether the bot can manage the emoji status of the current user. Returns 'TD.Data.Ok.Ok'
 data ToggleBotCanManageEmojiStatus
   = ToggleBotCanManageEmojiStatus
     { bot_user_id             :: Maybe Int  -- ^ User identifier of the bot
-    , can_manage_emoji_status :: Maybe Bool -- ^ Pass true if the bot is allowed to change emoji status of the user; pass false otherwise
+    , can_manage_emoji_status :: Maybe Bool -- ^ Pass true if the bot is allowed to change the emoji status of the user; pass false otherwise
     }
   deriving (Eq, Show)
 

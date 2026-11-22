@@ -12,15 +12,15 @@ data GiveawayInfo
   = GiveawayInfoOngoing -- ^ Describes an ongoing giveaway
     { creation_date :: Maybe Int                                                 -- ^ Point in time (Unix timestamp) when the giveaway was created
     , status        :: Maybe GiveawayParticipantStatus.GiveawayParticipantStatus -- ^ Status of the current user in the giveaway
-    , is_ended      :: Maybe Bool                                                -- ^ True, if the giveaway has ended and results are being prepared
+    , is_ended      :: Maybe Bool                                                -- ^ True, if the giveaway has ended and the results are being prepared
     }
   | GiveawayInfoCompleted -- ^ Describes a completed giveaway
     { creation_date                 :: Maybe Int    -- ^ Point in time (Unix timestamp) when the giveaway was created
-    , actual_winners_selection_date :: Maybe Int    -- ^ Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway
+    , actual_winners_selection_date :: Maybe Int    -- ^ Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway
     , was_refunded                  :: Maybe Bool   -- ^ True, if the giveaway was canceled and was fully refunded
     , is_winner                     :: Maybe Bool   -- ^ True, if the current user is a winner of the giveaway
     , winner_count                  :: Maybe Int    -- ^ Number of winners in the giveaway
-    , activation_count              :: Maybe Int    -- ^ Number of winners, which activated their gift codes; for Telegram Premium giveaways only
+    , activation_count              :: Maybe Int    -- ^ Number of winners who activated their gift codes; for Telegram Premium giveaways only
     , gift_code                     :: Maybe T.Text -- ^ Telegram Premium gift code that was received by the current user; empty if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Premium giveaway
     , won_star_count                :: Maybe Int    -- ^ The Telegram Star amount won by the current user; 0 if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Star giveaway
     }

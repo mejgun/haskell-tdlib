@@ -12,9 +12,9 @@ import qualified TD.Data.FormattedText as FormattedText
 -- | Changes the verification status of a user or a chat by an owned bot. Returns 'TD.Data.Ok.Ok'
 data SetMessageSenderBotVerification
   = SetMessageSenderBotVerification
-    { bot_user_id        :: Maybe Int                         -- ^ Identifier of the owned bot, which will verify the user or the chat
-    , verified_id        :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the supergroup or channel chat, which will be verified by the bot
-    , custom_description :: Maybe FormattedText.FormattedText -- ^ Custom description of verification reason; 0-getOption("bot_verification_custom_description_length_max") characters. Only TextUrl entities are supported. If empty, then "was verified by organization "organization_name"" will be used as description. Can be specified only if the bot is allowed to provide custom description
+    { bot_user_id        :: Maybe Int                         -- ^ Identifier of the owned bot that will verify the user or the chat
+    , verified_id        :: Maybe MessageSender.MessageSender -- ^ Identifier of the user or the supergroup or channel chat that will be verified by the bot
+    , custom_description :: Maybe FormattedText.FormattedText -- ^ Custom description of the verification reason; 0-getOption("bot_verification_custom_description_length_max") characters. Only TextUrl entities are supported. If empty, then "was verified by organization "organization_name"" will be used as the description. Can be specified only if the bot is allowed to provide a custom description
     }
   deriving (Eq, Show)
 

@@ -11,7 +11,7 @@ data GroupCallParticipantVideoInfo
   = GroupCallParticipantVideoInfo -- ^ Contains information about a group call participant's video channel
     { source_groups :: Maybe [GroupCallVideoSourceGroup.GroupCallVideoSourceGroup] -- ^ List of synchronization source groups of the video
     , endpoint_id   :: Maybe T.Text                                                -- ^ Video channel endpoint identifier
-    , is_paused     :: Maybe Bool                                                  -- ^ True, if the video is paused. This flag needs to be ignored, if new video frames are received
+    , is_paused     :: Maybe Bool                                                  -- ^ True, if the video is paused. This flag needs to be ignored if new video frames are received
     }
   deriving (Eq, Show)
 

@@ -8,10 +8,10 @@ import qualified TD.Lib.Internal as I
 -- | Describes source of a message
 data MessageSource
   = MessageSourceChatHistory -- ^ The message is from a chat history
-  | MessageSourceMessageThreadHistory -- ^ The message is from history of a message thread
-  | MessageSourceForumTopicHistory -- ^ The message is from history of a forum topic
-  | MessageSourceDirectMessagesChatTopicHistory -- ^ The message is from history of a topic in a channel direct messages chat administered by the current user
-  | MessageSourceHistoryPreview -- ^ The message is from chat, message thread or forum topic history preview
+  | MessageSourceMessageThreadHistory -- ^ The message is from the history of a message thread
+  | MessageSourceForumTopicHistory -- ^ The message is from the history of a forum topic
+  | MessageSourceDirectMessagesChatTopicHistory -- ^ The message is from the history of a topic in a channel direct messages chat administered by the current user
+  | MessageSourceHistoryPreview -- ^ The message is from a chat, message thread or forum topic history preview
   | MessageSourceChatList -- ^ The message is from a chat list or a forum topic list
   | MessageSourceSearch -- ^ The message is from search results, including file downloads, local file list, outgoing document messages, calendar
   | MessageSourceChatEventLog -- ^ The message is from a chat event log

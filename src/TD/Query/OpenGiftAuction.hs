@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 -- | Informs TDLib that a gift auction was opened by the user. Returns 'TD.Data.Ok.Ok'
 data OpenGiftAuction
   = OpenGiftAuction
-    { gift_id :: Maybe Int -- ^ Identifier of the gift, which auction was opened
+    { gift_id :: Maybe Int -- ^ Identifier of the gift whose auction was opened
     }
   deriving (Eq, Show)
 

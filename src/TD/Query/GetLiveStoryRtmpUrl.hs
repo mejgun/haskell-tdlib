@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns RTMP URL for streaming to a live story; requires can_post_stories administrator right for channel chats. Returns 'TD.Data.RtmpUrl.RtmpUrl'
+-- | Returns the RTMP URL for streaming to a live story; requires can_post_stories administrator right for channel chats. Returns 'TD.Data.RtmpUrl.RtmpUrl'
 data GetLiveStoryRtmpUrl
   = GetLiveStoryRtmpUrl
     { chat_id :: Maybe Int -- ^ Chat identifier

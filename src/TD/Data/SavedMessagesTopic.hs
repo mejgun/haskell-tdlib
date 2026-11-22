@@ -13,7 +13,7 @@ data SavedMessagesTopic
     { _id           :: Maybe Int                                           -- ^ Unique topic identifier
     , _type         :: Maybe SavedMessagesTopicType.SavedMessagesTopicType -- ^ Type of the topic
     , is_pinned     :: Maybe Bool                                          -- ^ True, if the topic is pinned
-    , order         :: Maybe Int                                           -- ^ A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+    , order         :: Maybe Int                                           -- ^ A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
     , last_message  :: Maybe Message.Message                               -- ^ Last message in the topic; may be null if none or unknown
     , draft_message :: Maybe DraftMessage.DraftMessage                     -- ^ A draft of a message in the topic; may be null if none
     }

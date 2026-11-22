@@ -26,18 +26,18 @@ data Message
   = Message -- ^ Describes a message
     { _id                         :: Maybe Int                                             -- ^ Message identifier; unique for the chat to which the message belongs
     , sender_id                   :: Maybe MessageSender.MessageSender                     -- ^ Identifier of the sender of the message
-    , receiver_id                 :: Maybe MessageSender.MessageSender                     -- ^ Identifier of the user or the chat which received the ephemeral message; may be null. Always null for non-ephemeral messages
+    , receiver_id                 :: Maybe MessageSender.MessageSender                     -- ^ Identifier of the user or the chat that received the ephemeral message; may be null. Always null for non-ephemeral messages
     , chat_id                     :: Maybe Int                                             -- ^ Chat identifier
     , sending_state               :: Maybe MessageSendingState.MessageSendingState         -- ^ The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent
     , scheduling_state            :: Maybe MessageSchedulingState.MessageSchedulingState   -- ^ The scheduling state of the message; may be null if the message isn't scheduled
     , is_outgoing                 :: Maybe Bool                                            -- ^ True, if the message is outgoing
     , is_pinned                   :: Maybe Bool                                            -- ^ True, if the message is pinned
-    , is_from_offline             :: Maybe Bool                                            -- ^ True, if the message was sent because of a scheduled action by the message sender, for example, as away, or greeting service message
-    , can_be_saved                :: Maybe Bool                                            -- ^ True, if content of the message can be saved locally
-    , has_timestamped_media       :: Maybe Bool                                            -- ^ True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message
-    , is_channel_post             :: Maybe Bool                                            -- ^ True, if the message is a channel post. All messages to channels are channel posts, all other messages are not channel posts
-    , is_paid_star_suggested_post :: Maybe Bool                                            -- ^ True, if the message is a suggested channel post which was paid in Telegram Stars; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
-    , is_paid_gram_suggested_post :: Maybe Bool                                            -- ^ True, if the message is a suggested channel post which was paid in TON Grams; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
+    , is_from_offline             :: Maybe Bool                                            -- ^ True, if the message was sent because of a scheduled action by the message sender, for example, as an away or greeting service message
+    , can_be_saved                :: Maybe Bool                                            -- ^ True, if the content of the message can be saved locally
+    , has_timestamped_media       :: Maybe Bool                                            -- ^ True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message
+    , is_channel_post             :: Maybe Bool                                            -- ^ True, if the message is a channel post. All messages to channels are channel posts; all other messages are not channel posts
+    , is_paid_star_suggested_post :: Maybe Bool                                            -- ^ True, if the message is a suggested channel post that was paid for in Telegram Stars; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
+    , is_paid_gram_suggested_post :: Maybe Bool                                            -- ^ True, if the message is a suggested channel post that was paid for in TON Grams; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
     , contains_unread_mention     :: Maybe Bool                                            -- ^ True, if the message contains an unread mention for the current user
     , contains_unread_poll_votes  :: Maybe Bool                                            -- ^ True, if the message is a poll message with unread votes
     , date                        :: Maybe Int                                             -- ^ Point in time (Unix timestamp) when the message was sent; 0 for scheduled messages
@@ -46,15 +46,15 @@ data Message
     , import_info                 :: Maybe MessageImportInfo.MessageImportInfo             -- ^ Information about the initial message for messages created with importMessages; may be null if the message isn't imported
     , interaction_info            :: Maybe MessageInteractionInfo.MessageInteractionInfo   -- ^ Information about interactions with the message; may be null if none
     , unread_reactions            :: Maybe [UnreadReaction.UnreadReaction]                 -- ^ Information about unread reactions added to the message
-    , fact_check                  :: Maybe FactCheck.FactCheck                             -- ^ Information about fact-check added to the message; may be null if none
+    , fact_check                  :: Maybe FactCheck.FactCheck                             -- ^ Information about the fact-check added to the message; may be null if none
     , suggested_post_info         :: Maybe SuggestedPostInfo.SuggestedPostInfo             -- ^ Information about the suggested post; may be null if the message isn't a suggested post
     , reply_to                    :: Maybe MessageReplyTo.MessageReplyTo                   -- ^ Information about the message or the story this message is replying to; may be null if none
     , topic_id                    :: Maybe MessageTopic.MessageTopic                       -- ^ Identifier of the topic within the chat to which the message belongs; may be null if none; may change when the chat is converted to a forum or back
     , self_destruct_type          :: Maybe MessageSelfDestructType.MessageSelfDestructType -- ^ The message's self-destruct type; may be null if none
     , self_destruct_in            :: Maybe Double                                          -- ^ Time left before the message self-destruct timer expires, in seconds; 0 if self-destruction isn't scheduled yet
-    , auto_delete_in              :: Maybe Double                                          -- ^ Time left before the message will be automatically deleted by message_auto_delete_time setting of the chat, in seconds; 0 if never
+    , auto_delete_in              :: Maybe Double                                          -- ^ Time left before the message will be automatically deleted by the message_auto_delete_time setting of the chat, in seconds; 0 if never
     , via_bot_user_id             :: Maybe Int                                             -- ^ If non-zero, the user identifier of the inline bot through which this message was sent
-    , guest_bot_caller_id         :: Maybe MessageSender.MessageSender                     -- ^ The identifier of the user or chat which used a guest bot to send the message; may be null if none
+    , guest_bot_caller_id         :: Maybe MessageSender.MessageSender                     -- ^ The identifier of the user or chat that used a guest bot to send the message; may be null if none
     , sender_business_bot_user_id :: Maybe Int                                             -- ^ If non-zero, the user identifier of the business bot that sent this message
     , sender_boost_count          :: Maybe Int                                             -- ^ Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead
     , sender_tag                  :: Maybe T.Text                                          -- ^ Tag of the sender of the message in the supergroup at the time the message was sent; may be empty if none or unknown. For messages sent in basic groups or by supergroup administrators, the current custom title or tag must be used instead
@@ -63,7 +63,7 @@ data Message
     , media_album_id              :: Maybe Int                                             -- ^ Unique identifier of an album this message belongs to; 0 if none. Only audios, documents, photos and videos can be grouped together in albums
     , effect_id                   :: Maybe Int                                             -- ^ Unique identifier of the effect added to the message; 0 if none
     , restriction_info            :: Maybe RestrictionInfo.RestrictionInfo                 -- ^ Information about the restrictions that must be applied to the message content; may be null if none
-    , summary_language_code       :: Maybe T.Text                                          -- ^ IETF language tag of the message language on which it can be summarized; empty if summary isn't available for the message
+    , summary_language_code       :: Maybe T.Text                                          -- ^ IETF language tag of the message language in which it can be summarized; empty if a summary isn't available for the message
     , content                     :: Maybe MessageContent.MessageContent                   -- ^ Content of the message
     , ephemeral_content           :: Maybe EphemeralMessageContent.EphemeralMessageContent -- ^ Content of the message, which is visible only to the current user and must be shown instead of the regular content; may be null if none
     , reply_markup                :: Maybe ReplyMarkup.ReplyMarkup                         -- ^ Reply markup for the message; may be null if none

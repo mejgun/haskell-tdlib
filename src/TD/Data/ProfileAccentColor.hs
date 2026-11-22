@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.ProfileAccentColors as ProfileAccentColors
 
 data ProfileAccentColor
-  = ProfileAccentColor -- ^ Contains information about supported accent color for user profile photo background
+  = ProfileAccentColor -- ^ Contains information about a supported accent color for user profile photo background
     { _id                             :: Maybe Int                                     -- ^ Profile accent color identifier
     , light_theme_colors              :: Maybe ProfileAccentColors.ProfileAccentColors -- ^ Accent colors expected to be used in light themes
     , dark_theme_colors               :: Maybe ProfileAccentColors.ProfileAccentColors -- ^ Accent colors expected to be used in dark themes

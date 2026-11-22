@@ -8,7 +8,7 @@ import qualified TD.Lib.Internal as I
 data CommunityChat
   = CommunityChat -- ^ Describes a chat in a community
     { chat_id          :: Maybe Int  -- ^ Identifier of the chat in the community
-    , can_view_history :: Maybe Bool -- ^ True, if message history of the chat can be viewed
+    , can_view_history :: Maybe Bool -- ^ True, if the message history of the chat can be viewed
     , is_hidden        :: Maybe Bool -- ^ True, if the chat is hidden in the list of community chats; for community administrators only
     }
   deriving (Eq, Show)

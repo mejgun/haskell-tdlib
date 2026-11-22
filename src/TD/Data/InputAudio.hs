@@ -16,7 +16,7 @@ data InputAudio
     , album_cover_thumbnail :: Maybe InputThumbnail.InputThumbnail -- ^ Thumbnail of the cover for the album; pass null to skip thumbnail uploading
     , duration              :: Maybe Int                           -- ^ Duration of the audio, in seconds; may be replaced by the server
     , title                 :: Maybe T.Text                        -- ^ Title of the audio; 0-64 characters; may be replaced by the server
-    , performer             :: Maybe T.Text                        -- ^ Performer of the audio; 0-64 characters, may be replaced by the server
+    , performer             :: Maybe T.Text                        -- ^ Performer of the audio; 0-64 characters; may be replaced by the server
     }
   deriving (Eq, Show)
 

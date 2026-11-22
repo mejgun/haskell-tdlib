@@ -41,12 +41,12 @@ data PushMessageContent
     , is_pinned :: Maybe Bool              -- ^ True, if the message is a pinned message with the specified content
     }
   | PushMessageContentGame -- ^ A message with a game
-    { title     :: Maybe T.Text -- ^ Game title, empty for pinned game message
+    { title     :: Maybe T.Text -- ^ Game title; empty for a pinned game message
     , is_pinned :: Maybe Bool   -- ^ True, if the message is a pinned message with the specified content
     }
   | PushMessageContentGameScore -- ^ A new high score was achieved in a game
-    { title     :: Maybe T.Text -- ^ Game title, empty for pinned message
-    , score     :: Maybe Int    -- ^ New score, 0 for pinned message
+    { title     :: Maybe T.Text -- ^ Game title; empty for a pinned message
+    , score     :: Maybe Int    -- ^ New score; 0 for a pinned message
     , is_pinned :: Maybe Bool   -- ^ True, if the message is a pinned message with the specified content
     }
   | PushMessageContentInvoice -- ^ A message with an invoice from a bot
@@ -58,7 +58,7 @@ data PushMessageContent
     , is_pinned :: Maybe Bool -- ^ True, if the message is a pinned message with the specified content
     }
   | PushMessageContentPaidMedia -- ^ A message with paid media
-    { star_count :: Maybe Int  -- ^ Number of Telegram Stars needed to buy access to the media in the message; 0 for pinned message
+    { star_count :: Maybe Int  -- ^ Number of Telegram Stars needed to buy access to the media in the message; 0 for a pinned message
     , is_pinned  :: Maybe Bool -- ^ True, if the message is a pinned message with the specified content
     }
   | PushMessageContentPhoto -- ^ A photo message
@@ -76,8 +76,8 @@ data PushMessageContent
     { month_count :: Maybe Int -- ^ Number of months the Telegram Premium subscription will be active after code activation
     }
   | PushMessageContentGiveaway -- ^ A message with a giveaway
-    { winner_count :: Maybe Int                         -- ^ Number of users who will receive giveaway prizes; 0 for pinned message
-    , prize        :: Maybe GiveawayPrize.GiveawayPrize -- ^ Prize of the giveaway; may be null for pinned message
+    { winner_count :: Maybe Int                         -- ^ Number of users who will receive giveaway prizes; 0 for a pinned message
+    , prize        :: Maybe GiveawayPrize.GiveawayPrize -- ^ Prize of the giveaway; may be null for a pinned message
     , is_pinned    :: Maybe Bool                        -- ^ True, if the message is a pinned message with the specified content
     }
   | PushMessageContentTonWalletTransfer -- ^ A message with a TON wallet transfer
@@ -89,12 +89,12 @@ data PushMessageContent
     { dapp_name :: Maybe T.Text -- ^ Name of the dApp; may be empty if unknown
     }
   | PushMessageContentGift -- ^ A message with a gift
-    { star_count         :: Maybe Int  -- ^ Number of Telegram Stars that sender paid for the gift
-    , is_prepaid_upgrade :: Maybe Bool -- ^ True, if the message is about prepaid upgrade of the gift by another user instead of actual receiving of a new gift
+    { star_count         :: Maybe Int  -- ^ Number of Telegram Stars that the sender paid for the gift
+    , is_prepaid_upgrade :: Maybe Bool -- ^ True, if the message is about a prepaid upgrade of the gift by another user instead of the actual receipt of a new gift
     }
   | PushMessageContentUpgradedGift -- ^ A message with an upgraded gift
-    { is_upgrade         :: Maybe Bool -- ^ True, if the gift was obtained by upgrading of a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift
-    , is_prepaid_upgrade :: Maybe Bool -- ^ True, if the message is about completion of prepaid upgrade of the gift instead of actual receiving of a new gift
+    { is_upgrade         :: Maybe Bool -- ^ True, if the gift was obtained by upgrading a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift
+    , is_prepaid_upgrade :: Maybe Bool -- ^ True, if the message is about the completion of a prepaid upgrade of the gift instead of the actual receipt of a new gift
     }
   | PushMessageContentScreenshotTaken -- ^ A screenshot of a message in the chat has been taken
   | PushMessageContentSticker -- ^ A message with a sticker
@@ -161,7 +161,7 @@ data PushMessageContent
     }
   | PushMessageContentSuggestProfilePhoto -- ^ A profile photo was suggested to the user
   | PushMessageContentSuggestBirthdate -- ^ A birthdate was suggested to be set
-  | PushMessageContentProximityAlertTriggered -- ^ A user in the chat came within proximity alert range from the current user
+  | PushMessageContentProximityAlertTriggered -- ^ A user in the chat came within the proximity alert range from the current user
     { distance :: Maybe Int -- ^ The distance to the user
     }
   | PushMessageContentChecklistTasksAdded -- ^ Some tasks were added to a checklist

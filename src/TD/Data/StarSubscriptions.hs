@@ -12,7 +12,7 @@ data StarSubscriptions
   = StarSubscriptions -- ^ Represents a list of Telegram Star subscriptions
     { star_amount         :: Maybe StarAmount.StarAmount               -- ^ The amount of owned Telegram Stars
     , subscriptions       :: Maybe [StarSubscription.StarSubscription] -- ^ List of subscriptions for Telegram Stars
-    , required_star_count :: Maybe Int                                 -- ^ The number of Telegram Stars required to buy to extend subscriptions expiring soon
+    , required_star_count :: Maybe Int                                 -- ^ The number of Telegram Stars that must be bought to extend subscriptions expiring soon
     , next_offset         :: Maybe T.Text                              -- ^ The offset for the next request. If empty, then there are no more results
     }
   deriving (Eq, Show)

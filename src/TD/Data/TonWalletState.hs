@@ -8,10 +8,10 @@ import qualified Data.Text as T
 import qualified Data.ByteString as BS
 
 data TonWalletState
-  = TonWalletState -- ^ Describes state of the wallet of the current user in the TON blockchain
+  = TonWalletState -- ^ Describes state of the wallet of the current user on the TON blockchain
     { address           :: Maybe T.Text        -- ^ Address of the wallet; may be empty if none
     , public_key        :: Maybe BS.ByteString -- ^ Public key of the wallet; may be empty if none
-    , gram_amount       :: Maybe Int           -- ^ The total amount of owned TON Grams, in the smallest units of the cryptocurrency
+    , gram_amount       :: Maybe Int           -- ^ The total owned amount, in the smallest units of TON Grams
     , is_being_created  :: Maybe Bool          -- ^ True, if the wallet is being created
     , is_backup_enabled :: Maybe Bool          -- ^ True, if backup for the wallet key is enabled
     , can_enable_backup :: Maybe Bool          -- ^ True, if the user can enable backup for the wallet key

@@ -6,18 +6,18 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Reason of vote restriction in the poll for the current user
+-- | Reason for vote restriction in the poll for the current user
 data PollVoteRestrictionReason
   = PollVoteRestrictionReasonClosed -- ^ The poll is closed
   | PollVoteRestrictionReasonYetUnsent -- ^ The poll isn't sent yet
   | PollVoteRestrictionReasonScheduled -- ^ The poll is from a scheduled message
-  | PollVoteRestrictionReasonCountryRestricted -- ^ The user is from a country, users from which aren't allowed to vote
+  | PollVoteRestrictionReasonCountryRestricted -- ^ The user is from a country whose users aren't allowed to vote
     { country_code :: Maybe T.Text -- ^ Two-letter ISO 3166-1 alpha-2 code of the current user's country
     }
-  | PollVoteRestrictionReasonMembershipRequired -- ^ The user must be a member of the chat for at least a day to vote
-    { chat_id :: Maybe Int -- ^ Identifier of the chat which must be joined for at least a day before the user can vote
+  | PollVoteRestrictionReasonMembershipRequired -- ^ The user must have been a member of the chat for at least a day to vote
+    { chat_id :: Maybe Int -- ^ Identifier of the chat that must be joined for at least a day before the user can vote
     }
-  | PollVoteRestrictionReasonOther -- ^ The poll can't be voted by the user due to some other reason
+  | PollVoteRestrictionReasonOther -- ^ The user can't vote in the poll due to some other reason
   deriving (Eq, Show)
 
 instance I.ShortShow PollVoteRestrictionReason where

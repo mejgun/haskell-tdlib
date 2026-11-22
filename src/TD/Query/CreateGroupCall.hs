@@ -10,7 +10,7 @@ import qualified TD.Data.GroupCallJoinParameters as GroupCallJoinParameters
 -- | Creates a new group call that isn't bound to a chat. Returns 'TD.Data.GroupCallInfo.GroupCallInfo'
 data CreateGroupCall
   = CreateGroupCall
-    { join_parameters :: Maybe GroupCallJoinParameters.GroupCallJoinParameters -- ^ Parameters to join the call; pass null to only create call link without joining the call
+    { join_parameters :: Maybe GroupCallJoinParameters.GroupCallJoinParameters -- ^ Parameters to join the call; pass null to only create a call link without joining the call
     }
   deriving (Eq, Show)
 

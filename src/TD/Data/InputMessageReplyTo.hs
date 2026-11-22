@@ -7,27 +7,27 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.InputTextQuote as InputTextQuote
 import qualified Data.Text as T
 
--- | Contains information about the message or the story to be replied
+-- | Contains information about the message or the story to be replied to
 data InputMessageReplyTo
-  = InputMessageReplyToMessage -- ^ Describes a message to be replied in the same chat and forum topic
-    { message_id        :: Maybe Int                           -- ^ The identifier of the message to be replied in the same chat and forum topic. A message can be replied in the same chat and forum topic only if messageProperties.can_be_replied
-    , quote             :: Maybe InputTextQuote.InputTextQuote -- ^ Quote from the message to be replied; pass null if none. Must always be null for replies in secret chats
-    , checklist_task_id :: Maybe Int                           -- ^ Identifier of the checklist task in the message to be replied; pass 0 to reply to the whole message
-    , poll_option_id    :: Maybe T.Text                        -- ^ Identifier of the poll option in the message to be replied; pass an empty string if none
+  = InputMessageReplyToMessage -- ^ Describes a message to be replied to in the same chat and forum topic
+    { message_id        :: Maybe Int                           -- ^ The identifier of the message to be replied to in the same chat and forum topic. A message can be replied to in the same chat and forum topic only if messageProperties.can_be_replied
+    , quote             :: Maybe InputTextQuote.InputTextQuote -- ^ Quote from the message to be replied to; pass null if none. Must always be null for replies in secret chats
+    , checklist_task_id :: Maybe Int                           -- ^ Identifier of the checklist task in the message to be replied to; pass 0 to reply to the whole message
+    , poll_option_id    :: Maybe T.Text                        -- ^ Identifier of the poll option in the message to be replied to; pass an empty string if none
     }
-  | InputMessageReplyToExternalMessage -- ^ Describes a message to be replied that is from a different chat or a forum topic; not supported in secret chats
-    { chat_id           :: Maybe Int                           -- ^ The identifier of the chat to which the message to be replied belongs
-    , message_id        :: Maybe Int                           -- ^ The identifier of the message to be replied in the specified chat. A message can be replied in another chat or forum topic only if messageProperties.can_be_replied_in_another_chat
-    , quote             :: Maybe InputTextQuote.InputTextQuote -- ^ Quote from the message to be replied; pass null if none
-    , checklist_task_id :: Maybe Int                           -- ^ Identifier of the checklist task in the message to be replied; pass 0 to reply to the whole message
-    , poll_option_id    :: Maybe T.Text                        -- ^ Identifier of the poll option in the message to be replied; pass an empty string if none
+  | InputMessageReplyToExternalMessage -- ^ Describes a message to be replied to that is from a different chat or a forum topic; not supported in secret chats
+    { chat_id           :: Maybe Int                           -- ^ The identifier of the chat to which the message to be replied to belongs
+    , message_id        :: Maybe Int                           -- ^ The identifier of the message to be replied to in the specified chat. A message can be replied to in another chat or forum topic only if messageProperties.can_be_replied_in_another_chat
+    , quote             :: Maybe InputTextQuote.InputTextQuote -- ^ Quote from the message to be replied to; pass null if none
+    , checklist_task_id :: Maybe Int                           -- ^ Identifier of the checklist task in the message to be replied to; pass 0 to reply to the whole message
+    , poll_option_id    :: Maybe T.Text                        -- ^ Identifier of the poll option in the message to be replied to; pass an empty string if none
     }
-  | InputMessageReplyToStory -- ^ Describes a story to be replied
-    { story_poster_chat_id :: Maybe Int -- ^ The identifier of the poster of the story. Currently, stories can be replied only in the chat that posted the story; channel stories can't be replied
+  | InputMessageReplyToStory -- ^ Describes a story to be replied to
+    { story_poster_chat_id :: Maybe Int -- ^ The identifier of the poster of the story. Currently, stories can be replied to only in the chat that posted the story; channel stories can't be replied to
     , story_id             :: Maybe Int -- ^ The identifier of the story
     }
-  | InputMessageReplyToEphemeralMessage -- ^ Describes an ephemeral message to be replied; for bots only
-    { ephemeral_message_id :: Maybe Int -- ^ The identifier of the ephemeral message to be replied
+  | InputMessageReplyToEphemeralMessage -- ^ Describes an ephemeral message to be replied to; for bots only
+    { ephemeral_message_id :: Maybe Int -- ^ The identifier of the ephemeral message to be replied to
     }
   deriving (Eq, Show)
 

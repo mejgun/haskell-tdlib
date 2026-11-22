@@ -13,8 +13,8 @@ data TextCompositionStyle
     , custom_emoji_id :: Maybe Int                                                     -- ^ Identifier of the custom emoji corresponding to the style; 0 if none
     , title           :: Maybe T.Text                                                  -- ^ Title of the style in the user application's language
     , is_custom       :: Maybe Bool                                                    -- ^ True, if the style is created by a user
-    , is_creator      :: Maybe Bool                                                    -- ^ True, if the user is creator of the style
-    , install_count   :: Maybe Int                                                     -- ^ Number of users that installed the style; for created custom styles only; 0 if unknown
+    , is_creator      :: Maybe Bool                                                    -- ^ True, if the user is the creator of the style
+    , install_count   :: Maybe Int                                                     -- ^ Number of users who installed the style; for created custom styles only; 0 if unknown
     , prompt          :: Maybe T.Text                                                  -- ^ Prompt of the style; for created custom styles only
     , creator_user_id :: Maybe Int                                                     -- ^ User identifier of the creator of the style; 0 if none or unknown
     , english_example :: Maybe TextCompositionStyleExample.TextCompositionStyleExample -- ^ Example of the style usage in English; may be null if unknown

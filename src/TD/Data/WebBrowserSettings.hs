@@ -9,9 +9,9 @@ import qualified TD.Data.WebDomainException as WebDomainException
 data WebBrowserSettings
   = WebBrowserSettings -- ^ Describes web browser settings
     { open_external_browser :: Maybe Bool                                    -- ^ True, if links are opened in an external browser by default
-    , external_exceptions   :: Maybe [WebDomainException.WebDomainException] -- ^ The list of websites which must always be opened in an external browser
-    , in_app_exceptions     :: Maybe [WebDomainException.WebDomainException] -- ^ The list of websites which must always be opened in the in-app browser
-    , display_close_button  :: Maybe Bool                                    -- ^ True, if a close button must be shown in the in-app browser; for Android app only
+    , external_exceptions   :: Maybe [WebDomainException.WebDomainException] -- ^ The list of websites that must always be opened in an external browser
+    , in_app_exceptions     :: Maybe [WebDomainException.WebDomainException] -- ^ The list of websites that must always be opened in the in-app browser
+    , display_close_button  :: Maybe Bool                                    -- ^ True, if a close button must be shown in the in-app browser; for the Android app only
     }
   deriving (Eq, Show)
 

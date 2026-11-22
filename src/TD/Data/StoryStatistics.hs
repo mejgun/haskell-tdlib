@@ -7,9 +7,9 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.StatisticalGraph as StatisticalGraph
 
 data StoryStatistics
-  = StoryStatistics -- ^ A detailed statistics about a story
-    { story_interaction_graph :: Maybe StatisticalGraph.StatisticalGraph -- ^ A graph containing number of story views and shares
-    , story_reaction_graph    :: Maybe StatisticalGraph.StatisticalGraph -- ^ A graph containing number of story reactions
+  = StoryStatistics -- ^ Detailed statistics about a story
+    { story_interaction_graph :: Maybe StatisticalGraph.StatisticalGraph -- ^ A graph containing the number of story views and shares
+    , story_reaction_graph    :: Maybe StatisticalGraph.StatisticalGraph -- ^ A graph containing the number of story reactions
     }
   deriving (Eq, Show)
 

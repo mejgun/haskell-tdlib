@@ -17,7 +17,7 @@ data SendMessage
   = SendMessage
     { chat_id               :: Maybe Int                                     -- ^ Target chat
     , topic_id              :: Maybe MessageTopic.MessageTopic               -- ^ Topic in which the message will be sent; pass null if none
-    , reply_to              :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message or story to be replied; pass null if none
+    , reply_to              :: Maybe InputMessageReplyTo.InputMessageReplyTo -- ^ Information about the message or story to be replied to; pass null if none
     , options               :: Maybe MessageSendOptions.MessageSendOptions   -- ^ Options to be used to send the message; pass null to use default options
     , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup                 -- ^ Markup for replying to the message; pass null if none; for bots only
     , input_message_content :: Maybe InputMessageContent.InputMessageContent -- ^ The content of the message to be sent

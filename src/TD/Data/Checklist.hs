@@ -11,10 +11,10 @@ data Checklist
   = Checklist -- ^ Describes a checklist
     { title                         :: Maybe FormattedText.FormattedText   -- ^ Title of the checklist; may contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities
     , tasks                         :: Maybe [ChecklistTask.ChecklistTask] -- ^ List of tasks in the checklist
-    , others_can_add_tasks          :: Maybe Bool                          -- ^ True, if users other than creator of the list can add tasks to the list
-    , can_add_tasks                 :: Maybe Bool                          -- ^ True, if the current user can add tasks to the list if they have Telegram Premium subscription
-    , others_can_mark_tasks_as_done :: Maybe Bool                          -- ^ True, if users other than creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist"
-    , can_mark_tasks_as_done        :: Maybe Bool                          -- ^ True, if the current user can mark tasks as done or not done if they have Telegram Premium subscription
+    , others_can_add_tasks          :: Maybe Bool                          -- ^ True, if users other than the creator of the list can add tasks to the list
+    , can_add_tasks                 :: Maybe Bool                          -- ^ True, if the current user can add tasks to the list if they have a Telegram Premium subscription
+    , others_can_mark_tasks_as_done :: Maybe Bool                          -- ^ True, if users other than the creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist"
+    , can_mark_tasks_as_done        :: Maybe Bool                          -- ^ True, if the current user can mark tasks as done or not done if they have a Telegram Premium subscription
     }
   deriving (Eq, Show)
 

@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.InputBackground as InputBackground
 import qualified TD.Data.BackgroundType as BackgroundType
 
--- | Sets default background for chats; adds the background to the list of installed backgrounds. Returns 'TD.Data.Background.Background'
+-- | Sets the default background for chats; adds the background to the list of installed backgrounds. Returns 'TD.Data.Background.Background'
 data SetDefaultBackground
   = SetDefaultBackground
     { background     :: Maybe InputBackground.InputBackground -- ^ The input background to use; pass null to create a new filled background

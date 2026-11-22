@@ -15,7 +15,7 @@ data ThemeSettings
     , background                        :: Maybe Background.Background         -- ^ The background to be used in chats; may be null
     , outgoing_message_fill             :: Maybe BackgroundFill.BackgroundFill -- ^ The fill to be used as a background for outgoing messages; may be null if the fill from the base theme must be used instead
     , animate_outgoing_message_fill     :: Maybe Bool                          -- ^ If true, the freeform gradient fill needs to be animated on every sent message
-    , has_outgoing_message_accent_color :: Maybe Bool                          -- ^ True, if there is chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings
+    , has_outgoing_message_accent_color :: Maybe Bool                          -- ^ True, if there is a chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings
     , outgoing_message_accent_color     :: Maybe Int                           -- ^ Accent color of outgoing messages in ARGB format; must be ignored if has_outgoing_message_accent_color is false
     }
   deriving (Eq, Show)

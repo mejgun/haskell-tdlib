@@ -6,7 +6,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Deletes default background for chats. Returns 'TD.Data.Ok.Ok'
+-- | Deletes the default background for chats. Returns 'TD.Data.Ok.Ok'
 data DeleteDefaultBackground
   = DeleteDefaultBackground
     { for_dark_theme :: Maybe Bool -- ^ Pass true if the background is deleted for a dark theme

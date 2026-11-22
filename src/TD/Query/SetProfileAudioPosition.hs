@@ -7,10 +7,10 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Changes position of an audio file in the profile audio files of the current user. Returns 'TD.Data.Ok.Ok'
+-- | Changes the position of an audio file in the profile audio files of the current user. Returns 'TD.Data.Ok.Ok'
 data SetProfileAudioPosition
   = SetProfileAudioPosition
-    { file_id       :: Maybe Int -- ^ Identifier of the file from profile audio files, which position will be changed
+    { file_id       :: Maybe Int -- ^ Identifier of the file from profile audio files whose position will be changed
     , after_file_id :: Maybe Int -- ^ Identifier of the file from profile audio files after which the file will be positioned; pass 0 to move the file to the beginning of the list
     }
   deriving (Eq, Show)

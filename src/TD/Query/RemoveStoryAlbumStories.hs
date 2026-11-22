@@ -12,7 +12,7 @@ data RemoveStoryAlbumStories
   = RemoveStoryAlbumStories
     { chat_id        :: Maybe Int   -- ^ Identifier of the chat that owns the stories
     , story_album_id :: Maybe Int   -- ^ Identifier of the story album
-    , story_ids      :: Maybe [Int] -- ^ Identifier of the stories to remove from the album
+    , story_ids      :: Maybe [Int] -- ^ Identifiers of the stories to remove from the album
     }
   deriving (Eq, Show)
 

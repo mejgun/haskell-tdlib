@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Changes the bio of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data SetBusinessAccountBio
   = SetBusinessAccountBio
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection
     , bio                    :: Maybe T.Text -- ^ The new value of the bio; 0-getOption("bio_length_max") characters without line feeds
     }
   deriving (Eq, Show)

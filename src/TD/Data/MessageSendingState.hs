@@ -15,8 +15,8 @@ data MessageSendingState
     { _error                           :: Maybe Error.Error -- ^ The cause of the message sending failure
     , can_retry                        :: Maybe Bool        -- ^ True, if the message can be re-sent using resendMessages or readdQuickReplyShortcutMessages
     , need_another_sender              :: Maybe Bool        -- ^ True, if the message can be re-sent only on behalf of a different sender
-    , need_another_reply_quote         :: Maybe Bool        -- ^ True, if the message can be re-sent only if another quote is chosen in the message that is replied by the given message
-    , need_drop_reply                  :: Maybe Bool        -- ^ True, if the message can be re-sent only if the message to be replied is removed. This will be done automatically by resendMessages
+    , need_another_reply_quote         :: Maybe Bool        -- ^ True, if the message can be re-sent only if another quote is chosen in the message that is replied to by the given message
+    , need_drop_reply                  :: Maybe Bool        -- ^ True, if the message can be re-sent only if the message to be replied to is removed. This will be done automatically by resendMessages
     , required_paid_message_star_count :: Maybe Int         -- ^ The number of Telegram Stars that must be paid to send the message; 0 if the current amount is correct
     , retry_after                      :: Maybe Double      -- ^ Time left before the message can be re-sent, in seconds. No update is sent when this field changes
     }

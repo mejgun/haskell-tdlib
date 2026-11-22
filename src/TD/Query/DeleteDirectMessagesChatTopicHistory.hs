@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data DeleteDirectMessagesChatTopicHistory
   = DeleteDirectMessagesChatTopicHistory
     { chat_id  :: Maybe Int -- ^ Chat identifier of the channel direct messages chat
-    , topic_id :: Maybe Int -- ^ Identifier of the topic which messages will be deleted
+    , topic_id :: Maybe Int -- ^ Identifier of the topic whose messages will be deleted
     }
   deriving (Eq, Show)
 

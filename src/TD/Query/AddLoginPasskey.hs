@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 import qualified Data.ByteString as BS
 
--- | Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating of the passkey. Returns 'TD.Data.Passkey.Passkey'
+-- | Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating the passkey. Returns 'TD.Data.Passkey.Passkey'
 data AddLoginPasskey
   = AddLoginPasskey
     { client_data        :: Maybe T.Text        -- ^ JSON-encoded client data

@@ -11,8 +11,8 @@ import qualified Data.Text as T
 -- | Deletes messages on behalf of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data DeleteBusinessMessages
   = DeleteBusinessMessages
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection through which the messages were received
-    , message_ids            :: Maybe [Int]  -- ^ Identifier of the messages
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection through which the messages were received
+    , message_ids            :: Maybe [Int]  -- ^ Identifiers of the messages
     }
   deriving (Eq, Show)
 

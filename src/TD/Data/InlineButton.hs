@@ -14,7 +14,7 @@ data InlineButton
   = InlineButton -- ^ Represents a button inside a rich message
     { text  :: Maybe RichText.RichText                                 -- ^ Text of the button; only richTexts, richTextPlain, and richTextCustomEmoji are allowed
     , style :: Maybe ButtonStyle.ButtonStyle                           -- ^ Style of the button
-    , _type :: Maybe InlineKeyboardButtonType.InlineKeyboardButtonType -- ^ Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback, inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, inlineKeyboardButtonTypeCopyText. Additionally, inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText
+    , _type :: Maybe InlineKeyboardButtonType.InlineKeyboardButtonType -- ^ Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback, inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, or inlineKeyboardButtonTypeCopyText. Additionally, inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText
     }
   deriving (Eq, Show)
 

@@ -12,7 +12,7 @@ data DateTimeFormattingType
   | DateTimeFormattingTypeAbsolute -- ^ The date and time must be shown as absolute timestamps
     { time_precision   :: Maybe DateTimePartPrecision.DateTimePartPrecision -- ^ The precision with which hours, minutes and seconds are shown
     , date_precision   :: Maybe DateTimePartPrecision.DateTimePartPrecision -- ^ The precision with which the date is shown
-    , show_day_of_week :: Maybe Bool                                        -- ^ True, if the day of week must be shown
+    , show_day_of_week :: Maybe Bool                                        -- ^ True, if the day of the week must be shown
     }
   deriving (Eq, Show)
 

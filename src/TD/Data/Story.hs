@@ -24,17 +24,17 @@ data Story
     , is_being_edited                   :: Maybe Bool                                      -- ^ True, if the story is being edited by the current user
     , is_edited                         :: Maybe Bool                                      -- ^ True, if the story was edited
     , is_posted_to_chat_page            :: Maybe Bool                                      -- ^ True, if the story is saved in the profile of the chat that posted it and will be available there after expiration
-    , is_visible_only_for_self          :: Maybe Bool                                      -- ^ True, if the story is visible only for the current user
+    , is_visible_only_for_self          :: Maybe Bool                                      -- ^ True, if the story is visible only to the current user
     , can_be_added_to_album             :: Maybe Bool                                      -- ^ True, if the story can be added to an album using createStoryAlbum and addStoryAlbumStories
     , can_be_deleted                    :: Maybe Bool                                      -- ^ True, if the story can be deleted
     , can_be_edited                     :: Maybe Bool                                      -- ^ True, if the story can be edited
-    , can_be_forwarded                  :: Maybe Bool                                      -- ^ True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must be also forbidden
-    , can_be_replied                    :: Maybe Bool                                      -- ^ True, if the story can be replied in the chat with the user who posted the story
+    , can_be_forwarded                  :: Maybe Bool                                      -- ^ True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must also be forbidden
+    , can_be_replied                    :: Maybe Bool                                      -- ^ True, if the story can be replied to in the chat with the user who posted the story
     , can_set_privacy_settings          :: Maybe Bool                                      -- ^ True, if the story privacy settings can be changed
     , can_toggle_is_posted_to_chat_page :: Maybe Bool                                      -- ^ True, if the story's is_posted_to_chat_page value can be changed
     , can_get_statistics                :: Maybe Bool                                      -- ^ True, if the story statistics are available through getStoryStatistics
     , can_get_interactions              :: Maybe Bool                                      -- ^ True, if interactions with the story can be received through getStoryInteractions
-    , has_expired_viewers               :: Maybe Bool                                      -- ^ True, if users who viewed the story can't be received, because the story has expired more than getOption("story_viewers_expiration_delay") seconds ago
+    , has_expired_viewers               :: Maybe Bool                                      -- ^ True, if users who viewed the story can't be received because the story expired more than getOption("story_viewers_expiration_delay") seconds ago
     , repost_info                       :: Maybe StoryRepostInfo.StoryRepostInfo           -- ^ Information about the original story; may be null if the story wasn't reposted
     , interaction_info                  :: Maybe StoryInteractionInfo.StoryInteractionInfo -- ^ Information about interactions with the story; may be null if the story isn't owned or there were no interactions
     , chosen_reaction_type              :: Maybe ReactionType.ReactionType                 -- ^ Type of the chosen reaction; may be null if none

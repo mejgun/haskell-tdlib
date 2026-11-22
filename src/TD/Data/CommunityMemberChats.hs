@@ -6,7 +6,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data CommunityMemberChats
-  = CommunityMemberChats -- ^ Contains information about chats in a community, which are joined or owned by a member of the community
+  = CommunityMemberChats -- ^ Contains information about chats in a community that are joined or owned by a member of the community
     { owned_chat_ids  :: Maybe [Int] -- ^ Identifiers of the chats owned by the member. The chats will be removed from the community if the member is banned in the community
     , joined_chat_ids :: Maybe [Int] -- ^ Identifiers of the non-owned chats joined by the member
     }

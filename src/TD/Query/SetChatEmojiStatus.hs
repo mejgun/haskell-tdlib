@@ -12,7 +12,7 @@ import qualified TD.Data.EmojiStatus as EmojiStatus
 data SetChatEmojiStatus
   = SetChatEmojiStatus
     { chat_id      :: Maybe Int                     -- ^ Chat identifier
-    , emoji_status :: Maybe EmojiStatus.EmojiStatus -- ^ New emoji status; pass null to remove emoji status
+    , emoji_status :: Maybe EmojiStatus.EmojiStatus -- ^ New emoji status; pass null to remove the emoji status
     }
   deriving (Eq, Show)
 

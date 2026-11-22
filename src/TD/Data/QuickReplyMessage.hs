@@ -9,7 +9,7 @@ import qualified TD.Data.MessageContent as MessageContent
 import qualified TD.Data.ReplyMarkup as ReplyMarkup
 
 data QuickReplyMessage
-  = QuickReplyMessage -- ^ Describes a message that can be used for quick reply
+  = QuickReplyMessage -- ^ Describes a message that can be used for a quick reply
     { _id                 :: Maybe Int                                     -- ^ Unique message identifier among all quick replies
     , sending_state       :: Maybe MessageSendingState.MessageSendingState -- ^ The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent
     , can_be_edited       :: Maybe Bool                                    -- ^ True, if the message can be edited

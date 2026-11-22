@@ -11,10 +11,10 @@ import qualified Data.Text as T
 -- | Pins or unpins a message sent on behalf of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data SetBusinessMessageIsPinned
   = SetBusinessMessageIsPinned
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection on behalf of which the message was sent
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection on behalf of which the message was sent
     , chat_id                :: Maybe Int    -- ^ The chat the message belongs to
     , message_id             :: Maybe Int    -- ^ Identifier of the message
-    , is_pinned              :: Maybe Bool   -- ^ Pass true to pin the message, pass false to unpin it
+    , is_pinned              :: Maybe Bool   -- ^ Pass true to pin the message; pass false to unpin it
     }
   deriving (Eq, Show)
 

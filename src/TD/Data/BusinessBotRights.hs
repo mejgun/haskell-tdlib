@@ -13,15 +13,15 @@ data BusinessBotRights
     , can_read_messages              :: Maybe Bool -- ^ True, if the bot can mark incoming private messages as read
     , can_delete_sent_messages       :: Maybe Bool -- ^ True, if the bot can delete sent messages
     , can_delete_all_messages        :: Maybe Bool -- ^ True, if the bot can delete any message
-    , can_edit_name                  :: Maybe Bool -- ^ True, if the bot can edit name of the business account
-    , can_edit_bio                   :: Maybe Bool -- ^ True, if the bot can edit bio of the business account
-    , can_edit_profile_photo         :: Maybe Bool -- ^ True, if the bot can edit profile photo of the business account
-    , can_edit_username              :: Maybe Bool -- ^ True, if the bot can edit username of the business account
-    , can_view_gifts_and_stars       :: Maybe Bool -- ^ True, if the bot can view gifts and Telegram Star amount owned by the business account
+    , can_edit_name                  :: Maybe Bool -- ^ True, if the bot can edit the name of the business account
+    , can_edit_bio                   :: Maybe Bool -- ^ True, if the bot can edit the bio of the business account
+    , can_edit_profile_photo         :: Maybe Bool -- ^ True, if the bot can edit the profile photo of the business account
+    , can_edit_username              :: Maybe Bool -- ^ True, if the bot can edit the username of the business account
+    , can_view_gifts_and_stars       :: Maybe Bool -- ^ True, if the bot can view gifts and the Telegram Star amount owned by the business account
     , can_sell_gifts                 :: Maybe Bool -- ^ True, if the bot can sell or delete regular gifts received by the business account
     , can_change_gift_settings       :: Maybe Bool -- ^ True, if the bot can change gift receiving settings of the business account
     , can_transfer_and_upgrade_gifts :: Maybe Bool -- ^ True, if the bot can transfer and upgrade gifts received by the business account
-    , can_transfer_stars             :: Maybe Bool -- ^ True, if the bot can transfer Telegram Stars received by the business account to account of the bot, or use them to upgrade and transfer gifts
+    , can_transfer_stars             :: Maybe Bool -- ^ True, if the bot can transfer Telegram Stars received by the business account to the account of the bot, or use them to upgrade and transfer gifts
     , can_manage_stories             :: Maybe Bool -- ^ True, if the bot can post, edit and delete stories
     }
   deriving (Eq, Show)

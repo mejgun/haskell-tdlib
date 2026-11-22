@@ -11,7 +11,7 @@ import qualified Data.Text as T
 -- | Changes the first and last name of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data SetBusinessAccountName
   = SetBusinessAccountName
-    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text -- ^ Unique identifier of the business connection
     , first_name             :: Maybe T.Text -- ^ The new value of the first name for the business account; 1-64 characters
     , last_name              :: Maybe T.Text -- ^ The new value of the optional last name for the business account; 0-64 characters
     }

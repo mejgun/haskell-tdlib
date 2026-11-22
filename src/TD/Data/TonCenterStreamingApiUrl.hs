@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
 data TonCenterStreamingApiUrl
-  = TonCenterStreamingApiUrl -- ^ Contains an HTTP URL for TON Center Streaming API
+  = TonCenterStreamingApiUrl -- ^ Contains an HTTP URL for the TON Center Streaming API
     { url        :: Maybe T.Text -- ^ The URL
     , expires_in :: Maybe Int    -- ^ Time after which the URL expires
     }

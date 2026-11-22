@@ -10,7 +10,7 @@ import qualified TD.Data.GiftChatTheme as GiftChatTheme
 -- | Describes a chat theme
 data ChatTheme
   = ChatThemeEmoji -- ^ A chat theme based on an emoji
-    { name :: Maybe T.Text -- ^ Name of the theme; full theme description is received through updateEmojiChatThemes
+    { name :: Maybe T.Text -- ^ Name of the theme; the full theme description is received through updateEmojiChatThemes
     }
   | ChatThemeGift -- ^ A chat theme based on an upgraded gift
     { gift_theme :: Maybe GiftChatTheme.GiftChatTheme -- ^ The chat theme

@@ -20,7 +20,7 @@ data ChatRevenueTransactionType
     { withdrawal_date :: Maybe Int                                           -- ^ Point in time (Unix timestamp) when the earnings withdrawal started
     , state           :: Maybe RevenueWithdrawalState.RevenueWithdrawalState -- ^ State of the withdrawal
     }
-  | ChatRevenueTransactionTypeFragmentRefund -- ^ Describes a refund for failed withdrawal of earnings through Fragment
+  | ChatRevenueTransactionTypeFragmentRefund -- ^ Describes a refund for a failed withdrawal of earnings through Fragment
     { refund_date :: Maybe Int -- ^ Point in time (Unix timestamp) when the transaction was refunded
     }
   deriving (Eq, Show)

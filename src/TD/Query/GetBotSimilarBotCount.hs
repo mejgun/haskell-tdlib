@@ -7,7 +7,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Returns approximate number of bots similar to the given bot. Returns 'TD.Data.Count.Count'
+-- | Returns the approximate number of bots similar to the given bot. Returns 'TD.Data.Count.Count'
 data GetBotSimilarBotCount
   = GetBotSimilarBotCount
     { bot_user_id  :: Maybe Int  -- ^ User identifier of the target bot

@@ -15,10 +15,10 @@ import qualified TD.Data.WebAppOpenParameters as WebAppOpenParameters
 data OpenWebApp
   = OpenWebApp
     { chat_id     :: Maybe Int                                       -- ^ Identifier of the chat in which the Web App is opened. The Web App can't be opened in secret chats
-    , bot_user_id :: Maybe Int                                       -- ^ Identifier of the bot, providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method
+    , bot_user_id :: Maybe Int                                       -- ^ Identifier of the bot providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method
     , url         :: Maybe T.Text                                    -- ^ The URL from an inlineKeyboardButtonTypeWebApp button, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an empty string otherwise
     , topic_id    :: Maybe MessageTopic.MessageTopic                 -- ^ Topic in which the message will be sent; pass null if none
-    , reply_to    :: Maybe InputMessageReplyTo.InputMessageReplyTo   -- ^ Information about the message or story to be replied in the message sent by the Web App; pass null if none
+    , reply_to    :: Maybe InputMessageReplyTo.InputMessageReplyTo   -- ^ Information about the message or story to be replied to in the message sent by the Web App; pass null if none
     , parameters  :: Maybe WebAppOpenParameters.WebAppOpenParameters -- ^ Parameters to use to open the Web App
     }
   deriving (Eq, Show)

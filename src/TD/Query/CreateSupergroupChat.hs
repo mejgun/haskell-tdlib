@@ -11,7 +11,7 @@ import qualified TD.Lib.Internal as I
 data CreateSupergroupChat
   = CreateSupergroupChat
     { supergroup_id :: Maybe Int  -- ^ Supergroup or channel identifier
-    , force         :: Maybe Bool -- ^ Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+    , force         :: Maybe Bool -- ^ Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
     }
   deriving (Eq, Show)
 

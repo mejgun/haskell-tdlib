@@ -6,7 +6,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data ChatStatisticsInviterInfo
-  = ChatStatisticsInviterInfo -- ^ Contains statistics about number of new members invited by a user
+  = ChatStatisticsInviterInfo -- ^ Contains statistics about the number of new members invited by a user
     { user_id            :: Maybe Int -- ^ User identifier
     , added_member_count :: Maybe Int -- ^ Number of new members invited by the user
     }

@@ -8,10 +8,10 @@ import qualified TD.Data.StatisticalGraph as StatisticalGraph
 import qualified TD.Data.GramRevenueStatus as GramRevenueStatus
 
 data GramRevenueStatistics
-  = GramRevenueStatistics -- ^ A detailed statistics about TON Grams earned by the current user
-    { revenue_by_day_graph :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing amount of revenue in a given day
+  = GramRevenueStatistics -- ^ Detailed statistics about TON Grams earned by the current user
+    { revenue_by_day_graph :: Maybe StatisticalGraph.StatisticalGraph   -- ^ A graph containing the amount of revenue on a given day
     , status               :: Maybe GramRevenueStatus.GramRevenueStatus -- ^ Amount of earned revenue
-    , usd_rate             :: Maybe Double                              -- ^ Current exchange rate of nanogram to USD cents
+    , usd_rate             :: Maybe Double                              -- ^ Current exchange rate of a nanogram to USD cents
     }
   deriving (Eq, Show)
 

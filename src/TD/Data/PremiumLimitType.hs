@@ -5,7 +5,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Describes type of limit, increased for Premium users
+-- | Describes type of limit increased for Premium users
 data PremiumLimitType
   = PremiumLimitTypeSupergroupCount -- ^ The maximum number of joined supergroups and channels
   | PremiumLimitTypePinnedChatCount -- ^ The maximum number of pinned chats in the main chat list
@@ -13,11 +13,11 @@ data PremiumLimitType
   | PremiumLimitTypeSavedAnimationCount -- ^ The maximum number of saved animations
   | PremiumLimitTypeFavoriteStickerCount -- ^ The maximum number of favorite stickers
   | PremiumLimitTypeChatFolderCount -- ^ The maximum number of chat folders
-  | PremiumLimitTypeChatFolderChosenChatCount -- ^ The maximum number of pinned and always included, or always excluded chats in a chat folder
+  | PremiumLimitTypeChatFolderChosenChatCount -- ^ The maximum number of pinned and always included or always excluded chats in a chat folder
   | PremiumLimitTypePinnedArchivedChatCount -- ^ The maximum number of pinned chats in the archive chat list
   | PremiumLimitTypePinnedSavedMessagesTopicCount -- ^ The maximum number of pinned Saved Messages topics
   | PremiumLimitTypeMessageTextLength -- ^ The maximum length of text of sent messages
-  | PremiumLimitTypeCaptionLength -- ^ The maximum length of sent media caption
+  | PremiumLimitTypeCaptionLength -- ^ The maximum length of sent media captions
   | PremiumLimitTypeBioLength -- ^ The maximum length of the user's bio
   | PremiumLimitTypeChatFolderInviteLinkCount -- ^ The maximum number of invite links for a chat folder
   | PremiumLimitTypeShareableChatFolderCount -- ^ The maximum number of added shareable chat folders

@@ -8,10 +8,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.AffiliateProgramParameters as AffiliateProgramParameters
 
--- | Changes affiliate program for a bot. Returns 'TD.Data.Ok.Ok'
+-- | Changes the affiliate program for a bot. Returns 'TD.Data.Ok.Ok'
 data SetChatAffiliateProgram
   = SetChatAffiliateProgram
-    { chat_id    :: Maybe Int                                                   -- ^ Identifier of the chat with an owned bot for which affiliate program is changed
+    { chat_id    :: Maybe Int                                                   -- ^ Identifier of the chat with an owned bot for which the affiliate program is changed
     , parameters :: Maybe AffiliateProgramParameters.AffiliateProgramParameters -- ^ Parameters of the affiliate program; pass null to close the currently active program. If there is an active program, then commission and program duration can only be increased. If the active program is scheduled to be closed, then it can't be changed anymore
     }
   deriving (Eq, Show)

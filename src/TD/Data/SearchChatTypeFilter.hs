@@ -5,7 +5,7 @@ import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
--- | Represents a filter for type of the chats to search for
+-- | Represents a filter for the type of the chats to search for
 data SearchChatTypeFilter
   = SearchChatTypeFilterBot -- ^ Returns only private chats with bots
   | SearchChatTypeFilterChannel -- ^ Returns only channel chats

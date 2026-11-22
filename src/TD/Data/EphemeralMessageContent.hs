@@ -8,9 +8,9 @@ import qualified TD.Data.MessageContent as MessageContent
 import qualified TD.Data.ReplyMarkup as ReplyMarkup
 
 data EphemeralMessageContent
-  = EphemeralMessageContent -- ^ Describes an ephemeral content of a regular message, which must be shown instead of the regular content
-    { can_be_saved          :: Maybe Bool                          -- ^ True, if content of the message can be saved locally
-    , has_timestamped_media :: Maybe Bool                          -- ^ True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message
+  = EphemeralMessageContent -- ^ Describes ephemeral content of a regular message, which must be shown instead of the regular content
+    { can_be_saved          :: Maybe Bool                          -- ^ True, if the content of the message can be saved locally
+    , has_timestamped_media :: Maybe Bool                          -- ^ True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message
     , content               :: Maybe MessageContent.MessageContent -- ^ Content of the message
     , reply_markup          :: Maybe ReplyMarkup.ReplyMarkup       -- ^ Reply markup for the message; may be null if none
     }

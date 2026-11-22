@@ -7,7 +7,7 @@ import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
 data TonNftAttribute
-  = TonNftAttribute -- ^ Represents an attribute of an NFT in the TON blockchain
+  = TonNftAttribute -- ^ Represents an attribute of an NFT on the TON blockchain
     { trait_type :: Maybe T.Text -- ^ Trait type
     , value      :: Maybe T.Text -- ^ Value of the attribute
     }

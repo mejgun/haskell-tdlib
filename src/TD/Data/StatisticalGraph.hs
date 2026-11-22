@@ -8,9 +8,9 @@ import qualified Data.Text as T
 
 -- | Describes a statistical graph
 data StatisticalGraph
-  = StatisticalGraphData -- ^ A graph data
+  = StatisticalGraphData -- ^ Graph data
     { json_data  :: Maybe T.Text -- ^ Graph data in JSON format
-    , zoom_token :: Maybe T.Text -- ^ If non-empty, a token which can be used to receive a zoomed in graph
+    , zoom_token :: Maybe T.Text -- ^ If non-empty, a token that can be used to receive a zoomed-in graph
     }
   | StatisticalGraphAsync -- ^ The graph data to be asynchronously loaded through getStatisticalGraph
     { token :: Maybe T.Text -- ^ The token to use for data loading

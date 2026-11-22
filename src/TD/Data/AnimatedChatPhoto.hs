@@ -10,7 +10,7 @@ data AnimatedChatPhoto
   = AnimatedChatPhoto -- ^ Animated variant of a chat photo in MPEG4 format
     { _length              :: Maybe Int       -- ^ Animation width and height
     , file                 :: Maybe File.File -- ^ Information about the animation file
-    , main_frame_timestamp :: Maybe Double    -- ^ Timestamp of the frame, used as a static chat photo
+    , main_frame_timestamp :: Maybe Double    -- ^ Timestamp of the frame used as a static chat photo
     }
   deriving (Eq, Show)
 

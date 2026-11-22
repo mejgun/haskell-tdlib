@@ -8,9 +8,9 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data BotAccessSettings
-  = BotAccessSettings -- ^ Describes users that have access to a bot
+  = BotAccessSettings -- ^ Describes users who have access to a bot
     { is_restricted  :: Maybe Bool  -- ^ True, if access to the bot is restricted to its owner and selected users
-    , added_user_ids :: Maybe [Int] -- ^ Identifiers of the users who can use the bot additionally to the owner of the bot
+    , added_user_ids :: Maybe [Int] -- ^ Identifiers of the users who can use the bot in addition to the owner of the bot
     }
   deriving (Eq, Show)
 

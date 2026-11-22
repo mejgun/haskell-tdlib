@@ -8,11 +8,11 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified TD.Data.FormattedText as FormattedText
 
--- | Sends a draft for a being generated text message; for bots only. Returns 'TD.Data.Ok.Ok'
+-- | Sends a draft for a text message being generated; for bots only. Returns 'TD.Data.Ok.Ok'
 data SendTextMessageDraft
   = SendTextMessageDraft
     { chat_id        :: Maybe Int                         -- ^ Chat identifier
-    , forum_topic_id :: Maybe Int                         -- ^ The forum topic identifier in which the message will be sent; pass 0 if none
+    , forum_topic_id :: Maybe Int                         -- ^ The identifier of the forum topic in which the message will be sent; pass 0 if none
     , draft_id       :: Maybe Int                         -- ^ Unique identifier of the draft
     , can_stop       :: Maybe Bool                        -- ^ Pass true to show the user a button to stop further drafts
     , keep_on_stop   :: Maybe Bool                        -- ^ Pass true to keep the current draft when the user stops further generation

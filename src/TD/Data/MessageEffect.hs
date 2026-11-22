@@ -12,8 +12,8 @@ data MessageEffect
   = MessageEffect -- ^ Contains information about an effect added to a message
     { _id         :: Maybe Int                                 -- ^ Unique identifier of the effect
     , static_icon :: Maybe Sticker.Sticker                     -- ^ Static icon for the effect in WEBP format; may be null if none
-    , emoji       :: Maybe T.Text                              -- ^ Emoji corresponding to the effect that can be used if static icon isn't available
-    , is_premium  :: Maybe Bool                                -- ^ True, if Telegram Premium subscription is required to use the effect
+    , emoji       :: Maybe T.Text                              -- ^ Emoji corresponding to the effect that can be used if the static icon isn't available
+    , is_premium  :: Maybe Bool                                -- ^ True, if a Telegram Premium subscription is required to use the effect
     , _type       :: Maybe MessageEffectType.MessageEffectType -- ^ Type of the effect
     }
   deriving (Eq, Show)

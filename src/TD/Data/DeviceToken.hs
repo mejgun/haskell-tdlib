@@ -6,17 +6,17 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Represents a data needed to subscribe for push notifications through registerDevice method. To use specific push notification service, the correct application platform must be specified and a valid server authentication data must be uploaded at https://my.telegram.org
+-- | Represents data needed to subscribe to push notifications through the registerDevice method. To use a specific push notification service, the correct application platform must be specified and valid server authentication data must be uploaded at https://my.telegram.org
 data DeviceToken
   = DeviceTokenFirebaseCloudMessaging -- ^ A token for Firebase Cloud Messaging
     { token   :: Maybe T.Text -- ^ Device registration token; may be empty to deregister a device
     , encrypt :: Maybe Bool   -- ^ True, if push notifications must be additionally encrypted
     }
-  | DeviceTokenApplePush -- ^ A token for Apple Push Notification service
+  | DeviceTokenApplePush -- ^ A token for the Apple Push Notification service
     { device_token   :: Maybe T.Text -- ^ Device token; may be empty to deregister a device
     , is_app_sandbox :: Maybe Bool   -- ^ True, if App Sandbox is enabled
     }
-  | DeviceTokenApplePushVoIP -- ^ A token for Apple Push Notification service VoIP notifications
+  | DeviceTokenApplePushVoIP -- ^ A token for the Apple Push Notification service VoIP notifications
     { device_token   :: Maybe T.Text -- ^ Device token; may be empty to deregister a device
     , is_app_sandbox :: Maybe Bool   -- ^ True, if App Sandbox is enabled
     , encrypt        :: Maybe Bool   -- ^ True, if push notifications must be additionally encrypted
@@ -30,15 +30,15 @@ data DeviceToken
   | DeviceTokenMicrosoftPushVoIP -- ^ A token for Microsoft Push Notification Service VoIP channel
     { channel_uri :: Maybe T.Text -- ^ Push notification channel URI; may be empty to deregister a device
     }
-  | DeviceTokenWebPush -- ^ A token for web Push API
+  | DeviceTokenWebPush -- ^ A token for the web Push API
     { endpoint         :: Maybe T.Text -- ^ Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device
     , p256dh_base64url :: Maybe T.Text -- ^ Base64url-encoded P-256 elliptic curve Diffie-Hellman public key
     , auth_base64url   :: Maybe T.Text -- ^ Base64url-encoded authentication secret
     }
-  | DeviceTokenSimplePush -- ^ A token for Simple Push API for Firefox OS
+  | DeviceTokenSimplePush -- ^ A token for the Simple Push API for Firefox OS
     { endpoint :: Maybe T.Text -- ^ Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device
     }
-  | DeviceTokenUbuntuPush -- ^ A token for Ubuntu Push Client service
+  | DeviceTokenUbuntuPush -- ^ A token for the Ubuntu Push Client service
     { token :: Maybe T.Text -- ^ Token; may be empty to deregister a device
     }
   | DeviceTokenBlackBerryPush -- ^ A token for BlackBerry Push Service

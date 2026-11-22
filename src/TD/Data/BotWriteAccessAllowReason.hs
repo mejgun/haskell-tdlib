@@ -9,14 +9,14 @@ import qualified TD.Data.WebApp as WebApp
 
 -- | Describes a reason why a bot was allowed to write messages to the current user
 data BotWriteAccessAllowReason
-  = BotWriteAccessAllowReasonConnectedWebsite -- ^ The user connected a website by logging in using Telegram Login Widget on it
+  = BotWriteAccessAllowReasonConnectedWebsite -- ^ The user connected a website by logging in using the Telegram Login Widget on it
     { domain_name :: Maybe T.Text -- ^ Domain name of the connected website
     }
-  | BotWriteAccessAllowReasonAddedToAttachmentMenu -- ^ The user added the bot to attachment or side menu using toggleBotIsAddedToAttachmentMenu
+  | BotWriteAccessAllowReasonAddedToAttachmentMenu -- ^ The user added the bot to the attachment or side menu using toggleBotIsAddedToAttachmentMenu
   | BotWriteAccessAllowReasonLaunchedWebApp -- ^ The user launched a Web App using getWebAppLinkUrl
     { web_app :: Maybe WebApp.WebApp -- ^ Information about the Web App
     }
-  | BotWriteAccessAllowReasonAcceptedRequest -- ^ The user accepted bot's request to send messages with allowBotToSendMessages
+  | BotWriteAccessAllowReasonAcceptedRequest -- ^ The user accepted the bot's request to send messages with allowBotToSendMessages
   deriving (Eq, Show)
 
 instance I.ShortShow BotWriteAccessAllowReason where

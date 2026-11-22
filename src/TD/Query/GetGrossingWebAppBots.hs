@@ -8,10 +8,10 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.Text as T
 
--- | Returns the most grossing Web App bots. Returns 'TD.Data.FoundUsers.FoundUsers'
+-- | Returns the highest-grossing Web App bots. Returns 'TD.Data.FoundUsers.FoundUsers'
 data GetGrossingWebAppBots
   = GetGrossingWebAppBots
-    { offset :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    { offset :: Maybe T.Text -- ^ Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     , limit  :: Maybe Int    -- ^ The maximum number of bots to be returned; up to 100
     }
   deriving (Eq, Show)

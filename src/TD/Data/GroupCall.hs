@@ -13,8 +13,8 @@ data GroupCall
     { _id                              :: Maybe Int                                             -- ^ Group call identifier
     , unique_id                        :: Maybe Int                                             -- ^ Persistent unique group call identifier
     , title                            :: Maybe T.Text                                          -- ^ Group call title; for video chats only
-    , invite_link                      :: Maybe T.Text                                          -- ^ Invite link for the group call; for group calls that aren't bound to a chat. For video chats call getVideoChatInviteLink to get the link. For live stories in chats with username call getInternalLink with internalLinkTypeLiveStory
-    , paid_message_star_count          :: Maybe Int                                             -- ^ The minimum number of Telegram Stars that must be paid by general participant for each sent message to the call; for live stories only
+    , invite_link                      :: Maybe T.Text                                          -- ^ Invite link for the group call; for group calls that aren't bound to a chat. For video chats, call getVideoChatInviteLink to get the link. For live stories in chats with a username, call getInternalLink with internalLinkTypeLiveStory
+    , paid_message_star_count          :: Maybe Int                                             -- ^ The minimum number of Telegram Stars that must be paid by a general participant for each sent message to the call; for live stories only
     , scheduled_start_date             :: Maybe Int                                             -- ^ Point in time (Unix timestamp) when the group call is expected to be started by an administrator; 0 if it is already active or was ended; for video chats only
     , enabled_start_notification       :: Maybe Bool                                            -- ^ True, if the group call is scheduled and the current user will receive a notification when the group call starts; for video chats only
     , is_active                        :: Maybe Bool                                            -- ^ True, if the call is active
@@ -22,11 +22,11 @@ data GroupCall
     , is_live_story                    :: Maybe Bool                                            -- ^ True, if the call is a live story of a chat
     , is_rtmp_stream                   :: Maybe Bool                                            -- ^ True, if the call is an RTMP stream instead of an ordinary video chat; for video chats and live stories only
     , is_joined                        :: Maybe Bool                                            -- ^ True, if the call is joined
-    , need_rejoin                      :: Maybe Bool                                            -- ^ True, if user was kicked from the call because of network loss and the call needs to be rejoined
-    , is_owned                         :: Maybe Bool                                            -- ^ True, if the user is the owner of the call and can end the call, change volume level of other users, or ban users there; for group calls that aren't bound to a chat
+    , need_rejoin                      :: Maybe Bool                                            -- ^ True, if the user was kicked from the call because of network loss and the call needs to be rejoined
+    , is_owned                         :: Maybe Bool                                            -- ^ True, if the user is the owner of the call and can end the call, change the volume level of other users, or ban users there; for group calls that aren't bound to a chat
     , can_be_managed                   :: Maybe Bool                                            -- ^ True, if the current user can manage the group call; for video chats and live stories only
     , participant_count                :: Maybe Int                                             -- ^ Number of participants in the group call
-    , has_hidden_listeners             :: Maybe Bool                                            -- ^ True, if group call participants, which are muted, aren't returned in participant list; for video chats only
+    , has_hidden_listeners             :: Maybe Bool                                            -- ^ True, if group call participants who are muted aren't returned in the participant list; for video chats only
     , loaded_all_participants          :: Maybe Bool                                            -- ^ True, if all group call participants are loaded
     , message_sender_id                :: Maybe MessageSender.MessageSender                     -- ^ Message sender chosen to send messages to the group call; for live stories only; may be null if the call isn't a live story
     , recent_speakers                  :: Maybe [GroupCallRecentSpeaker.GroupCallRecentSpeaker] -- ^ At most 3 recently speaking users in the group call
@@ -34,12 +34,12 @@ data GroupCall
     , is_my_video_paused               :: Maybe Bool                                            -- ^ True, if the current user's video is paused
     , can_enable_video                 :: Maybe Bool                                            -- ^ True, if the current user can broadcast video or share screen
     , mute_new_participants            :: Maybe Bool                                            -- ^ True, if only group call administrators can unmute new participants; for video chats only
-    , can_toggle_mute_new_participants :: Maybe Bool                                            -- ^ True, if the current user can enable or disable mute_new_participants setting; for video chats only
+    , can_toggle_mute_new_participants :: Maybe Bool                                            -- ^ True, if the current user can enable or disable the mute_new_participants setting; for video chats only
     , can_send_messages                :: Maybe Bool                                            -- ^ True, if the current user can send messages to the group call
     , are_messages_allowed             :: Maybe Bool                                            -- ^ True, if sending of messages is allowed in the group call
     , can_toggle_are_messages_allowed  :: Maybe Bool                                            -- ^ True, if the current user can enable or disable sending of messages in the group call
     , can_delete_messages              :: Maybe Bool                                            -- ^ True, if the user can delete messages in the group call
-    , record_duration                  :: Maybe Int                                             -- ^ Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when value of this field changes, but the same recording goes on
+    , record_duration                  :: Maybe Int                                             -- ^ Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when the value of this field changes, but the same recording goes on
     , is_video_recorded                :: Maybe Bool                                            -- ^ True, if a video file is being recorded for the call
     , duration                         :: Maybe Int                                             -- ^ Call duration, in seconds; for ended calls only
     }

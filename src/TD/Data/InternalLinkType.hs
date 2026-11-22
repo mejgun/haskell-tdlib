@@ -17,7 +17,7 @@ import qualified TD.Data.TonWalletTransferReceiver as TonWalletTransferReceiver
 
 -- | Describes an internal https://t.me or tg: link, which must be processed by the application in a special way
 data InternalLinkType
-  = InternalLinkTypeAttachmentMenuBot -- ^ The link is a link to an attachment menu bot to be opened in the specified or a chosen chat. Process given target_chat to open the chat. Then, call searchPublicChat with the given bot username, check that the user is a bot and can be added to attachment menu. Then, use getAttachmentMenuBot to receive information about the bot. If the bot isn't added to attachment menu, then show a disclaimer about Mini Apps being third-party applications, ask the user to accept their Terms of service and confirm adding the bot to side and attachment menu. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot. If the attachment menu bot can't be used in the opened chat, show an error to the user. If the bot is added to attachment menu and can be used in the chat, then use openWebApp with the given URL
+  = InternalLinkTypeAttachmentMenuBot -- ^ The link is a link to an attachment menu bot to be opened in the specified or a chosen chat. Process the given target_chat to open the chat. Then, call searchPublicChat with the given bot username, check that the user is a bot and can be added to the attachment menu. Then, use getAttachmentMenuBot to receive information about the bot. If the bot isn't added to the attachment menu, then show a disclaimer about Mini Apps being third-party applications, ask the user to accept their terms of service and confirm adding the bot to the side and attachment menu. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot. If the attachment menu bot can't be used in the opened chat, show an error to the user. If the bot is added to the attachment menu and can be used in the chat, then use openWebApp with the given URL
     { target_chat  :: Maybe TargetChat.TargetChat -- ^ Target chat to be opened
     , bot_username :: Maybe T.Text                -- ^ Username of the bot
     , url          :: Maybe T.Text                -- ^ URL to be passed to openWebApp
@@ -25,24 +25,27 @@ data InternalLinkType
   | InternalLinkTypeAuthenticationCode -- ^ The link contains an authentication code. Call checkAuthenticationCode with the code if the current authorization state is authorizationStateWaitCode
     { code :: Maybe T.Text -- ^ The authentication code
     }
-  | InternalLinkTypeBackground -- ^ The link is a link to a background. Call searchBackground with the given background name to process the link. If background is found and the user wants to apply it, then call setDefaultBackground
+  | InternalLinkTypeBackground -- ^ The link is a link to a background. Call searchBackground with the given background name to process the link. If the background is found and the user wants to apply it, then call setDefaultBackground
     { background_name :: Maybe T.Text -- ^ Name of the background
     }
-  | InternalLinkTypeBotAddToChannel -- ^ The link is a link to a Telegram bot, which is expected to be added to a channel chat as an administrator. Call searchPublicChat with the given bot username and check that the user is a bot, ask the current user to select a channel chat to add the bot to as an administrator. Then, call getChatMember to receive the current bot rights in the chat and if the bot already is an administrator, check that the current user can edit its administrator rights and combine received rights with the requested administrator rights. Then, show confirmation box to the user, and call setChatMemberStatus with the chosen chat and confirmed rights
+  | InternalLinkTypeBotAddToChannel -- ^ The link is a link to a Telegram bot, which is expected to be added to a channel chat as an administrator. Call searchPublicChat with the given bot username, check that the user is a bot, and ask the current user to select a channel chat to add the bot to as an administrator. Then, call getChatMember to receive the current bot rights in the chat, and if the bot is already an administrator, check that the current user can edit its administrator rights and combine the received rights with the requested administrator rights. Then, show a confirmation box to the user and call setChatMemberStatus with the chosen chat and confirmed rights
     { bot_username         :: Maybe T.Text                                          -- ^ Username of the bot
     , administrator_rights :: Maybe ChatAdministratorRights.ChatAdministratorRights -- ^ Expected administrator rights for the bot
     }
-  | InternalLinkTypeBotStart -- ^ The link is a link to a chat with a Telegram bot. Call searchPublicChat with the given bot username, check that the user is a bot, show START button in the chat with the bot, and then call sendBotStartMessage with the given start parameter after the button is pressed
+  | InternalLinkTypeBotInvite -- ^ The link is a link to invite users to private chats with a bot. Call searchPublicChat with the given bot username. If the chat is found, the chat is a chat with a bot, and the bot has can_be_edited == true, then ask the current user to select up to 10 users to invite and call inviteUsersToBot. Otherwise, show an error message
+    { bot_username :: Maybe T.Text -- ^ Username of the bot
+    }
+  | InternalLinkTypeBotStart -- ^ The link is a link to a chat with a Telegram bot. Call searchPublicChat with the given bot username, check that the user is a bot, show the START button in the chat with the bot, and then call sendBotStartMessage with the given start parameter after the button is pressed
     { bot_username    :: Maybe T.Text -- ^ Username of the bot
     , start_parameter :: Maybe T.Text -- ^ The parameter to be passed to sendBotStartMessage
     , autostart       :: Maybe Bool   -- ^ True, if sendBotStartMessage must be called automatically without showing the START button
     }
-  | InternalLinkTypeBotStartInGroup -- ^ The link is a link to a Telegram bot, which is expected to be added to a group chat. Call searchPublicChat with the given bot username, check that the user is a bot and can be added to groups, ask the current user to select a basic group or a supergroup chat to add the bot to, taking into account that bots can be added to a public supergroup only by administrators of the supergroup. If administrator rights are provided by the link, call getChatMember to receive the current bot rights in the chat and if the bot already is an administrator, check that the current user can edit its administrator rights, combine received rights with the requested administrator rights, show confirmation box to the user, and call setChatMemberStatus with the chosen chat and confirmed administrator rights. Before call to setChatMemberStatus it may be required to upgrade the chosen basic group chat to a supergroup chat. Then, if start_parameter isn't empty, call sendBotStartMessage with the given start parameter and the chosen chat; otherwise, just send /start message with bot's username added to the chat
+  | InternalLinkTypeBotStartInGroup -- ^ The link is a link to a Telegram bot, which is expected to be added to a group chat. Call searchPublicChat with the given bot username, check that the user is a bot and can be added to groups, ask the current user to select a basic group or a supergroup chat to add the bot to, taking into account that bots can be added to a public supergroup only by administrators of the supergroup. If administrator rights are provided by the link, call getChatMember to receive the current bot rights in the chat, and if the bot is already an administrator, check that the current user can edit its administrator rights, combine the received rights with the requested administrator rights, show a confirmation box to the user, and call setChatMemberStatus with the chosen chat and confirmed administrator rights. Before a call to setChatMemberStatus, it may be required to upgrade the chosen basic group chat to a supergroup chat. Then, if start_parameter isn't empty, call sendBotStartMessage with the given start parameter and the chosen chat; otherwise, just send the /start message with the bot's username added to the chat
     { bot_username         :: Maybe T.Text                                          -- ^ Username of the bot
     , start_parameter      :: Maybe T.Text                                          -- ^ The parameter to be passed to sendBotStartMessage
     , administrator_rights :: Maybe ChatAdministratorRights.ChatAdministratorRights -- ^ Expected administrator rights for the bot; may be null
     }
-  | InternalLinkTypeBusinessChat -- ^ The link is a link to a business chat. Use getBusinessChatLinkInfo with the provided link name to get information about the link, then open received private chat and replace chat draft with the provided text
+  | InternalLinkTypeBusinessChat -- ^ The link is a link to a business chat. Use getBusinessChatLinkInfo with the provided link name to get information about the link, then open the received private chat and replace the chat draft with the provided text
     { link_name :: Maybe T.Text -- ^ Name of the link
     }
   | InternalLinkTypeCallsPage -- ^ The link is a link to the Call tab or page
@@ -61,14 +64,14 @@ data InternalLinkType
   | InternalLinkTypeChatInvite -- ^ The link is a chat invite link. Call checkChatInviteLink with the given invite link to process the link. If the link is valid and the user wants to join the chat, then call joinChatByInviteLink
     { invite_link :: Maybe T.Text -- ^ Internal representation of the invite link
     }
-  | InternalLinkTypeChatSelection -- ^ The link is a link that allows to select some chats
+  | InternalLinkTypeChatSelection -- ^ The link is a link that allows selecting some chats
   | InternalLinkTypeContactsPage -- ^ The link is a link to the Contacts tab or page
     { section :: Maybe T.Text -- ^ Section of the page; may be one of "", "search", "sort", "new", "invite", "manage"
     }
-  | InternalLinkTypeDirectMessagesChat -- ^ The link is a link to a channel direct messages chat by username of the channel. Call searchPublicChat with the given chat username to process the link. If the chat is found and is channel, open the direct messages chat of the channel
+  | InternalLinkTypeDirectMessagesChat -- ^ The link is a link to a channel direct messages chat by the username of the channel. Call searchPublicChat with the given chat username to process the link. If the chat is found and is a channel, open the direct messages chat of the channel
     { channel_username :: Maybe T.Text -- ^ Username of the channel
     }
-  | InternalLinkTypeGame -- ^ The link is a link to a game. Call searchPublicChat with the given bot username, check that the user is a bot, ask the current user to select a chat to send the game, and then call sendMessage with inputMessageGame
+  | InternalLinkTypeGame -- ^ The link is a link to a game. Call searchPublicChat with the given bot username, check that the user is a bot, ask the current user to select a chat to send the game to, and then call sendMessage with inputMessageGame
     { bot_username    :: Maybe T.Text -- ^ Username of the bot that owns the game
     , game_short_name :: Maybe T.Text -- ^ Short name of the game
     }
@@ -82,9 +85,9 @@ data InternalLinkType
   | InternalLinkTypeGroupCall -- ^ The link is a link to a group call that isn't bound to a chat. Use getGroupCallParticipants to get the list of group call participants and show them on the join group call screen. Call joinGroupCall with the given invite_link to join the call
     { invite_link :: Maybe T.Text -- ^ Internal representation of the invite link
     }
-  | InternalLinkTypeInstantView -- ^ The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link. If Instant View is found, then show it, otherwise, open the fallback URL in an external browser
+  | InternalLinkTypeInstantView -- ^ The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link. If Instant View is found, then show it; otherwise, open the fallback URL in an external browser
     { url          :: Maybe T.Text -- ^ URL to be passed to getWebPageInstantView
-    , fallback_url :: Maybe T.Text -- ^ An URL to open if getWebPageInstantView fails
+    , fallback_url :: Maybe T.Text -- ^ A URL to open if getWebPageInstantView fails
     }
   | InternalLinkTypeInvoice -- ^ The link is a link to an invoice. Call getPaymentForm with the given invoice name to process the link
     { invoice_name :: Maybe T.Text -- ^ Name of the invoice
@@ -95,15 +98,15 @@ data InternalLinkType
   | InternalLinkTypeLiveStory -- ^ The link is a link to a live story. Call searchPublicChat with the given chat username, then getChatActiveStories to get active stories in the chat, then find a live story among active stories of the chat, and then joinLiveStory to join the live story
     { story_poster_username :: Maybe T.Text -- ^ Username of the poster of the story
     }
-  | InternalLinkTypeMainWebApp -- ^ The link is a link to the main Web App of a bot. Call searchPublicChat with the given bot username, check that the user is a bot and has the main Web App. If the bot can be added to attachment menu, then use getAttachmentMenuBot to receive information about the bot, then if the bot isn't added to side menu, show a disclaimer about Mini Apps being third-party applications, ask the user to accept their Terms of service and confirm adding the bot to side and attachment menu, then if the user accepts the terms and confirms adding, use toggleBotIsAddedToAttachmentMenu to add the bot. Then, use getMainWebApp with the given start parameter and mode and open the returned URL as a Web App
+  | InternalLinkTypeMainWebApp -- ^ The link is a link to the main Web App of a bot. Call searchPublicChat with the given bot username, check that the user is a bot and has the main Web App. If the bot can be added to the attachment menu, then use getAttachmentMenuBot to receive information about the bot, then if the bot isn't added to the side menu, show a disclaimer about Mini Apps being third-party applications, ask the user to accept their terms of service and confirm adding the bot to the side and attachment menu, then if the user accepts the terms and confirms adding, use toggleBotIsAddedToAttachmentMenu to add the bot. Then, use getMainWebApp with the given start parameter and mode and open the returned URL as a Web App
     { bot_username    :: Maybe T.Text                        -- ^ Username of the bot
     , start_parameter :: Maybe T.Text                        -- ^ Start parameter to be passed to getMainWebApp
     , mode            :: Maybe WebAppOpenMode.WebAppOpenMode -- ^ The mode to be passed to getMainWebApp
     }
-  | InternalLinkTypeMessage -- ^ The link is a link to a Telegram message or a forum topic. Call getMessageLinkInfo with the given URL to process the link, and then open received forum topic or chat and show the message there
+  | InternalLinkTypeMessage -- ^ The link is a link to a Telegram message or a forum topic. Call getMessageLinkInfo with the given URL to process the link, and then open the received forum topic or chat and show the message there
     { url :: Maybe T.Text -- ^ URL to be passed to getMessageLinkInfo
     }
-  | InternalLinkTypeMessageDraft -- ^ The link contains a message draft text. A share screen needs to be shown to the user, then the chosen chat must be opened and the text is added to the input field
+  | InternalLinkTypeMessageDraft -- ^ The link contains a message draft text. A share screen needs to be shown to the user; then the chosen chat must be opened and the text must be added to the input field
     { text          :: Maybe FormattedText.FormattedText -- ^ Message draft text
     , contains_link :: Maybe Bool                        -- ^ True, if the first line of the text contains a link. If true, the input field needs to be focused and the text after the link must be selected
     }
@@ -116,17 +119,17 @@ data InternalLinkType
   | InternalLinkTypeNewStory -- ^ The link is a link to open the story posting interface
     { content_type :: Maybe StoryContentType.StoryContentType -- ^ The type of the content of the story to post; may be null if unspecified
     }
-  | InternalLinkTypeOauth -- ^ The link is an OAuth link. Call getOauthLinkInfo with the given URL to process the link if the link was received from outside of the application; otherwise, ignore it. After getOauthLinkInfo, show the user confirmation dialog and process it with checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest
+  | InternalLinkTypeOauth -- ^ The link is an OAuth link. Call getOauthLinkInfo with the given URL to process the link if the link was received from outside of the application; otherwise, ignore it. After getOauthLinkInfo, show the user a confirmation dialog and process it with checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest
     { url :: Maybe T.Text -- ^ URL to be passed to getOauthLinkInfo
     }
-  | InternalLinkTypePassportDataRequest -- ^ The link contains a request of Telegram passport data. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it
-    { bot_user_id  :: Maybe Int    -- ^ User identifier of the service's bot; the corresponding user may be unknown yet
+  | InternalLinkTypePassportDataRequest -- ^ The link contains a request for Telegram Passport data. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it
+    { bot_user_id  :: Maybe Int    -- ^ User identifier of the service's bot; the corresponding user may not be known yet
     , scope        :: Maybe T.Text -- ^ Telegram Passport element types requested by the service
     , public_key   :: Maybe T.Text -- ^ Service's public key
     , nonce        :: Maybe T.Text -- ^ Unique request identifier provided by the service
-    , callback_url :: Maybe T.Text -- ^ An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=... respectively. If empty, then onActivityResult method must be used to return response on Android, or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise
+    , callback_url :: Maybe T.Text -- ^ An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=..., respectively. If empty, then the onActivityResult method must be used to return the response on Android, or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise
     }
-  | InternalLinkTypePhoneNumberConfirmation -- ^ The link can be used to confirm ownership of a phone number to prevent account deletion. Call sendPhoneNumberCode with the given phone number and with phoneNumberCodeTypeConfirmOwnership with the given hash to process the link. If succeeded, call checkPhoneNumberCode to check entered by the user code, or resendPhoneNumberCode to resend it
+  | InternalLinkTypePhoneNumberConfirmation -- ^ The link can be used to confirm ownership of a phone number to prevent account deletion. Call sendPhoneNumberCode with the given phone number and with phoneNumberCodeTypeConfirmOwnership with the given hash to process the link. If succeeded, call checkPhoneNumberCode to check the code entered by the user, or resendPhoneNumberCode to resend it
     { hash         :: Maybe T.Text -- ^ Hash value from the link
     , phone_number :: Maybe T.Text -- ^ Phone number value from the link
     }
@@ -142,19 +145,19 @@ data InternalLinkType
   | InternalLinkTypeProxy -- ^ The link is a link to a proxy. Call addProxy with the given parameters to process the link and add the proxy
     { proxy :: Maybe Proxy.Proxy -- ^ The proxy; may be null if the proxy is unsupported, in which case an alert can be shown to the user
     }
-  | InternalLinkTypePublicChat -- ^ The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link. If the chat is found, open its profile information screen or the chat itself. If draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field
+  | InternalLinkTypePublicChat -- ^ The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link. If the chat is found, open its profile information screen or the chat itself. If the draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field
     { chat_username         :: Maybe T.Text -- ^ Username of the chat
-    , draft_text            :: Maybe T.Text -- ^ Draft text for message to send in the chat
-    , open_profile          :: Maybe Bool   -- ^ True, if chat profile information screen must be opened; otherwise, the chat itself must be opened
-    , unpaid_messages_token :: Maybe T.Text -- ^ Token, which allows the current user to send unpaid messages; may be empty if none. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token
+    , draft_text            :: Maybe T.Text -- ^ Draft text for the message to send in the chat
+    , open_profile          :: Maybe Bool   -- ^ True, if the chat profile information screen must be opened; otherwise, the chat itself must be opened
+    , unpaid_messages_token :: Maybe T.Text -- ^ Token that allows the current user to send unpaid messages; may be empty if none. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token
     }
-  | InternalLinkTypeQrCodeAuthentication -- ^ The link can be used to login the current user on another device, but it must be scanned from QR-code using in-app camera. An alert similar to "This code can be used to allow someone to log in to your Telegram account. To confirm Telegram login, please go to Settings > Devices > Scan QR and scan the code" needs to be shown
-  | InternalLinkTypeRequestManagedBot -- ^ The link is a link to a dialog for creating of a managed bot. Call searchPublicChat with the given manager bot username. If the chat is found, the chat is a chat with a bot and the bot has can_manage_bots == true, then show bot creation confirmation dialog with the given suggested_bot_username and suggested_bot_name. If user agrees, call createBot with via_link == true to create the bot
-    { manager_bot_username   :: Maybe T.Text -- ^ Username of the bot which will manage the new bot
-    , suggested_bot_username :: Maybe T.Text -- ^ Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes case-insensitive
+  | InternalLinkTypeQrCodeAuthentication -- ^ The link can be used to log in the current user on another device, but it must be scanned from a QR code using the in-app camera. An alert similar to "This code can be used to allow someone to log in to your Telegram account. To confirm Telegram login, please go to Settings > Devices > Scan QR and scan the code" needs to be shown
+  | InternalLinkTypeRequestManagedBot -- ^ The link is a link to create a managed bot. Call searchPublicChat with the given manager bot username. If the chat is found, the chat is a chat with a bot, and the bot has can_manage_bots == true, then show a bot creation confirmation dialog with the given suggested_bot_username and suggested_bot_name. If the user agrees, call createBot with via_link == true to create the bot
+    { manager_bot_username   :: Maybe T.Text -- ^ Username of the bot that will manage the new bot
+    , suggested_bot_username :: Maybe T.Text -- ^ Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive
     , suggested_bot_name     :: Maybe T.Text -- ^ Suggested name for the bot; may be empty if not specified
     }
-  | InternalLinkTypeRestorePurchases -- ^ The link forces restore of App Store purchases when opened. For official iOS application only
+  | InternalLinkTypeRestorePurchases -- ^ The link forces a restore of App Store purchases when opened. For the official iOS application only
   | InternalLinkTypeSavedMessages -- ^ The link is a link to the Saved Messages chat. Call createPrivateChat with getOption("my_id") and open the chat
   | InternalLinkTypeSearch -- ^ The link is a link to the global chat and messages search field
   | InternalLinkTypeSettings -- ^ The link is a link to application settings
@@ -162,7 +165,7 @@ data InternalLinkType
     }
   | InternalLinkTypeStarPurchase -- ^ The link is a link to the Telegram Star purchase section of the application
     { star_count :: Maybe Int    -- ^ The number of Telegram Stars that must be owned by the user
-    , purpose    :: Maybe T.Text -- ^ Purpose of Telegram Star purchase. Arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions
+    , purpose    :: Maybe T.Text -- ^ Purpose of the Telegram Star purchase. An arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions
     }
   | InternalLinkTypeStickerSet -- ^ The link is a link to a sticker set. Call searchStickerSet with the given sticker set name to process the link and show the sticker set. If the sticker set is found and the user wants to add it, then call changeStickerSet
     { sticker_set_name    :: Maybe T.Text -- ^ Name of the sticker set
@@ -192,7 +195,7 @@ data InternalLinkType
     }
   | InternalLinkTypeTonWalletTransfer -- ^ The link is a link for sending Grams from the user's TON wallet
     { receiver    :: Maybe TonWalletTransferReceiver.TonWalletTransferReceiver -- ^ Chosen receiver of the transfer; may be null if none
-    , gram_amount :: Maybe Int                                                 -- ^ The pre-filled amount of TON Grams to send; in the smallest units of the cryptocurrency
+    , gram_amount :: Maybe Int                                                 -- ^ The pre-filled amount to send, in the smallest units of TON Grams
     }
   | InternalLinkTypeUnknownDeepLink -- ^ The link is an unknown tg: link. Call getDeepLinkInfo to process the link
     { link :: Maybe T.Text -- ^ Link to be passed to getDeepLinkInfo
@@ -200,22 +203,22 @@ data InternalLinkType
   | InternalLinkTypeUpgradedGift -- ^ The link is a link to an upgraded gift. Call getUpgradedGift with the given name to process the link
     { name :: Maybe T.Text -- ^ Name of the unique gift
     }
-  | InternalLinkTypeUserPhoneNumber -- ^ The link is a link to a user by its phone number. Call searchUserByPhoneNumber with the given phone number to process the link. If the user is found, then call createPrivateChat and open user's profile information screen or the chat itself. If draft text isn't empty, then put the draft text in the input field
+  | InternalLinkTypeUserPhoneNumber -- ^ The link is a link to a user by their phone number. Call searchUserByPhoneNumber with the given phone number to process the link. If the user is found, then call createPrivateChat and open the user's profile information screen or the chat itself. If the draft text isn't empty, then put the draft text in the input field
     { phone_number          :: Maybe T.Text -- ^ Phone number of the user
-    , draft_text            :: Maybe T.Text -- ^ Draft text for message to send in the chat
-    , open_profile          :: Maybe Bool   -- ^ True, if user's profile information screen must be opened; otherwise, the chat itself must be opened
-    , unpaid_messages_token :: Maybe T.Text -- ^ Token, which allows the current user to send unpaid messages to the user; may be empty if none. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
+    , draft_text            :: Maybe T.Text -- ^ Draft text for the message to send in the chat
+    , open_profile          :: Maybe Bool   -- ^ True, if the user's profile information screen must be opened; otherwise, the chat itself must be opened
+    , unpaid_messages_token :: Maybe T.Text -- ^ Token that allows the current user to send unpaid messages to the user; may be empty if none. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
     }
   | InternalLinkTypeUserToken -- ^ The link is a link to a user by a temporary token. Call searchUserByToken with the given token to process the link. If the user is found, then call createPrivateChat and open the chat
     { token                 :: Maybe T.Text -- ^ The token
-    , unpaid_messages_token :: Maybe T.Text -- ^ Token, which allows the current user to send unpaid messages to the user; may be empty if none. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
+    , unpaid_messages_token :: Maybe T.Text -- ^ Token that allows the current user to send unpaid messages to the user; may be empty if none. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
     }
   | InternalLinkTypeVideoChat -- ^ The link is a link to a video chat. Call searchPublicChat with the given chat username, and then joinVideoChat with the given invite hash to process the link
     { chat_username  :: Maybe T.Text -- ^ Username of the chat with the video chat
     , invite_hash    :: Maybe T.Text -- ^ If non-empty, invite hash to be used to join the video chat without being muted by administrators
     , is_live_stream :: Maybe Bool   -- ^ True, if the video chat is expected to be a live stream in a channel or a broadcast group
     }
-  | InternalLinkTypeWebApp -- ^ The link is a link to a Web App. Call searchPublicChat with the given bot username, check that the user is a bot. If the bot is restricted for the current user, then show an error message. Otherwise, call searchWebApp with the received bot and the given web_app_short_name. Process received foundWebApp by showing a confirmation dialog if needed. If the bot can be added to attachment or side menu, but isn't added yet, then show a disclaimer about Mini Apps being third-party applications instead of the dialog and ask the user to accept their Terms of service. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot. Then, call getWebAppLinkUrl and open the returned URL as a Web App
+  | InternalLinkTypeWebApp -- ^ The link is a link to a Web App. Call searchPublicChat with the given bot username and check that the user is a bot. If the bot is restricted for the current user, then show an error message. Otherwise, call searchWebApp with the received bot and the given web_app_short_name. Process the received foundWebApp by showing a confirmation dialog if needed. If the bot can be added to the attachment or side menu, but isn't added yet, then show a disclaimer about Mini Apps being third-party applications instead of the dialog and ask the user to accept their terms of service. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot. Then, call getWebAppLinkUrl and open the returned URL as a Web App
     { bot_username       :: Maybe T.Text                        -- ^ Username of the bot that owns the Web App
     , web_app_short_name :: Maybe T.Text                        -- ^ Short name of the Web App
     , start_parameter    :: Maybe T.Text                        -- ^ Start parameter to be passed to getWebAppLinkUrl
@@ -257,6 +260,13 @@ instance I.ShortShow InternalLinkType where
         ++ I.cc
         [ "bot_username"         `I.p` bot_username_
         , "administrator_rights" `I.p` administrator_rights_
+        ]
+  shortShow InternalLinkTypeBotInvite
+    { bot_username = bot_username_
+    }
+      = "InternalLinkTypeBotInvite"
+        ++ I.cc
+        [ "bot_username" `I.p` bot_username_
         ]
   shortShow InternalLinkTypeBotStart
     { bot_username    = bot_username_
@@ -693,6 +703,7 @@ instance AT.FromJSON InternalLinkType where
       "internalLinkTypeAuthenticationCode"      -> parseInternalLinkTypeAuthenticationCode v
       "internalLinkTypeBackground"              -> parseInternalLinkTypeBackground v
       "internalLinkTypeBotAddToChannel"         -> parseInternalLinkTypeBotAddToChannel v
+      "internalLinkTypeBotInvite"               -> parseInternalLinkTypeBotInvite v
       "internalLinkTypeBotStart"                -> parseInternalLinkTypeBotStart v
       "internalLinkTypeBotStartInGroup"         -> parseInternalLinkTypeBotStartInGroup v
       "internalLinkTypeBusinessChat"            -> parseInternalLinkTypeBusinessChat v
@@ -780,6 +791,12 @@ instance AT.FromJSON InternalLinkType where
         pure $ InternalLinkTypeBotAddToChannel
           { bot_username         = bot_username_
           , administrator_rights = administrator_rights_
+          }
+      parseInternalLinkTypeBotInvite :: A.Value -> AT.Parser InternalLinkType
+      parseInternalLinkTypeBotInvite = A.withObject "InternalLinkTypeBotInvite" $ \o -> do
+        bot_username_ <- o A..:?  "bot_username"
+        pure $ InternalLinkTypeBotInvite
+          { bot_username = bot_username_
           }
       parseInternalLinkTypeBotStart :: A.Value -> AT.Parser InternalLinkType
       parseInternalLinkTypeBotStart = A.withObject "InternalLinkTypeBotStart" $ \o -> do
@@ -1179,6 +1196,13 @@ instance AT.ToJSON InternalLinkType where
         [ "@type"                A..= AT.String "internalLinkTypeBotAddToChannel"
         , "bot_username"         A..= bot_username_
         , "administrator_rights" A..= administrator_rights_
+        ]
+  toJSON InternalLinkTypeBotInvite
+    { bot_username = bot_username_
+    }
+      = A.object
+        [ "@type"        A..= AT.String "internalLinkTypeBotInvite"
+        , "bot_username" A..= bot_username_
         ]
   toJSON InternalLinkTypeBotStart
     { bot_username    = bot_username_

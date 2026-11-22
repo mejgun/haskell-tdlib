@@ -6,7 +6,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 
 data UpgradedGiftColors
-  = UpgradedGiftColors -- ^ Contains information about color scheme for user's name, background of empty chat photo, replies to messages and link previews
+  = UpgradedGiftColors -- ^ Contains information about color scheme for user's name, background of empty chat photo, replies to messages, and link previews
     { _id                      :: Maybe Int   -- ^ Unique identifier of the upgraded gift colors
     , model_custom_emoji_id    :: Maybe Int   -- ^ Custom emoji identifier of the model of the upgraded gift
     , symbol_custom_emoji_id   :: Maybe Int   -- ^ Custom emoji identifier of the symbol of the upgraded gift

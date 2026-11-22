@@ -13,7 +13,7 @@ import qualified TD.Data.InputStoryContent as InputStoryContent
 data AddBotMediaPreview
   = AddBotMediaPreview
     { bot_user_id   :: Maybe Int                                 -- ^ Identifier of the target bot. The bot must be owned and must have the main Web App
-    , language_code :: Maybe T.Text                              -- ^ A two-letter ISO 639-1 language code for which preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo
+    , language_code :: Maybe T.Text                              -- ^ A two-letter ISO 639-1 language code for which the preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo
     , content       :: Maybe InputStoryContent.InputStoryContent -- ^ Content of the added preview
     }
   deriving (Eq, Show)

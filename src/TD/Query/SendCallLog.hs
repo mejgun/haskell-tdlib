@@ -9,7 +9,7 @@ import qualified TD.Lib.Internal as I
 import qualified TD.Data.InputCall as InputCall
 import qualified TD.Data.InputFile as InputFile
 
--- | Sends log file for a call to Telegram servers. Returns 'TD.Data.Ok.Ok'
+-- | Sends a log file for a call to Telegram servers. Returns 'TD.Data.Ok.Ok'
 data SendCallLog
   = SendCallLog
     { call_id  :: Maybe InputCall.InputCall -- ^ Call identifier

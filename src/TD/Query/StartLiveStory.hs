@@ -11,7 +11,7 @@ import qualified TD.Data.StoryPrivacySettings as StoryPrivacySettings
 -- | Starts a new live story on behalf of a chat; requires can_post_stories administrator right for channel chats. Returns 'TD.Data.StartLiveStoryResult.StartLiveStoryResult'
 data StartLiveStory
   = StartLiveStory
-    { chat_id                 :: Maybe Int                                       -- ^ Identifier of the chat that will start the live story. Pass Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier
+    { chat_id                 :: Maybe Int                                       -- ^ Identifier of the chat that will start the live story. Pass the Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier
     , privacy_settings        :: Maybe StoryPrivacySettings.StoryPrivacySettings -- ^ The privacy settings for the story; ignored for stories posted on behalf of channel chats
     , protect_content         :: Maybe Bool                                      -- ^ Pass true if the content of the story must be protected from screenshotting
     , is_rtmp_stream          :: Maybe Bool                                      -- ^ Pass true to create an RTMP stream instead of an ordinary group call

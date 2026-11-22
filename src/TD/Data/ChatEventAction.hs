@@ -42,7 +42,7 @@ data ChatEventAction
     , via_chat_folder_invite_link :: Maybe Bool                          -- ^ True, if the user has joined the chat using an invite link for a chat folder
     }
   | ChatEventMemberJoinedByRequest -- ^ A new member was accepted to the chat by an administrator
-    { approver_user_id :: Maybe Int                           -- ^ User identifier of the chat administrator, approved user join request
+    { approver_user_id :: Maybe Int                           -- ^ User identifier of the chat administrator who approved the user join request
     , invite_link      :: Maybe ChatInviteLink.ChatInviteLink -- ^ Invite link used to join the chat; may be null
     }
   | ChatEventMemberInvited -- ^ A new chat member was invited
@@ -137,16 +137,16 @@ data ChatEventAction
     , new_background_custom_emoji_id :: Maybe Int -- ^ New identifier of the custom emoji; 0 if none
     }
   | ChatEventProfileAccentColorChanged -- ^ The chat's profile accent color or profile background custom emoji were changed
-    { old_profile_accent_color_id            :: Maybe Int -- ^ Previous identifier of chat's profile accent color; -1 if none
+    { old_profile_accent_color_id            :: Maybe Int -- ^ Previous identifier of the chat's profile accent color; -1 if none
     , old_profile_background_custom_emoji_id :: Maybe Int -- ^ Previous identifier of the custom emoji; 0 if none
-    , new_profile_accent_color_id            :: Maybe Int -- ^ New identifier of chat's profile accent color; -1 if none
+    , new_profile_accent_color_id            :: Maybe Int -- ^ New identifier of the chat's profile accent color; -1 if none
     , new_profile_background_custom_emoji_id :: Maybe Int -- ^ New identifier of the custom emoji; 0 if none
     }
   | ChatEventHasProtectedContentToggled -- ^ The has_protected_content setting of a chat was toggled
     { has_protected_content :: Maybe Bool -- ^ New value of has_protected_content
     }
   | ChatEventInvitesToggled -- ^ The can_invite_users permission of a supergroup chat was toggled
-    { can_invite_users :: Maybe Bool -- ^ New value of can_invite_users permission
+    { can_invite_users :: Maybe Bool -- ^ New value of the can_invite_users permission
     }
   | ChatEventIsAllHistoryAvailableToggled -- ^ The is_all_history_available setting of a supergroup was toggled
     { is_all_history_available :: Maybe Bool -- ^ New value of is_all_history_available
@@ -186,9 +186,9 @@ data ChatEventAction
     { participant_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the affected group call participant
     , is_muted       :: Maybe Bool                        -- ^ New value of is_muted
     }
-  | ChatEventVideoChatParticipantVolumeLevelChanged -- ^ A video chat participant volume level was changed
+  | ChatEventVideoChatParticipantVolumeLevelChanged -- ^ A video chat participant's volume level was changed
     { participant_id :: Maybe MessageSender.MessageSender -- ^ Identifier of the affected group call participant
-    , volume_level   :: Maybe Int                         -- ^ New value of volume_level; 1-20000 in hundreds of percents
+    , volume_level   :: Maybe Int                         -- ^ New value of volume_level; 1-20000 in hundredths of a percent
     }
   | ChatEventIsForumToggled -- ^ The is_forum setting of a supergroup was toggled
     { is_forum :: Maybe Bool -- ^ New value of is_forum

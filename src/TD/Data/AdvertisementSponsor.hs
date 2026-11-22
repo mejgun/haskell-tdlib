@@ -10,7 +10,7 @@ import qualified TD.Data.Photo as Photo
 data AdvertisementSponsor
   = AdvertisementSponsor -- ^ Information about the sponsor of an advertisement
     { url   :: Maybe T.Text      -- ^ URL of the sponsor to be opened when the advertisement is clicked
-    , photo :: Maybe Photo.Photo -- ^ Photo of the sponsor; may be null if must not be shown
+    , photo :: Maybe Photo.Photo -- ^ Photo of the sponsor; may be null if it must not be shown
     , info  :: Maybe T.Text      -- ^ Additional optional information about the sponsor to be shown along with the advertisement
     }
   deriving (Eq, Show)

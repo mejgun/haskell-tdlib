@@ -12,7 +12,7 @@ import qualified TD.Data.GiftSettings as GiftSettings
 -- | Changes settings for gift receiving of a business account; for bots only. Returns 'TD.Data.Ok.Ok'
 data SetBusinessAccountGiftSettings
   = SetBusinessAccountGiftSettings
-    { business_connection_id :: Maybe T.Text                    -- ^ Unique identifier of business connection
+    { business_connection_id :: Maybe T.Text                    -- ^ Unique identifier of the business connection
     , settings               :: Maybe GiftSettings.GiftSettings -- ^ The new settings
     }
   deriving (Eq, Show)

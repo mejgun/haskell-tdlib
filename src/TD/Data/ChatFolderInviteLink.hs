@@ -10,7 +10,7 @@ data ChatFolderInviteLink
   = ChatFolderInviteLink -- ^ Contains a chat folder invite link
     { invite_link :: Maybe T.Text -- ^ The chat folder invite link
     , name        :: Maybe T.Text -- ^ Name of the link
-    , chat_ids    :: Maybe [Int]  -- ^ Identifiers of chats, included in the link
+    , chat_ids    :: Maybe [Int]  -- ^ Identifiers of chats included in the link
     }
   deriving (Eq, Show)
 

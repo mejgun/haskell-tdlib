@@ -16,7 +16,7 @@ data SetStickerSetThumbnail
     { user_id   :: Maybe Int                         -- ^ Sticker set owner; ignored for regular users
     , name      :: Maybe T.Text                      -- ^ Sticker set name. The sticker set must be owned by the current user
     , thumbnail :: Maybe InputFile.InputFile         -- ^ Thumbnail to set; pass null to remove the sticker set thumbnail
-    , format    :: Maybe StickerFormat.StickerFormat -- ^ Format of the thumbnail; pass null if thumbnail is removed
+    , format    :: Maybe StickerFormat.StickerFormat -- ^ Format of the thumbnail; pass null if the thumbnail is removed
     }
   deriving (Eq, Show)
 

@@ -12,7 +12,7 @@ import qualified TD.Data.PassportElementType as PassportElementType
 data SendPassportAuthorizationForm
   = SendPassportAuthorizationForm
     { authorization_form_id :: Maybe Int                                       -- ^ Authorization form identifier
-    , types                 :: Maybe [PassportElementType.PassportElementType] -- ^ Types of Telegram Passport elements chosen by user to complete the authorization form
+    , types                 :: Maybe [PassportElementType.PassportElementType] -- ^ Types of Telegram Passport elements chosen by the user to complete the authorization form
     }
   deriving (Eq, Show)
 
