@@ -31,7 +31,7 @@ data LinkPreviewType
     { animation :: Maybe Animation.Animation -- ^ The animation
     }
   | LinkPreviewTypeApp -- ^ The link is a link to an app in the App Store or on Google Play
-    { photo :: Maybe Photo.Photo -- ^ Photo for the app
+    { photo :: Maybe Photo.Photo -- ^ Photo for the app; may be null
     }
   | LinkPreviewTypeArticle -- ^ The link is a link to a website
     { photo :: Maybe Photo.Photo -- ^ Article's main photo; may be null

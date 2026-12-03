@@ -10,7 +10,7 @@ import qualified TD.Data.ChatNotificationSettings as ChatNotificationSettings
 
 data CommunityFullInfo
   = CommunityFullInfo -- ^ Contains full information about a community
-    { photo                  :: Maybe ChatPhoto.ChatPhoto                               -- ^ Photo of the community
+    { photo                  :: Maybe ChatPhoto.ChatPhoto                               -- ^ Photo of the community; may be null
     , chats                  :: Maybe [CommunityChat.CommunityChat]                     -- ^ Chats belonging to the community
     , administrator_count    :: Maybe Int                                               -- ^ Number of privileged users in the community; 0 if the current user isn't an administrator of the community
     , banned_count           :: Maybe Int                                               -- ^ Number of users banned from the community; 0 if the current user isn't an administrator of the community

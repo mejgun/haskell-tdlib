@@ -70,7 +70,7 @@ data MessageContent
   | MessageRichMessage -- ^ A rich message; the message can have multiple media of the same type, all of which must be shown in the corresponding profile tab
     { message :: Maybe RichMessage.RichMessage -- ^ The rich message
     }
-  | MessageAnimation -- ^ An animation message (GIF-style).
+  | MessageAnimation -- ^ An animation message (GIF-style)
     { animation                :: Maybe Animation.Animation         -- ^ The animation description
     , caption                  :: Maybe FormattedText.FormattedText -- ^ Animation caption
     , show_caption_above_media :: Maybe Bool                        -- ^ True, if the caption must be shown above the animation; otherwise, the caption must be shown below the animation

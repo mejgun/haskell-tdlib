@@ -16,7 +16,7 @@ data StarSubscriptionType
   | StarSubscriptionTypeBot -- ^ Describes a subscription in a bot or a business account
     { is_canceled_by_bot :: Maybe Bool        -- ^ True, if the subscription was canceled by the bot and can't be extended
     , title              :: Maybe T.Text      -- ^ Subscription invoice title
-    , photo              :: Maybe Photo.Photo -- ^ Subscription invoice photo
+    , photo              :: Maybe Photo.Photo -- ^ Subscription invoice photo; may be null
     , invoice_link       :: Maybe T.Text      -- ^ The link to the subscription invoice
     }
   deriving (Eq, Show)

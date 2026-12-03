@@ -20,7 +20,7 @@ data PushMessageContent
   = PushMessageContentHidden -- ^ A general message with hidden content
     { is_pinned :: Maybe Bool -- ^ True, if the message is a pinned message with the specified content
     }
-  | PushMessageContentAnimation -- ^ An animation message (GIF-style).
+  | PushMessageContentAnimation -- ^ An animation message (GIF-style)
     { animation :: Maybe Animation.Animation -- ^ Message content; may be null
     , caption   :: Maybe T.Text              -- ^ Animation caption
     , is_pinned :: Maybe Bool                -- ^ True, if the message is a pinned message with the specified content

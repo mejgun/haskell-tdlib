@@ -41,7 +41,7 @@ data InputMessageContent
     { message     :: Maybe InputRichMessage.InputRichMessage -- ^ The rich message to send
     , clear_draft :: Maybe Bool                              -- ^ Pass true to delete the message draft in the chat
     }
-  | InputMessageAnimation -- ^ An animation message (GIF-style).
+  | InputMessageAnimation -- ^ An animation message (GIF-style)
     { animation                :: Maybe InputAnimation.InputAnimation -- ^ The animation to be sent
     , caption                  :: Maybe FormattedText.FormattedText   -- ^ Animation caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
     , show_caption_above_media :: Maybe Bool                          -- ^ True, if the caption must be shown above the animation; otherwise, the caption must be shown below the animation; not supported in secret chats
