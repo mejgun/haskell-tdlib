@@ -46,6 +46,7 @@ data Chat
     , has_protected_content              :: Maybe Bool                                                -- ^ True, if chat content can't be saved locally, forwarded, or copied
     , is_translatable                    :: Maybe Bool                                                -- ^ True, if translation of all messages in the chat must be suggested to the user
     , is_marked_as_unread                :: Maybe Bool                                                -- ^ True, if the chat is marked as unread
+    , is_marked_as_spam                  :: Maybe Bool                                                -- ^ True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam
     , view_as_topics                     :: Maybe Bool                                                -- ^ True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or the Saved Messages chat that must be shown in the "View as chats" mode
     , has_scheduled_messages             :: Maybe Bool                                                -- ^ True, if the chat has scheduled messages
     , has_welcome_messages               :: Maybe Bool                                                -- ^ True, if the chat has welcome messages; for chat administrators with can_change_info administrator right only
@@ -96,6 +97,7 @@ instance I.ShortShow Chat where
     , has_protected_content              = has_protected_content_
     , is_translatable                    = is_translatable_
     , is_marked_as_unread                = is_marked_as_unread_
+    , is_marked_as_spam                  = is_marked_as_spam_
     , view_as_topics                     = view_as_topics_
     , has_scheduled_messages             = has_scheduled_messages_
     , has_welcome_messages               = has_welcome_messages_
@@ -144,6 +146,7 @@ instance I.ShortShow Chat where
         , "has_protected_content"              `I.p` has_protected_content_
         , "is_translatable"                    `I.p` is_translatable_
         , "is_marked_as_unread"                `I.p` is_marked_as_unread_
+        , "is_marked_as_spam"                  `I.p` is_marked_as_spam_
         , "view_as_topics"                     `I.p` view_as_topics_
         , "has_scheduled_messages"             `I.p` has_scheduled_messages_
         , "has_welcome_messages"               `I.p` has_welcome_messages_
@@ -202,6 +205,7 @@ instance AT.FromJSON Chat where
         has_protected_content_              <- o A..:?                       "has_protected_content"
         is_translatable_                    <- o A..:?                       "is_translatable"
         is_marked_as_unread_                <- o A..:?                       "is_marked_as_unread"
+        is_marked_as_spam_                  <- o A..:?                       "is_marked_as_spam"
         view_as_topics_                     <- o A..:?                       "view_as_topics"
         has_scheduled_messages_             <- o A..:?                       "has_scheduled_messages"
         has_welcome_messages_               <- o A..:?                       "has_welcome_messages"
@@ -248,6 +252,7 @@ instance AT.FromJSON Chat where
           , has_protected_content              = has_protected_content_
           , is_translatable                    = is_translatable_
           , is_marked_as_unread                = is_marked_as_unread_
+          , is_marked_as_spam                  = is_marked_as_spam_
           , view_as_topics                     = view_as_topics_
           , has_scheduled_messages             = has_scheduled_messages_
           , has_welcome_messages               = has_welcome_messages_

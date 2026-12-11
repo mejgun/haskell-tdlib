@@ -9,7 +9,7 @@ import qualified Data.Text as T
 
 data UpgradeGiftResult
   = UpgradeGiftResult -- ^ Contains result of gift upgrading
-    { gift                             :: Maybe UpgradedGift.UpgradedGift -- ^ The upgraded gift
+    { gift                             :: Maybe UpgradedGift.UpgradedGift -- ^ The upgraded gift; may be null for bots
     , received_gift_id                 :: Maybe T.Text                    -- ^ Unique identifier of the received gift for the current user
     , is_saved                         :: Maybe Bool                      -- ^ True, if the gift is displayed on the user's or the channel's profile page
     , can_be_transferred               :: Maybe Bool                      -- ^ True, if the gift can be transferred to another owner

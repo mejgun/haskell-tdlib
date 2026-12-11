@@ -12,6 +12,7 @@ import qualified TD.Data.BotCommand as BotCommand
 import qualified TD.Data.ChatAdministratorRights as ChatAdministratorRights
 import qualified TD.Data.AffiliateProgramInfo as AffiliateProgramInfo
 import qualified TD.Data.BotVerificationParameters as BotVerificationParameters
+import qualified TD.Data.BotProfileWidget as BotProfileWidget
 import qualified TD.Data.InternalLinkType as InternalLinkType
 
 data BotInfo
@@ -35,6 +36,7 @@ data BotInfo
     , can_get_revenue_statistics           :: Maybe Bool                                                -- ^ True, if the bot's revenue statistics are available to the current user
     , can_manage_emoji_status              :: Maybe Bool                                                -- ^ True, if the bot can manage the emoji status of the current user
     , has_media_previews                   :: Maybe Bool                                                -- ^ True, if the bot has media previews
+    , profile_widget                       :: Maybe BotProfileWidget.BotProfileWidget                   -- ^ Widget that must be shown instead of the bot's profile; may be null if none
     , edit_commands_link                   :: Maybe InternalLinkType.InternalLinkType                   -- ^ The internal link that can be used to edit bot commands; may be null
     , edit_description_link                :: Maybe InternalLinkType.InternalLinkType                   -- ^ The internal link that can be used to edit the bot description; may be null
     , edit_description_media_link          :: Maybe InternalLinkType.InternalLinkType                   -- ^ The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null
@@ -63,6 +65,7 @@ instance I.ShortShow BotInfo where
     , can_get_revenue_statistics           = can_get_revenue_statistics_
     , can_manage_emoji_status              = can_manage_emoji_status_
     , has_media_previews                   = has_media_previews_
+    , profile_widget                       = profile_widget_
     , edit_commands_link                   = edit_commands_link_
     , edit_description_link                = edit_description_link_
     , edit_description_media_link          = edit_description_media_link_
@@ -89,6 +92,7 @@ instance I.ShortShow BotInfo where
         , "can_get_revenue_statistics"           `I.p` can_get_revenue_statistics_
         , "can_manage_emoji_status"              `I.p` can_manage_emoji_status_
         , "has_media_previews"                   `I.p` has_media_previews_
+        , "profile_widget"                       `I.p` profile_widget_
         , "edit_commands_link"                   `I.p` edit_commands_link_
         , "edit_description_link"                `I.p` edit_description_link_
         , "edit_description_media_link"          `I.p` edit_description_media_link_
@@ -125,6 +129,7 @@ instance AT.FromJSON BotInfo where
         can_get_revenue_statistics_           <- o A..:?  "can_get_revenue_statistics"
         can_manage_emoji_status_              <- o A..:?  "can_manage_emoji_status"
         has_media_previews_                   <- o A..:?  "has_media_previews"
+        profile_widget_                       <- o A..:?  "profile_widget"
         edit_commands_link_                   <- o A..:?  "edit_commands_link"
         edit_description_link_                <- o A..:?  "edit_description_link"
         edit_description_media_link_          <- o A..:?  "edit_description_media_link"
@@ -149,6 +154,7 @@ instance AT.FromJSON BotInfo where
           , can_get_revenue_statistics           = can_get_revenue_statistics_
           , can_manage_emoji_status              = can_manage_emoji_status_
           , has_media_previews                   = has_media_previews_
+          , profile_widget                       = profile_widget_
           , edit_commands_link                   = edit_commands_link_
           , edit_description_link                = edit_description_link_
           , edit_description_media_link          = edit_description_media_link_

@@ -40,6 +40,7 @@ import qualified TD.Data.BusinessFeatures as BusinessFeatures
 import qualified TD.Data.BusinessMessage as BusinessMessage
 import qualified TD.Data.BusinessMessages as BusinessMessages
 import qualified TD.Data.CallId as CallId
+import qualified TD.Data.CallPacketRecoveryModel as CallPacketRecoveryModel
 import qualified TD.Data.CallbackQueryAnswer as CallbackQueryAnswer
 import qualified TD.Data.CanPostStoryResult as CanPostStoryResult
 import qualified TD.Data.CanSendGiftResult as CanSendGiftResult
@@ -83,6 +84,8 @@ import qualified TD.Data.CheckStickerSetNameResult as CheckStickerSetNameResult
 import qualified TD.Data.CollectibleItemInfo as CollectibleItemInfo
 import qualified TD.Data.Communities as Communities
 import qualified TD.Data.CommunityAddChatRequests as CommunityAddChatRequests
+import qualified TD.Data.CommunityAdministrators as CommunityAdministrators
+import qualified TD.Data.CommunityBannedMembers as CommunityBannedMembers
 import qualified TD.Data.CommunityFullInfo as CommunityFullInfo
 import qualified TD.Data.CommunityId as CommunityId
 import qualified TD.Data.CommunityMemberChats as CommunityMemberChats
@@ -188,6 +191,9 @@ import qualified TD.Data.MessageViewers as MessageViewers
 import qualified TD.Data.Messages as Messages
 import qualified TD.Data.NetworkStatistics as NetworkStatistics
 import qualified TD.Data.NewChatPrivacySettings as NewChatPrivacySettings
+import qualified TD.Data.NewsfeedInterestCategories as NewsfeedInterestCategories
+import qualified TD.Data.NewsfeedRecommendations as NewsfeedRecommendations
+import qualified TD.Data.NewsfeedSponsoredMessages as NewsfeedSponsoredMessages
 import qualified TD.Data.NotificationSound as NotificationSound
 import qualified TD.Data.NotificationSounds as NotificationSounds
 import qualified TD.Data.OauthLinkInfo as OauthLinkInfo
@@ -299,6 +305,8 @@ import qualified TD.Data.TonTransactions as TonTransactions
 import qualified TD.Data.TonWalletCard as TonWalletCard
 import qualified TD.Data.TonWalletOwnershipProofChallenge as TonWalletOwnershipProofChallenge
 import qualified TD.Data.TonWalletSecretPhrase as TonWalletSecretPhrase
+import qualified TD.Data.TonWalletStakingInfo as TonWalletStakingInfo
+import qualified TD.Data.TonWalletStakingTransaction as TonWalletStakingTransaction
 import qualified TD.Data.TonWalletTransaction as TonWalletTransaction
 import qualified TD.Data.TonWalletTransactions as TonWalletTransactions
 import qualified TD.Data.TonWalletTransferResult as TonWalletTransferResult
@@ -365,6 +373,7 @@ data GeneralResult
     | BusinessMessage                     BusinessMessage.BusinessMessage
     | BusinessMessages                    BusinessMessages.BusinessMessages
     | CallId                              CallId.CallId
+    | CallPacketRecoveryModel             CallPacketRecoveryModel.CallPacketRecoveryModel
     | CallbackQueryAnswer                 CallbackQueryAnswer.CallbackQueryAnswer
     | CanPostStoryResult                  CanPostStoryResult.CanPostStoryResult
     | CanSendGiftResult                   CanSendGiftResult.CanSendGiftResult
@@ -408,6 +417,8 @@ data GeneralResult
     | CollectibleItemInfo                 CollectibleItemInfo.CollectibleItemInfo
     | Communities                         Communities.Communities
     | CommunityAddChatRequests            CommunityAddChatRequests.CommunityAddChatRequests
+    | CommunityAdministrators             CommunityAdministrators.CommunityAdministrators
+    | CommunityBannedMembers              CommunityBannedMembers.CommunityBannedMembers
     | CommunityFullInfo                   CommunityFullInfo.CommunityFullInfo
     | CommunityId                         CommunityId.CommunityId
     | CommunityMemberChats                CommunityMemberChats.CommunityMemberChats
@@ -513,6 +524,9 @@ data GeneralResult
     | Messages                            Messages.Messages
     | NetworkStatistics                   NetworkStatistics.NetworkStatistics
     | NewChatPrivacySettings              NewChatPrivacySettings.NewChatPrivacySettings
+    | NewsfeedInterestCategories          NewsfeedInterestCategories.NewsfeedInterestCategories
+    | NewsfeedRecommendations             NewsfeedRecommendations.NewsfeedRecommendations
+    | NewsfeedSponsoredMessages           NewsfeedSponsoredMessages.NewsfeedSponsoredMessages
     | NotificationSound                   NotificationSound.NotificationSound
     | NotificationSounds                  NotificationSounds.NotificationSounds
     | OauthLinkInfo                       OauthLinkInfo.OauthLinkInfo
@@ -624,6 +638,8 @@ data GeneralResult
     | TonWalletCard                       TonWalletCard.TonWalletCard
     | TonWalletOwnershipProofChallenge    TonWalletOwnershipProofChallenge.TonWalletOwnershipProofChallenge
     | TonWalletSecretPhrase               TonWalletSecretPhrase.TonWalletSecretPhrase
+    | TonWalletStakingInfo                TonWalletStakingInfo.TonWalletStakingInfo
+    | TonWalletStakingTransaction         TonWalletStakingTransaction.TonWalletStakingTransaction
     | TonWalletTransaction                TonWalletTransaction.TonWalletTransaction
     | TonWalletTransactions               TonWalletTransactions.TonWalletTransactions
     | TonWalletTransferResult             TonWalletTransferResult.TonWalletTransferResult
@@ -727,6 +743,8 @@ instance I.ShortShow GeneralResult where
     = "BusinessMessages" <> " (" <> I.shortShow v <> ")"
   shortShow (CallId v)
     = "CallId" <> " (" <> I.shortShow v <> ")"
+  shortShow (CallPacketRecoveryModel v)
+    = "CallPacketRecoveryModel" <> " (" <> I.shortShow v <> ")"
   shortShow (CallbackQueryAnswer v)
     = "CallbackQueryAnswer" <> " (" <> I.shortShow v <> ")"
   shortShow (CanPostStoryResult v)
@@ -813,6 +831,10 @@ instance I.ShortShow GeneralResult where
     = "Communities" <> " (" <> I.shortShow v <> ")"
   shortShow (CommunityAddChatRequests v)
     = "CommunityAddChatRequests" <> " (" <> I.shortShow v <> ")"
+  shortShow (CommunityAdministrators v)
+    = "CommunityAdministrators" <> " (" <> I.shortShow v <> ")"
+  shortShow (CommunityBannedMembers v)
+    = "CommunityBannedMembers" <> " (" <> I.shortShow v <> ")"
   shortShow (CommunityFullInfo v)
     = "CommunityFullInfo" <> " (" <> I.shortShow v <> ")"
   shortShow (CommunityId v)
@@ -1023,6 +1045,12 @@ instance I.ShortShow GeneralResult where
     = "NetworkStatistics" <> " (" <> I.shortShow v <> ")"
   shortShow (NewChatPrivacySettings v)
     = "NewChatPrivacySettings" <> " (" <> I.shortShow v <> ")"
+  shortShow (NewsfeedInterestCategories v)
+    = "NewsfeedInterestCategories" <> " (" <> I.shortShow v <> ")"
+  shortShow (NewsfeedRecommendations v)
+    = "NewsfeedRecommendations" <> " (" <> I.shortShow v <> ")"
+  shortShow (NewsfeedSponsoredMessages v)
+    = "NewsfeedSponsoredMessages" <> " (" <> I.shortShow v <> ")"
   shortShow (NotificationSound v)
     = "NotificationSound" <> " (" <> I.shortShow v <> ")"
   shortShow (NotificationSounds v)
@@ -1245,6 +1273,10 @@ instance I.ShortShow GeneralResult where
     = "TonWalletOwnershipProofChallenge" <> " (" <> I.shortShow v <> ")"
   shortShow (TonWalletSecretPhrase v)
     = "TonWalletSecretPhrase" <> " (" <> I.shortShow v <> ")"
+  shortShow (TonWalletStakingInfo v)
+    = "TonWalletStakingInfo" <> " (" <> I.shortShow v <> ")"
+  shortShow (TonWalletStakingTransaction v)
+    = "TonWalletStakingTransaction" <> " (" <> I.shortShow v <> ")"
   shortShow (TonWalletTransaction v)
     = "TonWalletTransaction" <> " (" <> I.shortShow v <> ")"
   shortShow (TonWalletTransactions v)
@@ -1340,6 +1372,7 @@ instance T.FromJSON GeneralResult where
     <|> ( BusinessMessage                      <$> parseJSON v )
     <|> ( BusinessMessages                     <$> parseJSON v )
     <|> ( CallId                               <$> parseJSON v )
+    <|> ( CallPacketRecoveryModel              <$> parseJSON v )
     <|> ( CallbackQueryAnswer                  <$> parseJSON v )
     <|> ( CanPostStoryResult                   <$> parseJSON v )
     <|> ( CanSendGiftResult                    <$> parseJSON v )
@@ -1383,6 +1416,8 @@ instance T.FromJSON GeneralResult where
     <|> ( CollectibleItemInfo                  <$> parseJSON v )
     <|> ( Communities                          <$> parseJSON v )
     <|> ( CommunityAddChatRequests             <$> parseJSON v )
+    <|> ( CommunityAdministrators              <$> parseJSON v )
+    <|> ( CommunityBannedMembers               <$> parseJSON v )
     <|> ( CommunityFullInfo                    <$> parseJSON v )
     <|> ( CommunityId                          <$> parseJSON v )
     <|> ( CommunityMemberChats                 <$> parseJSON v )
@@ -1488,6 +1523,9 @@ instance T.FromJSON GeneralResult where
     <|> ( Messages                             <$> parseJSON v )
     <|> ( NetworkStatistics                    <$> parseJSON v )
     <|> ( NewChatPrivacySettings               <$> parseJSON v )
+    <|> ( NewsfeedInterestCategories           <$> parseJSON v )
+    <|> ( NewsfeedRecommendations              <$> parseJSON v )
+    <|> ( NewsfeedSponsoredMessages            <$> parseJSON v )
     <|> ( NotificationSound                    <$> parseJSON v )
     <|> ( NotificationSounds                   <$> parseJSON v )
     <|> ( OauthLinkInfo                        <$> parseJSON v )
@@ -1599,6 +1637,8 @@ instance T.FromJSON GeneralResult where
     <|> ( TonWalletCard                        <$> parseJSON v )
     <|> ( TonWalletOwnershipProofChallenge     <$> parseJSON v )
     <|> ( TonWalletSecretPhrase                <$> parseJSON v )
+    <|> ( TonWalletStakingInfo                 <$> parseJSON v )
+    <|> ( TonWalletStakingTransaction          <$> parseJSON v )
     <|> ( TonWalletTransaction                 <$> parseJSON v )
     <|> ( TonWalletTransactions                <$> parseJSON v )
     <|> ( TonWalletTransferResult              <$> parseJSON v )

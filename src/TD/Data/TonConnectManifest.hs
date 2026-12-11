@@ -13,7 +13,7 @@ data TonConnectManifest
   | TonConnectManifestInfo -- ^ The manifest is available
     { url  :: Maybe T.Text            -- ^ URL of the dApp
     , name :: Maybe T.Text            -- ^ Name of the dApp
-    , icon :: Maybe Document.Document -- ^ App icon in PNG or ICO format
+    , icon :: Maybe Document.Document -- ^ App icon in PNG or ICO format; may be null if the dApp has no icon
     }
   | TonConnectManifestFailed -- ^ The manifest has failed to download
   | TonConnectManifestInvalid -- ^ The manifest is invalid

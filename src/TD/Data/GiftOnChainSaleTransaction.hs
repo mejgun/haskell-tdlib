@@ -8,7 +8,7 @@ import qualified Data.Text as T
 import qualified Data.ByteString as BS
 import qualified TD.Data.TonWalletMessage as TonWalletMessage
 
--- | Describes a transaction that must be sent from the TON wallet of the current user to buy an upgraded gift on-chain, put it up for sale, change its price, or cancel its sale
+-- | Describes a transaction that must be sent from the TON wallet of the current user
 data GiftOnChainSaleTransaction
   = GiftOnChainSaleTransactionFragment -- ^ The transaction for a gift sold on-chain on Fragment. The transaction consists of one message, which must be sent to nft_address with gram_amount attached and with payload as the message body. Use sendTonWalletTransaction to send the transaction
     { nft_address                   :: Maybe T.Text        -- ^ Address on the TON blockchain to which the transaction must be sent

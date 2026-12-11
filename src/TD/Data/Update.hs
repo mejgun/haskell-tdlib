@@ -35,6 +35,7 @@ import qualified TD.Data.ChatTheme as ChatTheme
 import qualified TD.Data.VideoChat as VideoChat
 import qualified TD.Data.BlockList as BlockList
 import qualified TD.Data.ChatFolderInfo as ChatFolderInfo
+import qualified TD.Data.NewsfeedPosition as NewsfeedPosition
 import qualified TD.Data.SavedMessagesTopic as SavedMessagesTopic
 import qualified TD.Data.DirectMessagesChatTopic as DirectMessagesChatTopic
 import qualified TD.Data.MessageTopic as MessageTopic
@@ -197,12 +198,12 @@ data Update
   | UpdateMessageFactCheck -- ^ A fact-check added to a message was changed
     { chat_id    :: Maybe Int                 -- ^ Chat identifier
     , message_id :: Maybe Int                 -- ^ Message identifier
-    , fact_check :: Maybe FactCheck.FactCheck -- ^ The new fact-check
+    , fact_check :: Maybe FactCheck.FactCheck -- ^ The new fact-check; may be null if none
     }
   | UpdateMessageSuggestedPostInfo -- ^ Information about the suggested post of a message was changed
     { chat_id             :: Maybe Int                                 -- ^ Chat identifier
     , message_id          :: Maybe Int                                 -- ^ Message identifier
-    , suggested_post_info :: Maybe SuggestedPostInfo.SuggestedPostInfo -- ^ The new information about the suggested post
+    , suggested_post_info :: Maybe SuggestedPostInfo.SuggestedPostInfo -- ^ The new information about the suggested post; may be null if the message is no longer a suggested post
     }
   | UpdateMessageLiveLocationViewed -- ^ A message with a live location was viewed. When the update is received, the application is expected to update the live location
     { chat_id    :: Maybe Int -- ^ Identifier of the chat with the live location message
@@ -346,6 +347,10 @@ data Update
     { chat_id             :: Maybe Int  -- ^ Chat identifier
     , is_marked_as_unread :: Maybe Bool -- ^ New value of is_marked_as_unread
     }
+  | UpdateChatIsMarkedAsSpam -- ^ A chat was automatically marked as spam or the mark was removed
+    { chat_id           :: Maybe Int  -- ^ Chat identifier
+    , is_marked_as_spam :: Maybe Bool -- ^ New value of is_marked_as_spam
+    }
   | UpdateChatViewAsTopics -- ^ A chat's default appearance has changed
     { chat_id        :: Maybe Int  -- ^ Chat identifier
     , view_as_topics :: Maybe Bool -- ^ New value of view_as_topics
@@ -366,6 +371,10 @@ data Update
     { chat_folders            :: Maybe [ChatFolderInfo.ChatFolderInfo] -- ^ The new list of chat folders
     , main_chat_list_position :: Maybe Int                             -- ^ Position of the main chat list among chat folders; 0-based
     , are_tags_enabled        :: Maybe Bool                            -- ^ True, if folder tags are enabled
+    }
+  | UpdateNewsfeedReadPosition -- ^ The position of the last read message in the newsfeed has changed
+    { chat_folder_id :: Maybe Int                               -- ^ Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels
+    , read_position  :: Maybe NewsfeedPosition.NewsfeedPosition -- ^ The new position of the last read message
     }
   | UpdateChatOnlineMemberCount -- ^ The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed
     { chat_id             :: Maybe Int -- ^ Identifier of the chat
@@ -930,6 +939,13 @@ data Update
     , query_type     :: Maybe WidgetQueryType.WidgetQueryType -- ^ Type of the query
     , _data          :: Maybe BS.ByteString                   -- ^ Data of the query
     , widget_id      :: Maybe Int                             -- ^ Identifier of the shared widget from which the query originated
+    , wallet_card    :: Maybe TonWalletCard.TonWalletCard     -- ^ TON wallet card of the user who sent the query; may be null if none
+    }
+  | UpdateNewBotProfileWidgetQuery -- ^ A new incoming query from the profile widget of the bot; for bots only
+    { _id            :: Maybe Int                             -- ^ Unique query identifier
+    , sender_user_id :: Maybe Int                             -- ^ Identifier of the user who sent the query
+    , query_type     :: Maybe WidgetQueryType.WidgetQueryType -- ^ Type of the query
+    , _data          :: Maybe BS.ByteString                   -- ^ Data of the query
     , wallet_card    :: Maybe TonWalletCard.TonWalletCard     -- ^ TON wallet card of the user who sent the query; may be null if none
     }
   | UpdateNewShippingQuery -- ^ A new incoming shipping query; for bots only. Only for invoices with a flexible price
@@ -1503,6 +1519,15 @@ instance I.ShortShow Update where
         [ "chat_id"             `I.p` chat_id_
         , "is_marked_as_unread" `I.p` is_marked_as_unread_
         ]
+  shortShow UpdateChatIsMarkedAsSpam
+    { chat_id           = chat_id_
+    , is_marked_as_spam = is_marked_as_spam_
+    }
+      = "UpdateChatIsMarkedAsSpam"
+        ++ I.cc
+        [ "chat_id"           `I.p` chat_id_
+        , "is_marked_as_spam" `I.p` is_marked_as_spam_
+        ]
   shortShow UpdateChatViewAsTopics
     { chat_id        = chat_id_
     , view_as_topics = view_as_topics_
@@ -1549,6 +1574,15 @@ instance I.ShortShow Update where
         [ "chat_folders"            `I.p` chat_folders_
         , "main_chat_list_position" `I.p` main_chat_list_position_
         , "are_tags_enabled"        `I.p` are_tags_enabled_
+        ]
+  shortShow UpdateNewsfeedReadPosition
+    { chat_folder_id = chat_folder_id_
+    , read_position  = read_position_
+    }
+      = "UpdateNewsfeedReadPosition"
+        ++ I.cc
+        [ "chat_folder_id" `I.p` chat_folder_id_
+        , "read_position"  `I.p` read_position_
         ]
   shortShow UpdateChatOnlineMemberCount
     { chat_id             = chat_id_
@@ -2813,6 +2847,21 @@ instance I.ShortShow Update where
         , "widget_id"      `I.p` widget_id_
         , "wallet_card"    `I.p` wallet_card_
         ]
+  shortShow UpdateNewBotProfileWidgetQuery
+    { _id            = _id_
+    , sender_user_id = sender_user_id_
+    , query_type     = query_type_
+    , _data          = _data_
+    , wallet_card    = wallet_card_
+    }
+      = "UpdateNewBotProfileWidgetQuery"
+        ++ I.cc
+        [ "_id"            `I.p` _id_
+        , "sender_user_id" `I.p` sender_user_id_
+        , "query_type"     `I.p` query_type_
+        , "_data"          `I.p` _data_
+        , "wallet_card"    `I.p` wallet_card_
+        ]
   shortShow UpdateNewShippingQuery
     { _id              = _id_
     , sender_user_id   = sender_user_id_
@@ -3047,11 +3096,13 @@ instance AT.FromJSON Update where
       "updateChatHasProtectedContent"                      -> parseUpdateChatHasProtectedContent v
       "updateChatIsTranslatable"                           -> parseUpdateChatIsTranslatable v
       "updateChatIsMarkedAsUnread"                         -> parseUpdateChatIsMarkedAsUnread v
+      "updateChatIsMarkedAsSpam"                           -> parseUpdateChatIsMarkedAsSpam v
       "updateChatViewAsTopics"                             -> parseUpdateChatViewAsTopics v
       "updateChatBlockList"                                -> parseUpdateChatBlockList v
       "updateChatHasScheduledMessages"                     -> parseUpdateChatHasScheduledMessages v
       "updateChatHasWelcomeMessages"                       -> parseUpdateChatHasWelcomeMessages v
       "updateChatFolders"                                  -> parseUpdateChatFolders v
+      "updateNewsfeedReadPosition"                         -> parseUpdateNewsfeedReadPosition v
       "updateChatOnlineMemberCount"                        -> parseUpdateChatOnlineMemberCount v
       "updateSavedMessagesTopic"                           -> parseUpdateSavedMessagesTopic v
       "updateSavedMessagesTopicCount"                      -> parseUpdateSavedMessagesTopicCount v
@@ -3185,6 +3236,7 @@ instance AT.FromJSON Update where
       "updateNewWidgetQuery"                               -> parseUpdateNewWidgetQuery v
       "updateNewInlineWidgetQuery"                         -> parseUpdateNewInlineWidgetQuery v
       "updateNewWidgetCopyQuery"                           -> parseUpdateNewWidgetCopyQuery v
+      "updateNewBotProfileWidgetQuery"                     -> parseUpdateNewBotProfileWidgetQuery v
       "updateNewShippingQuery"                             -> parseUpdateNewShippingQuery v
       "updateNewPreCheckoutQuery"                          -> parseUpdateNewPreCheckoutQuery v
       "updateNewCustomEvent"                               -> parseUpdateNewCustomEvent v
@@ -3638,6 +3690,14 @@ instance AT.FromJSON Update where
           { chat_id             = chat_id_
           , is_marked_as_unread = is_marked_as_unread_
           }
+      parseUpdateChatIsMarkedAsSpam :: A.Value -> AT.Parser Update
+      parseUpdateChatIsMarkedAsSpam = A.withObject "UpdateChatIsMarkedAsSpam" $ \o -> do
+        chat_id_           <- o A..:?  "chat_id"
+        is_marked_as_spam_ <- o A..:?  "is_marked_as_spam"
+        pure $ UpdateChatIsMarkedAsSpam
+          { chat_id           = chat_id_
+          , is_marked_as_spam = is_marked_as_spam_
+          }
       parseUpdateChatViewAsTopics :: A.Value -> AT.Parser Update
       parseUpdateChatViewAsTopics = A.withObject "UpdateChatViewAsTopics" $ \o -> do
         chat_id_        <- o A..:?  "chat_id"
@@ -3679,6 +3739,14 @@ instance AT.FromJSON Update where
           { chat_folders            = chat_folders_
           , main_chat_list_position = main_chat_list_position_
           , are_tags_enabled        = are_tags_enabled_
+          }
+      parseUpdateNewsfeedReadPosition :: A.Value -> AT.Parser Update
+      parseUpdateNewsfeedReadPosition = A.withObject "UpdateNewsfeedReadPosition" $ \o -> do
+        chat_folder_id_ <- o A..:?  "chat_folder_id"
+        read_position_  <- o A..:?  "read_position"
+        pure $ UpdateNewsfeedReadPosition
+          { chat_folder_id = chat_folder_id_
+          , read_position  = read_position_
           }
       parseUpdateChatOnlineMemberCount :: A.Value -> AT.Parser Update
       parseUpdateChatOnlineMemberCount = A.withObject "UpdateChatOnlineMemberCount" $ \o -> do
@@ -4808,6 +4876,20 @@ instance AT.FromJSON Update where
           , query_type     = query_type_
           , _data          = _data_
           , widget_id      = widget_id_
+          , wallet_card    = wallet_card_
+          }
+      parseUpdateNewBotProfileWidgetQuery :: A.Value -> AT.Parser Update
+      parseUpdateNewBotProfileWidgetQuery = A.withObject "UpdateNewBotProfileWidgetQuery" $ \o -> do
+        _id_            <- fmap I.readInt64 <$> o A..:?  "id"
+        sender_user_id_ <- o A..:?                       "sender_user_id"
+        query_type_     <- o A..:?                       "query_type"
+        _data_          <- fmap I.readBytes <$> o A..:?  "data"
+        wallet_card_    <- o A..:?                       "wallet_card"
+        pure $ UpdateNewBotProfileWidgetQuery
+          { _id            = _id_
+          , sender_user_id = sender_user_id_
+          , query_type     = query_type_
+          , _data          = _data_
           , wallet_card    = wallet_card_
           }
       parseUpdateNewShippingQuery :: A.Value -> AT.Parser Update

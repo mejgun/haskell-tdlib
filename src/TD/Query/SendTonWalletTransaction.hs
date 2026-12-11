@@ -8,7 +8,7 @@ import qualified Data.Aeson.Types as AT
 import qualified TD.Lib.Internal as I
 import qualified Data.ByteString as BS
 
--- | Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption("can_use_ton_wallet"). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects. Returns 'TD.Data.TonWalletTransferResult.TonWalletTransferResult'
+-- | Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption("can_use_ton_wallet"). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects. Returns 'TD.Data.TonWalletTransferResult.TonWalletTransferResult'
 data SendTonWalletTransaction
   = SendTonWalletTransaction
     { regular_transaction_data :: Maybe BS.ByteString -- ^ Serialized signed data for a regular transaction

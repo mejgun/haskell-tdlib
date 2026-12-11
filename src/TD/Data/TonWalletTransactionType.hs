@@ -87,6 +87,13 @@ data TonWalletTransactionType
     , price                :: Maybe Int           -- ^ The offered price for the NFT without the service fee and blockchain fees, in the smallest units of TON Grams; 0 if unknown
     , refund_amount        :: Maybe Int           -- ^ The amount returned to the buyer, in the smallest units of TON Grams
     }
+  | TonWalletTransactionTypeStakingDeposit -- ^ TON Grams were deposited for staking
+    { amount :: Maybe Int -- ^ The deposited amount, in the smallest units of TON Grams; always negative
+    }
+  | TonWalletTransactionTypeStakingWithdrawal -- ^ Staked TON Grams were withdrawn to the wallet
+    { amount :: Maybe Int -- ^ The received amount including staking rewards, in the smallest units of TON Grams
+    }
+  | TonWalletTransactionTypeStakingWithdrawalRequest -- ^ A withdrawal of staked TON Grams was requested. The TON Grams will be received in a separate transaction after the end of the current staking round
   | TonWalletTransactionTypeKeyChange -- ^ Change of the wallet key
   deriving (Eq, Show)
 
@@ -260,6 +267,22 @@ instance I.ShortShow TonWalletTransactionType where
         , "price"                `I.p` price_
         , "refund_amount"        `I.p` refund_amount_
         ]
+  shortShow TonWalletTransactionTypeStakingDeposit
+    { amount = amount_
+    }
+      = "TonWalletTransactionTypeStakingDeposit"
+        ++ I.cc
+        [ "amount" `I.p` amount_
+        ]
+  shortShow TonWalletTransactionTypeStakingWithdrawal
+    { amount = amount_
+    }
+      = "TonWalletTransactionTypeStakingWithdrawal"
+        ++ I.cc
+        [ "amount" `I.p` amount_
+        ]
+  shortShow TonWalletTransactionTypeStakingWithdrawalRequest
+      = "TonWalletTransactionTypeStakingWithdrawalRequest"
   shortShow TonWalletTransactionTypeKeyChange
       = "TonWalletTransactionTypeKeyChange"
 
@@ -281,6 +304,9 @@ instance AT.FromJSON TonWalletTransactionType where
       "tonWalletTransactionTypeTelegramGiftOfferCancellation" -> parseTonWalletTransactionTypeTelegramGiftOfferCancellation v
       "tonWalletTransactionTypeTelegramGiftOfferDecline"      -> parseTonWalletTransactionTypeTelegramGiftOfferDecline v
       "tonWalletTransactionTypeTelegramGiftOfferExpiration"   -> parseTonWalletTransactionTypeTelegramGiftOfferExpiration v
+      "tonWalletTransactionTypeStakingDeposit"                -> parseTonWalletTransactionTypeStakingDeposit v
+      "tonWalletTransactionTypeStakingWithdrawal"             -> parseTonWalletTransactionTypeStakingWithdrawal v
+      "tonWalletTransactionTypeStakingWithdrawalRequest"      -> pure TonWalletTransactionTypeStakingWithdrawalRequest
       "tonWalletTransactionTypeKeyChange"                     -> pure TonWalletTransactionTypeKeyChange
       _                                                       -> mempty
     
@@ -440,6 +466,18 @@ instance AT.FromJSON TonWalletTransactionType where
           , counterparty_address = counterparty_address_
           , price                = price_
           , refund_amount        = refund_amount_
+          }
+      parseTonWalletTransactionTypeStakingDeposit :: A.Value -> AT.Parser TonWalletTransactionType
+      parseTonWalletTransactionTypeStakingDeposit = A.withObject "TonWalletTransactionTypeStakingDeposit" $ \o -> do
+        amount_ <- fmap I.readInt64 <$> o A..:?  "amount"
+        pure $ TonWalletTransactionTypeStakingDeposit
+          { amount = amount_
+          }
+      parseTonWalletTransactionTypeStakingWithdrawal :: A.Value -> AT.Parser TonWalletTransactionType
+      parseTonWalletTransactionTypeStakingWithdrawal = A.withObject "TonWalletTransactionTypeStakingWithdrawal" $ \o -> do
+        amount_ <- fmap I.readInt64 <$> o A..:?  "amount"
+        pure $ TonWalletTransactionTypeStakingWithdrawal
+          { amount = amount_
           }
   parseJSON _ = mempty
 

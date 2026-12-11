@@ -12,7 +12,7 @@ import qualified Data.Text as T
 
 data GiftsForResale
   = GiftsForResale -- ^ Describes gifts available for resale
-    { total_count :: Maybe Int                                                   -- ^ Total number of gifts found
+    { total_count :: Maybe Int                                                   -- ^ Approximate total number of gifts found
     , gifts       :: Maybe [GiftForResale.GiftForResale]                         -- ^ The gifts
     , models      :: Maybe [UpgradedGiftModelCount.UpgradedGiftModelCount]       -- ^ Available models; for searchGiftsForResale requests without offset and attributes only
     , symbols     :: Maybe [UpgradedGiftSymbolCount.UpgradedGiftSymbolCount]     -- ^ Available symbols; for searchGiftsForResale requests without offset and attributes only

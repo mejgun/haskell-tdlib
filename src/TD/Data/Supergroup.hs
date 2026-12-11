@@ -23,6 +23,7 @@ data Supergroup
     , has_location                          :: Maybe Bool                                  -- ^ True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup
     , sign_messages                         :: Maybe Bool                                  -- ^ True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels
     , show_message_sender                   :: Maybe Bool                                  -- ^ True, if messages sent to the channel have information about the sender user. This field is only applicable to channels
+    , is_hidden_from_chat_lists             :: Maybe Bool                                  -- ^ True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels
     , join_to_send_messages                 :: Maybe Bool                                  -- ^ True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups
     , join_by_request                       :: Maybe Bool                                  -- ^ True, if all users directly joining the supergroup need to be approved by supergroup administrators
     , is_slow_mode_enabled                  :: Maybe Bool                                  -- ^ True, if the slow mode is enabled in the supergroup
@@ -54,6 +55,7 @@ instance I.ShortShow Supergroup where
     , has_location                          = has_location_
     , sign_messages                         = sign_messages_
     , show_message_sender                   = show_message_sender_
+    , is_hidden_from_chat_lists             = is_hidden_from_chat_lists_
     , join_to_send_messages                 = join_to_send_messages_
     , join_by_request                       = join_by_request_
     , is_slow_mode_enabled                  = is_slow_mode_enabled_
@@ -83,6 +85,7 @@ instance I.ShortShow Supergroup where
         , "has_location"                          `I.p` has_location_
         , "sign_messages"                         `I.p` sign_messages_
         , "show_message_sender"                   `I.p` show_message_sender_
+        , "is_hidden_from_chat_lists"             `I.p` is_hidden_from_chat_lists_
         , "join_to_send_messages"                 `I.p` join_to_send_messages_
         , "join_by_request"                       `I.p` join_by_request_
         , "is_slow_mode_enabled"                  `I.p` is_slow_mode_enabled_
@@ -122,6 +125,7 @@ instance AT.FromJSON Supergroup where
         has_location_                          <- o A..:?  "has_location"
         sign_messages_                         <- o A..:?  "sign_messages"
         show_message_sender_                   <- o A..:?  "show_message_sender"
+        is_hidden_from_chat_lists_             <- o A..:?  "is_hidden_from_chat_lists"
         join_to_send_messages_                 <- o A..:?  "join_to_send_messages"
         join_by_request_                       <- o A..:?  "join_by_request"
         is_slow_mode_enabled_                  <- o A..:?  "is_slow_mode_enabled"
@@ -149,6 +153,7 @@ instance AT.FromJSON Supergroup where
           , has_location                          = has_location_
           , sign_messages                         = sign_messages_
           , show_message_sender                   = show_message_sender_
+          , is_hidden_from_chat_lists             = is_hidden_from_chat_lists_
           , join_to_send_messages                 = join_to_send_messages_
           , join_by_request                       = join_by_request_
           , is_slow_mode_enabled                  = is_slow_mode_enabled_

@@ -1,5 +1,7 @@
 module TD.Data.CommunityAdministratorRights
-  (CommunityAdministratorRights(..)) where
+  ( CommunityAdministratorRights(..)    
+  , defaultCommunityAdministratorRights 
+  ) where
 
 import qualified Data.Aeson as A
 import qualified Data.Aeson.Types as AT
@@ -56,4 +58,31 @@ instance AT.FromJSON CommunityAdministratorRights where
           , can_ban_members      = can_ban_members_
           }
   parseJSON _ = mempty
+
+instance AT.ToJSON CommunityAdministratorRights where
+  toJSON CommunityAdministratorRights
+    { can_manage_community = can_manage_community_
+    , can_change_info      = can_change_info_
+    , can_edit_chat_list   = can_edit_chat_list_
+    , can_promote_members  = can_promote_members_
+    , can_ban_members      = can_ban_members_
+    }
+      = A.object
+        [ "@type"                A..= AT.String "communityAdministratorRights"
+        , "can_manage_community" A..= can_manage_community_
+        , "can_change_info"      A..= can_change_info_
+        , "can_edit_chat_list"   A..= can_edit_chat_list_
+        , "can_promote_members"  A..= can_promote_members_
+        , "can_ban_members"      A..= can_ban_members_
+        ]
+
+defaultCommunityAdministratorRights :: CommunityAdministratorRights
+defaultCommunityAdministratorRights =
+  CommunityAdministratorRights
+    { can_manage_community = Nothing
+    , can_change_info      = Nothing
+    , can_edit_chat_list   = Nothing
+    , can_promote_members  = Nothing
+    , can_ban_members      = Nothing
+    }
 

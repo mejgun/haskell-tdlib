@@ -17,6 +17,8 @@ data MessageSource
   | MessageSourceChatEventLog -- ^ The message is from a chat event log
   | MessageSourceNotification -- ^ The message is from a notification
   | MessageSourceScreenshot -- ^ The message was screenshotted; the source must be used only if the message content was visible during the screenshot
+  | MessageSourceNewsfeed -- ^ The message is from the newsfeed, including recommended messages
+  | MessageSourceStory -- ^ The message is from a story; for example, the message was reposted to a story
   | MessageSourceOther -- ^ The message is from some other source
   deriving (Eq, Show)
 
@@ -41,6 +43,10 @@ instance I.ShortShow MessageSource where
       = "MessageSourceNotification"
   shortShow MessageSourceScreenshot
       = "MessageSourceScreenshot"
+  shortShow MessageSourceNewsfeed
+      = "MessageSourceNewsfeed"
+  shortShow MessageSourceStory
+      = "MessageSourceStory"
   shortShow MessageSourceOther
       = "MessageSourceOther"
 
@@ -59,6 +65,8 @@ instance AT.FromJSON MessageSource where
       "messageSourceChatEventLog"                   -> pure MessageSourceChatEventLog
       "messageSourceNotification"                   -> pure MessageSourceNotification
       "messageSourceScreenshot"                     -> pure MessageSourceScreenshot
+      "messageSourceNewsfeed"                       -> pure MessageSourceNewsfeed
+      "messageSourceStory"                          -> pure MessageSourceStory
       "messageSourceOther"                          -> pure MessageSourceOther
       _                                             -> mempty
     
@@ -104,6 +112,14 @@ instance AT.ToJSON MessageSource where
   toJSON MessageSourceScreenshot
       = A.object
         [ "@type" A..= AT.String "messageSourceScreenshot"
+        ]
+  toJSON MessageSourceNewsfeed
+      = A.object
+        [ "@type" A..= AT.String "messageSourceNewsfeed"
+        ]
+  toJSON MessageSourceStory
+      = A.object
+        [ "@type" A..= AT.String "messageSourceStory"
         ]
   toJSON MessageSourceOther
       = A.object
